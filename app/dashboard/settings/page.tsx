@@ -12,6 +12,7 @@ import { ChannelStatus } from "../../../components/dashboard/channel-status";
 import { ShareMenu } from "../../../components/dashboard/share-menu";
 import { BrandingSettings } from "../../../components/dashboard/branding-settings";
 import { GooglePresence } from "../../../components/dashboard/google-presence";
+import { ReferralCard } from "../../../components/dashboard/referral-card";
 import { WHATSAPP_ORDERS_ENABLED } from "../../../lib/feature-flags";
 
 export default function SettingsPage() {
@@ -441,6 +442,7 @@ export default function SettingsPage() {
         {!loading && restaurantId !== null && (
           <>
             <ShareMenu restaurantId={restaurantId} />
+            <ReferralCard />
             <OperationsSettings restaurantId={restaurantId} />
             <BrandingSettings restaurantId={restaurantId} />
             <GooglePresence restaurantId={restaurantId} />

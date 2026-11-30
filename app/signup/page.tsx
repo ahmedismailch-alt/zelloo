@@ -19,6 +19,13 @@ export default function SignupPage() {
     setLoading(true);
     setMessage("");
 
+    const refParam = new URLSearchParams(window.location.search)
+      .get("ref")
+      ?.trim()
+      .toUpperCase();
+    const referralCode =
+      refParam && /^[A-Z0-9]{6,12}$/.test(refParam) ? refParam : null;
+
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
@@ -27,6 +34,7 @@ export default function SignupPage() {
           restaurant_name: restaurantName.trim(),
           restaurant_url: restaurantUrl.trim(),
           venue_type: venueType,
+          ...(referralCode ? { referral_code: referralCode } : {}),
         },
         emailRedirectTo: `${window.location.origin}/dashboard`,
       },
