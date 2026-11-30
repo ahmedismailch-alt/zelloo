@@ -6,6 +6,14 @@ export const runtime = "nodejs";
 // Only Zelloo's own account may view this data. This is an internal
 // business-overview endpoint, not a per-restaurant resource.
 
+type AdminRestaurant = {
+  id: number | string;
+  name: string;
+  subscription_status: string | null;
+  is_demo?: boolean;
+  referred_by?: number | string | null;
+};
+
 export async function GET(request: Request) {
   try {
     const auth = await requireAdmin(request);
@@ -15,26 +23,39 @@ export async function GET(request: Request) {
     const columns =
       "id, name, email, owner_id, stripe_subscription_id, subscription_status, subscription_plan, current_period_end";
 
-    let { data, error } = await supabase
-      .from("restaurants")
-      .select(`${columns}, is_demo`)
-      .order("name", { ascending: true });
+    // Optional columns may not exist yet (SQL not run): try the richest select first.
+    const selects = [
+      `${columns}, is_demo, referred_by`,
+      `${columns}, is_demo`,
+      columns,
+    ];
 
-    if (error) {
-      // is_demo column missing (SQL not run yet): fall back to the plain list.
-      const fallback = await supabase
+    let data: AdminRestaurant[] | null = null;
+    let error: unknown = null;
+
+    for (const select of selects) {
+      const result = await supabase
         .from("restaurants")
-        .select(columns)
+        .select(select)
         .order("name", { ascending: true });
-      data = fallback.data as typeof data;
-      error = fallback.error;
+      data = result.data as unknown as AdminRestaurant[] | null;
+      error = result.error;
+      if (!error) break;
     }
 
     if (error) throw error;
 
-    const restaurants = (data || []).filter(
-      (restaurant) => !(restaurant as { is_demo?: boolean }).is_demo
-    );
+    const all = data || [];
+    const nameById = new Map(all.map((r) => [String(r.id), r.name]));
+
+    const restaurants = all
+      .filter((restaurant) => !restaurant.is_demo)
+      .map((restaurant) => ({
+        ...restaurant,
+        referred_by_name: restaurant.referred_by
+          ? nameById.get(String(restaurant.referred_by)) ?? null
+          : null,
+      }));
     const activeStatuses = new Set(["active", "trialing"]);
 
     const summary = {

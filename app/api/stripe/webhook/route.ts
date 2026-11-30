@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "../../../../lib/stripe";
 import { getSupabaseAdmin } from "../../../../lib/supabase-server";
+import { rewardReferrer } from "../../../../lib/referral";
 
 export const runtime = "nodejs";
 
@@ -57,6 +58,10 @@ export async function POST(request: Request) {
               : session.subscription.id
           );
           await syncSubscription(subscription);
+        }
+        const paidRestaurantId = session.metadata?.restaurantId;
+        if (paidRestaurantId && session.payment_status === "paid") {
+          await rewardReferrer(paidRestaurantId);
         }
         break;
       }

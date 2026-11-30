@@ -183,6 +183,24 @@ function safeRestaurantUrl(value: string | null) {
   }
 }
 
+async function claimReferral(metadataCode: unknown) {
+  if (typeof metadataCode !== "string" || !metadataCode) return;
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) return;
+
+  try {
+    await fetch("/api/referral/claim", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
+  } catch (error) {
+    console.error("Zelloo referral claim failed:", error);
+  }
+}
+
 export default function DashboardPage() {
   const router = useRouter();
 
@@ -436,6 +454,8 @@ export default function DashboardPage() {
         }
 
         if (insertError) throw insertError;
+
+        await claimReferral(user.user_metadata?.referral_code);
 
         if (!cancelled) {
           setRestaurant(created as Restaurant);

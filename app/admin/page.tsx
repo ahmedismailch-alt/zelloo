@@ -19,6 +19,7 @@ type RestaurantRow = {
   subscription_status: string | null;
   subscription_plan: string | null;
   current_period_end: string | null;
+  referred_by_name?: string | null;
 };
 
 type Summary = {
@@ -598,6 +599,15 @@ export default function AdminPage() {
                                 : "Monatlich"}
                               {" · verlängert am "}
                               {formatDate(restaurant.current_period_end)}
+                            </p>
+                          )}
+
+                          {restaurant.referred_by_name && (
+                            <p className="text-gray-400 text-xs">
+                              {"Empfohlen von "}
+                              <span className="text-gray-200 font-semibold">
+                                {restaurant.referred_by_name}
+                              </span>
                             </p>
                           )}
 
