@@ -240,6 +240,7 @@ export default function DashboardPage() {
     menuItemsCount: number;
     totalOrders: number;
     hasLocation: boolean | null;
+    googleConfirmed: boolean | null;
   } | null>(null);
 
   const welcomeRequestedRef = useRef(false);
@@ -557,7 +558,8 @@ export default function DashboardPage() {
 
     async function loadOnboardingStatus() {
       try {
-        const [menuItemsResult, ordersResult, cityResult] = await Promise.all([
+        const [menuItemsResult, ordersResult, cityResult, confirmResult] =
+          await Promise.all([
           supabase
             .from("menu_items")
             .select("id", { count: "exact", head: true })
@@ -572,9 +574,20 @@ export default function DashboardPage() {
             .select("city, address")
             .eq("id", restaurantId)
             .maybeSingle(),
+          supabase
+            .from("restaurants")
+            .select("google_listing_confirmed_at")
+            .eq("id", restaurantId)
+            .maybeSingle(),
         ]);
 
         if (cancelled) return;
+
+        // A missing google_listing_confirmed_at column must not nag the owner.
+        const googleConfirmed =
+          confirmResult.error || !confirmResult.data
+            ? null
+            : Boolean(confirmResult.data.google_listing_confirmed_at);
 
         // If the city / address columns are missing or unreadable, don't nag the owner.
         const hasLocation =
@@ -587,6 +600,7 @@ export default function DashboardPage() {
           menuItemsCount: menuItemsResult.count ?? 0,
           totalOrders: ordersResult.count ?? 0,
           hasLocation,
+          googleConfirmed,
         });
       } catch (error) {
         console.error(error);
@@ -1281,7 +1295,8 @@ export default function DashboardPage() {
         {onboarding &&
           (onboarding.menuItemsCount === 0 ||
             onboarding.totalOrders === 0 ||
-            onboarding.hasLocation === false) && (
+            onboarding.hasLocation === false ||
+            onboarding.googleConfirmed === false) && (
             <div className="mb-6 bg-white border rounded-2xl p-4">
               <div className="mb-3">
                 <p className="text-sm font-black">Erste Schritte</p>
@@ -1313,6 +1328,16 @@ export default function DashboardPage() {
                           label: "Ort und Adresse eintragen (für Google)",
                           href: "/dashboard/settings#google",
                           cta: "Eintragen",
+                        },
+                      ]),
+                  ...(onboarding.googleConfirmed === null
+                    ? []
+                    : [
+                        {
+                          done: onboarding.googleConfirmed,
+                          label: "Bestell-Link bei Google eintragen",
+                          href: "/dashboard/settings#google",
+                          cta: "Anleitung",
                         },
                       ]),
                   {

@@ -44,6 +44,9 @@ export function GooglePresence({ restaurantId }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState<boolean | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [confirmError, setConfirmError] = useState<string | null>(null);
 
   useEffect(() => {
     if (window.location.hash === "#google") {
@@ -68,7 +71,20 @@ export function GooglePresence({ restaurantId }: Props) {
       setAvailable(true);
     }
 
+    async function loadConfirmation() {
+      const { data, error: readError } = await supabase
+        .from("restaurants")
+        .select("google_listing_confirmed_at")
+        .eq("id", restaurantId)
+        .maybeSingle();
+
+      // The column may not exist yet; keep the confirm button hidden.
+      if (cancelled || readError || !data) return;
+      setConfirmed(Boolean(data.google_listing_confirmed_at));
+    }
+
     void load();
+    void loadConfirmation();
 
     return () => {
       cancelled = true;
@@ -102,6 +118,29 @@ export function GooglePresence({ restaurantId }: Props) {
     setCity(trimmedCity);
     setAddress(trimmedAddress);
     setSaved(true);
+  }
+
+  async function handleConfirm(nextConfirmed: boolean) {
+    setConfirming(true);
+    setConfirmError(null);
+
+    const { error: updateError } = await supabase
+      .from("restaurants")
+      .update({
+        google_listing_confirmed_at: nextConfirmed
+          ? new Date().toISOString()
+          : null,
+      })
+      .eq("id", restaurantId);
+
+    setConfirming(false);
+
+    if (updateError) {
+      setConfirmError("Speichern fehlgeschlagen. Bitte erneut versuchen.");
+      return;
+    }
+
+    setConfirmed(nextConfirmed);
   }
 
   async function handleCopy(key: string, url: string) {
@@ -227,6 +266,43 @@ export function GooglePresence({ restaurantId }: Props) {
             Bis der Button in Google Maps erscheint, kann es einige Tage dauern.
           </li>
         </ol>
+
+        {confirmed === false && (
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              disabled={confirming}
+              onClick={() => void handleConfirm(true)}
+              className="min-h-12 rounded-xl bg-green-600 text-white font-black text-base disabled:opacity-60"
+            >
+              {confirming
+                ? "Wird gespeichert..."
+                : "Erledigt – Link ist bei Google eingetragen"}
+            </button>
+            {confirmError && (
+              <p className="text-sm text-red-600">{confirmError}</p>
+            )}
+          </div>
+        )}
+
+        {confirmed === true && (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-green-300 bg-green-50 px-4 py-3">
+            <p className="text-sm font-semibold text-green-800">
+              Google-Eintrag bestätigt.
+            </p>
+            <button
+              type="button"
+              disabled={confirming}
+              onClick={() => void handleConfirm(false)}
+              className="shrink-0 min-h-11 px-2 text-xs font-bold text-gray-600 underline disabled:opacity-60"
+            >
+              Rückgängig
+            </button>
+          </div>
+        )}
+        {confirmed === true && confirmError && (
+          <p className="text-sm text-red-600">{confirmError}</p>
+        )}
       </div>
     </section>
   );
