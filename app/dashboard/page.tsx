@@ -239,9 +239,8 @@ export default function DashboardPage() {
   const [onboarding, setOnboarding] = useState<{
     menuItemsCount: number;
     totalOrders: number;
-    hasCity: boolean | null;
+    hasLocation: boolean | null;
   } | null>(null);
-  const [checklistDismissed, setChecklistDismissed] = useState(false);
 
   const welcomeRequestedRef = useRef(false);
   const knownIdsRef = useRef<Set<string> | null>(null);
@@ -570,23 +569,24 @@ export default function DashboardPage() {
             .eq("restaurant_id", restaurantId),
           supabase
             .from("restaurants")
-            .select("city")
+            .select("city, address")
             .eq("id", restaurantId)
             .maybeSingle(),
         ]);
 
         if (cancelled) return;
 
-        // If the city column is missing or unreadable, don't nag the owner.
-        const hasCity =
+        // If the city / address columns are missing or unreadable, don't nag the owner.
+        const hasLocation =
           cityResult.error || !cityResult.data
             ? null
-            : Boolean(String(cityResult.data.city ?? "").trim());
+            : Boolean(String(cityResult.data.city ?? "").trim()) &&
+              Boolean(String(cityResult.data.address ?? "").trim());
 
         setOnboarding({
           menuItemsCount: menuItemsResult.count ?? 0,
           totalOrders: ordersResult.count ?? 0,
-          hasCity,
+          hasLocation,
         });
       } catch (error) {
         console.error(error);
@@ -1279,26 +1279,15 @@ export default function DashboardPage() {
         )}
 
         {onboarding &&
-          !checklistDismissed &&
           (onboarding.menuItemsCount === 0 ||
             onboarding.totalOrders === 0 ||
-            onboarding.hasCity === false) && (
+            onboarding.hasLocation === false) && (
             <div className="mb-6 bg-white border rounded-2xl p-4">
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div>
-                  <p className="text-sm font-black">Erste Schritte</p>
-                  <p className="text-xs text-gray-500 mt-0.5">
-                    So kommen die ersten Bestellungen an.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setChecklistDismissed(true)}
-                  className="shrink-0 text-xs font-semibold text-gray-400"
-                  aria-label="Erste Schritte ausblenden"
-                >
-                  Ausblenden
-                </button>
+              <div className="mb-3">
+                <p className="text-sm font-black">Erste Schritte</p>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  So werden Sie gefunden und die ersten Bestellungen kommen an.
+                </p>
               </div>
 
               <ul className="flex flex-col gap-2">
@@ -1316,15 +1305,14 @@ export default function DashboardPage() {
                     cta: "QR-Codes ansehen",
                     optional: true,
                   },
-                  ...(onboarding.hasCity === null
+                  ...(onboarding.hasLocation === null
                     ? []
                     : [
                         {
-                          done: onboarding.hasCity,
-                          label: "Stadt für das Zelloo-Verzeichnis eintragen",
-                          href: "/dashboard/settings",
-                          cta: "Stadt eintragen",
-                          optional: true,
+                          done: onboarding.hasLocation,
+                          label: "Ort und Adresse eintragen (für Google)",
+                          href: "/dashboard/settings#google",
+                          cta: "Eintragen",
                         },
                       ]),
                   {

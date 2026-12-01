@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { supabase } from "../../lib/supabase";
+import { useRestaurantLinkKey } from "../../lib/use-restaurant-slug";
 
 const subscribeNothing = () => () => {};
 const getOrigin = () => window.location.origin;
@@ -13,9 +20,22 @@ type Props = {
 
 export function GooglePresence({ restaurantId }: Props) {
   const origin = useSyncExternalStore(subscribeNothing, getOrigin, getServerOrigin);
-  const orderLink = origin
-    ? `${origin}/r/${restaurantId}?utm_source=google&utm_medium=business-profile`
-    : "";
+  const linkKey = useRestaurantLinkKey(restaurantId);
+  const sectionRef = useRef<HTMLElement>(null);
+  const links = origin
+    ? [
+        {
+          key: "google",
+          title: "Bestell-Link für Google Maps",
+          url: `${origin}/r/${linkKey}?utm_source=google&utm_medium=business-profile`,
+        },
+        {
+          key: "instagram",
+          title: "Bestell-Link für Instagram",
+          url: `${origin}/r/${linkKey}?utm_source=instagram&utm_medium=bio`,
+        },
+      ]
+    : [];
 
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
@@ -23,7 +43,13 @@ export function GooglePresence({ restaurantId }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (window.location.hash === "#google") {
+      sectionRef.current?.scrollIntoView({ block: "start" });
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -78,19 +104,22 @@ export function GooglePresence({ restaurantId }: Props) {
     setSaved(true);
   }
 
-  async function handleCopy() {
-    if (!orderLink) return;
+  async function handleCopy(key: string, url: string) {
     try {
-      await navigator.clipboard.writeText(orderLink);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(url);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 2000);
     } catch {
       // Clipboard unavailable: the link stays visible for manual copying.
     }
   }
 
   return (
-    <section className="bg-white border rounded-2xl p-4 flex flex-col gap-4 mt-4">
+    <section
+      id="google"
+      ref={sectionRef}
+      className="bg-white border rounded-2xl p-4 flex flex-col gap-4 mt-4 scroll-mt-4"
+    >
       <div className="flex flex-col gap-1">
         <h2 className="text-base font-bold">Auf Google gefunden werden</h2>
         <p className="text-xs text-gray-500">
@@ -155,18 +184,26 @@ export function GooglePresence({ restaurantId }: Props) {
       )}
 
       <div className="flex flex-col gap-3 border-t border-gray-200 pt-4">
-        <h3 className="text-sm font-bold">Bestell-Link für Google Maps</h3>
-        <div className="rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm break-all">
-          {orderLink || "..."}
-        </div>
-        <button
-          type="button"
-          onClick={() => void handleCopy()}
-          disabled={!orderLink}
-          className="min-h-12 rounded-xl border border-gray-300 bg-white font-black text-base disabled:opacity-60"
-        >
-          {copied ? "Kopiert!" : "Link kopieren"}
-        </button>
+        {links.length === 0 && (
+          <div className="rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm">
+            ...
+          </div>
+        )}
+        {links.map((link) => (
+          <div key={link.key} className="flex flex-col gap-2">
+            <h3 className="text-sm font-bold">{link.title}</h3>
+            <div className="rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm break-all">
+              {link.url}
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleCopy(link.key, link.url)}
+              className="min-h-12 rounded-xl border border-gray-300 bg-white font-black text-base"
+            >
+              {copiedKey === link.key ? "Kopiert!" : "Link kopieren"}
+            </button>
+          </div>
+        ))}
 
         <ol className="list-decimal pl-5 flex flex-col gap-1.5 text-sm text-gray-700">
           <li>

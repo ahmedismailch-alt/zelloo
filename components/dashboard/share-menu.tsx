@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useRestaurantLinkKey } from "../../lib/use-restaurant-slug";
 
 const subscribeNothing = () => () => {};
 const getOrigin = () => window.location.origin;
@@ -54,7 +55,8 @@ export function ShareMenu({ restaurantId, restaurantName }: Props) {
     getServerCanShare,
   );
 
-  const url = origin ? `${origin}/r/${restaurantId}` : "";
+  const linkKey = useRestaurantLinkKey(restaurantId);
+  const url = origin ? `${origin}/r/${linkKey}` : "";
   const text = restaurantName
     ? `Hier bestellen bei ${restaurantName}:`
     : "Hier können Sie direkt bei uns bestellen:";
