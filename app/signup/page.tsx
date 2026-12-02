@@ -63,7 +63,7 @@ export default function SignupPage() {
           </h1>
 
           <p className="text-gray-400 mt-2">
-            ORDER · AI
+            ORDER
           </p>
         </div>
 
