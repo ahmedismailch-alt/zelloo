@@ -118,6 +118,16 @@ export function GooglePresence({ restaurantId }: Props) {
     setCity(trimmedCity);
     setAddress(trimmedAddress);
     setSaved(true);
+
+    // Best effort: the address is already saved, the coordinates only power "nearby" sorting.
+    const { data: sessionData } = await supabase.auth.getSession();
+    const accessToken = sessionData.session?.access_token;
+    if (accessToken) {
+      void fetch("/api/restaurant-geocode", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}` },
+      }).catch(() => {});
+    }
   }
 
   async function handleConfirm(nextConfirmed: boolean) {

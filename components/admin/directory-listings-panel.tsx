@@ -70,6 +70,8 @@ export function DirectoryListingsPanel() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [geocoding, setGeocoding] = useState(false);
+  const [geocodeResult, setGeocodeResult] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -157,6 +159,21 @@ export function DirectoryListingsPanel() {
     }
   }
 
+  async function geocodeAll() {
+    setGeocoding(true);
+    setGeocodeResult("");
+    setError("");
+    try {
+      const body = await authedFetch("/api/admin/geocode-all", { method: "POST" });
+      const rest = body.remaining > 0 ? ` ${body.remaining} übrig, bitte nochmals drücken.` : "";
+      setGeocodeResult(`${body.located} verortet, ${body.notFound} nicht gefunden.${rest}`);
+    } catch (geocodeError) {
+      setError(geocodeError instanceof Error ? geocodeError.message : "Verorten fehlgeschlagen.");
+    } finally {
+      setGeocoding(false);
+    }
+  }
+
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
   }
@@ -183,6 +200,25 @@ export function DirectoryListingsPanel() {
           >
             Neuer Eintrag
           </button>
+        )}
+      </div>
+
+      <div className="p-4 border-b border-zinc-800 flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={geocodeAll}
+          disabled={geocoding}
+          className="min-h-11 rounded-xl border border-zinc-700 text-sm font-semibold px-4 disabled:opacity-60"
+        >
+          {geocoding ? "Adressen werden verortet..." : "Alle Adressen verorten"}
+        </button>
+        <p className="text-xs text-gray-400">
+          Berechnet die Position aller Restaurants und Einträge ohne Koordinaten, für die Sortierung nach Nähe.
+        </p>
+        {geocodeResult && (
+          <p role="status" className="text-sm text-green-400">
+            {geocodeResult}
+          </p>
         )}
       </div>
 

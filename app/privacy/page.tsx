@@ -45,6 +45,14 @@ export default function PrivacyPage() {
                 gegebenenfalls Ihre Lieferadresse, um die Bestellung dem Restaurant zu übermitteln.
               </li>
               <li>
+                <span className="font-semibold">Standort (Zelloo Eat):</span> Wenn Sie in Zelloo Eat Ihren
+                Standort freigeben oder eine Adresse eingeben, wird diese Angabe nur in Ihrem Browser zur
+                Berechnung der Entfernung verwendet und nicht bei uns gespeichert. Zur Adresssuche übermitteln wir
+                den eingegebenen Text an den Kartendienst des Bundesamts für Landestopografie swisstopo
+                (geo.admin.ch). Die Adressen von Restaurants werden zur Entfernungsanzeige in Koordinaten
+                umgewandelt und gespeichert.
+              </li>
+              <li>
                 <span className="font-semibold">Technische Daten:</span> IP-Adresse, Browsertyp und Geräteinformationen
                 zur Sicherstellung des Betriebs und der Sicherheit.
               </li>

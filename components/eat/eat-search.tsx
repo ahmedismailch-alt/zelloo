@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { EatListing, EatMember } from "@/lib/eat-directory";
 import { phoneHref } from "@/lib/directory-listings";
+import { distanceKm, formatDistance } from "@/lib/geo";
+import { LocationBar, type UserLocation } from "@/components/eat/location-bar";
 
 function formatChf(cents: number) {
   return `CHF ${(cents / 100).toFixed(2)}`;
@@ -30,6 +32,7 @@ export function EatSearch({
   const [openOnly, setOpenOnly] = useState(false);
   const [deliveryOnly, setDeliveryOnly] = useState(false);
   const [cuisine, setCuisine] = useState<string | null>(null);
+  const [location, setLocation] = useState<UserLocation | null>(null);
 
   const cuisines = useMemo(() => {
     const found = new Set<string>();
@@ -41,22 +44,45 @@ export function EatSearch({
 
   const normalized = query.trim().toLowerCase();
 
-  const visibleMembers = members.filter(
-    (member) =>
-      matches(normalized, [member.name, member.city, member.address, member.cuisine]) &&
-      (!openOnly || member.openNow) &&
-      (!deliveryOnly || member.offersDelivery) &&
-      (!cuisine || member.cuisine === cuisine)
+  function distanceTo(entry: { lat: number | null; lng: number | null }): number | null {
+    if (!location || entry.lat === null || entry.lng === null) return null;
+    return distanceKm(location, { lat: entry.lat, lng: entry.lng });
+  }
+
+  // Entries without coordinates keep their original order after all located ones.
+  function byDistance<T extends { lat: number | null; lng: number | null }>(items: T[]): T[] {
+    if (!location) return items;
+    return items
+      .map((item, index) => ({ item, index, km: distanceTo(item) }))
+      .sort((a, b) => {
+        if (a.km === null && b.km === null) return a.index - b.index;
+        if (a.km === null) return 1;
+        if (b.km === null) return -1;
+        return a.km - b.km;
+      })
+      .map(({ item }) => item);
+  }
+
+  const visibleMembers = byDistance(
+    members.filter(
+      (member) =>
+        matches(normalized, [member.name, member.city, member.address, member.cuisine]) &&
+        (!openOnly || member.openNow) &&
+        (!deliveryOnly || member.offersDelivery) &&
+        (!cuisine || member.cuisine === cuisine)
+    )
   );
 
   // Info-only entries carry no hours or delivery data, so those filters hide them.
   const visibleListings =
     openOnly || deliveryOnly
       ? []
-      : listings.filter(
-          (listing) =>
-            matches(normalized, [listing.name, listing.city, listing.address, listing.cuisine]) &&
-            (!cuisine || listing.cuisine === cuisine)
+      : byDistance(
+          listings.filter(
+            (listing) =>
+              matches(normalized, [listing.name, listing.city, listing.address, listing.cuisine]) &&
+              (!cuisine || listing.cuisine === cuisine)
+          )
         );
 
   const nothingFound = visibleMembers.length === 0 && visibleListings.length === 0;
@@ -90,6 +116,8 @@ export function EatSearch({
             className="min-h-14 w-full rounded-2xl border-2 border-black bg-white pl-12 pr-4 text-base font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c41e24]"
           />
         </div>
+
+        <LocationBar location={location} onChange={setLocation} />
 
         <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1">
           <button
@@ -139,7 +167,7 @@ export function EatSearch({
           <ul className="mt-3 flex flex-col gap-3">
             {visibleMembers.map((member) => (
               <li key={member.id}>
-                <MemberCard member={member} />
+                <MemberCard member={member} distance={distanceTo(member)} />
               </li>
             ))}
           </ul>
@@ -157,7 +185,7 @@ export function EatSearch({
           <ul className="mt-3 flex flex-col gap-3">
             {visibleListings.map((listing) => (
               <li key={listing.id}>
-                <ListingCard listing={listing} />
+                <ListingCard listing={listing} distance={distanceTo(listing)} />
               </li>
             ))}
           </ul>
@@ -167,7 +195,7 @@ export function EatSearch({
   );
 }
 
-function MemberCard({ member }: { member: EatMember }) {
+function MemberCard({ member, distance }: { member: EatMember; distance: number | null }) {
   return (
     <Link
       href={member.href}
@@ -202,7 +230,9 @@ function MemberCard({ member }: { member: EatMember }) {
           </span>
         </span>
         <span className="truncate text-sm text-gray-600">
-          {[member.cuisine, member.city].filter(Boolean).join(" · ")}
+          {[member.cuisine, member.city, distance !== null ? formatDistance(distance) : null]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
         <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-gray-700">
           {member.waitMinutes ? <span>ca. {member.waitMinutes} Min.</span> : null}
@@ -239,13 +269,15 @@ function trackCall(id: string) {
   }
 }
 
-function ListingCard({ listing }: { listing: EatListing }) {
+function ListingCard({ listing, distance }: { listing: EatListing; distance: number | null }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-white p-4">
       <div className="min-w-0">
         <p className="truncate text-base font-bold">{listing.name}</p>
         <p className="truncate text-sm text-gray-600">
-          {[listing.cuisine, listing.city].filter(Boolean).join(" · ")}
+          {[listing.cuisine, listing.city, distance !== null ? formatDistance(distance) : null]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
         {listing.address ? (
           <p className="truncate text-sm text-gray-500">{listing.address}</p>
