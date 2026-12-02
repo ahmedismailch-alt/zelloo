@@ -122,6 +122,8 @@ export type OrderStrings = {
   deliveryMinInfo: (min: string) => string;
   minOrderError: (min: string) => string;
   zoneError: string;
+  addressNotFoundError: string;
+  deliveryTimeInfo: (minutes: number) => string;
   pickupTimeLabel: string;
   pickupAsap: string;
   pickupAt: (time: string) => string;
@@ -255,6 +257,8 @@ const de: OrderStrings = {
   deliveryMinInfo: (m) => `Mindestbestellwert für Lieferung: ${m}`,
   minOrderError: (m) => `Mindestbestellwert für Lieferung: ${m}`,
   zoneError: "Wir liefern leider nicht an diese Adresse.",
+  addressNotFoundError: "Adresse nicht gefunden. Bitte mit Strasse, PLZ und Ort angeben.",
+  deliveryTimeInfo: (m) => `Lieferzeit: ca. ${m} Min.`,
   pickupTimeLabel: "Abholzeit",
   pickupAsap: "So schnell wie möglich",
   pickupAt: (time) => `Abholung um ${time} Uhr`,
@@ -389,6 +393,8 @@ const fr: OrderStrings = {
   deliveryMinInfo: (m) => `Commande minimum pour la livraison : ${m}`,
   minOrderError: (m) => `Commande minimum pour la livraison : ${m}`,
   zoneError: "Nous ne livrons malheureusement pas à cette adresse.",
+  addressNotFoundError: "Adresse introuvable. Indiquez la rue, le NPA et la localité.",
+  deliveryTimeInfo: (m) => `Délai de livraison : env. ${m} min`,
   pickupTimeLabel: "Heure de retrait",
   pickupAsap: "Dès que possible",
   pickupAt: (time) => `Retrait à ${time}`,
@@ -523,6 +529,8 @@ const it: OrderStrings = {
   deliveryMinInfo: (m) => `Ordine minimo per la consegna: ${m}`,
   minOrderError: (m) => `Ordine minimo per la consegna: ${m}`,
   zoneError: "Purtroppo non consegniamo a questo indirizzo.",
+  addressNotFoundError: "Indirizzo non trovato. Indica via, NPA e località.",
+  deliveryTimeInfo: (m) => `Tempo di consegna: circa ${m} min`,
   pickupTimeLabel: "Orario di ritiro",
   pickupAsap: "Il prima possibile",
   pickupAt: (time) => `Ritiro alle ${time}`,
@@ -657,6 +665,8 @@ const en: OrderStrings = {
   deliveryMinInfo: (m) => `Minimum order for delivery: ${m}`,
   minOrderError: (m) => `Minimum order for delivery: ${m}`,
   zoneError: "Sorry, we do not deliver to this address.",
+  addressNotFoundError: "Address not found. Please enter street, postcode and town.",
+  deliveryTimeInfo: (m) => `Delivery time: approx. ${m} min`,
   pickupTimeLabel: "Pickup time",
   pickupAsap: "As soon as possible",
   pickupAt: (time) => `Pickup at ${time}`,
@@ -789,6 +799,8 @@ const ar: OrderStrings = {
   deliveryMinInfo: (m) => `الحد الأدنى للط��ب للتوصيل: ${m}`,
   minOrderError: (m) => `الحد الأدنى للطلب للتوصيل: ${m}`,
   zoneError: "للأسف لا نوصّل إلى هذا العنوان.",
+  addressNotFoundError: "لم نجد العنوان. يرجى كتابة الشارع والرمز البريدي والمدينة.",
+  deliveryTimeInfo: (m) => `وقت التوصيل: حوالي ${m} دقيقة`,
   pickupTimeLabel: "وقت الاستلام",
   pickupAsap: "في أقرب وقت ممكن",
   pickupAt: (time) => `الاستلام الساعة ${time}`,
@@ -922,6 +934,8 @@ const tr: OrderStrings = {
   deliveryMinInfo: (m) => `Teslimat için minimum sipariş tutarı: ${m}`,
   minOrderError: (m) => `Teslimat için minimum sipariş tutarı: ${m}`,
   zoneError: "Maalesef bu adrese teslimat yapmıyoruz.",
+  addressNotFoundError: "Adres bulunamadı. Lütfen sokak, posta kodu ve şehri yazın.",
+  deliveryTimeInfo: (m) => `Teslimat süresi: yaklaşık ${m} dk.`,
   pickupTimeLabel: "Teslim alma saati",
   pickupAsap: "En kısa sürede",
   pickupAt: (time) => `Saat ${time} teslim alma`,

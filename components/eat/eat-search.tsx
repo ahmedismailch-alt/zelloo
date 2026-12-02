@@ -49,6 +49,14 @@ export function EatSearch({
     return distanceKm(location, { lat: entry.lat, lng: entry.lng });
   }
 
+  // With a known customer location, restaurants that set a radius must cover it.
+  function deliversTo(member: EatMember): boolean {
+    if (!member.offersDelivery) return false;
+    if (!location || member.deliveryRadiusKm === null) return true;
+    const km = distanceTo(member);
+    return km !== null && km <= member.deliveryRadiusKm;
+  }
+
   // Entries without coordinates keep their original order after all located ones.
   function byDistance<T extends { lat: number | null; lng: number | null }>(items: T[]): T[] {
     if (!location) return items;
@@ -68,7 +76,7 @@ export function EatSearch({
       (member) =>
         matches(normalized, [member.name, member.city, member.address, member.cuisine]) &&
         (!openOnly || member.openNow) &&
-        (!deliveryOnly || member.offersDelivery) &&
+        (!deliveryOnly || deliversTo(member)) &&
         (!cuisine || member.cuisine === cuisine)
     )
   );
@@ -244,6 +252,8 @@ function MemberCard({ member, distance }: { member: EatMember; distance: number 
               {member.deliveryMinCents > 0
                 ? ` · ab ${formatChf(member.deliveryMinCents)}`
                 : ""}
+              {member.deliveryRadiusKm !== null ? ` · bis ${member.deliveryRadiusKm} km` : ""}
+              {member.deliveryMinutes ? ` · ca. ${member.deliveryMinutes} Min.` : ""}
             </span>
           ) : null}
         </span>

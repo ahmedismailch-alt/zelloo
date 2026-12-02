@@ -17,6 +17,8 @@ import {
 } from "../../../lib/menu-options";
 import { addressInZones, canOrder } from "../../../lib/restaurant-settings";
 import { resolvePickupTime } from "../../../lib/pickup-slots";
+import { geocodeAddress } from "../../../lib/geocode";
+import { distanceKm } from "../../../lib/geo";
 
 export const runtime = "nodejs";
 
@@ -205,7 +207,21 @@ export async function POST(request: Request) {
 
     let deliveryFeeCents = 0;
     if (orderType === "delivery") {
-      if (!addressInZones(customerAddress ?? "", settings.deliveryZones)) {
+      if (settings.deliveryRadiusKm !== null && settings.location) {
+        const destination = await geocodeAddress(customerAddress, null);
+        if (!destination) {
+          return NextResponse.json(
+            { error: "Adresse nicht gefunden.", code: "address" },
+            { status: 400 }
+          );
+        }
+        if (distanceKm(settings.location, destination) > settings.deliveryRadiusKm) {
+          return NextResponse.json(
+            { error: "Wir liefern nicht an diese Adresse.", code: "zone" },
+            { status: 400 }
+          );
+        }
+      } else if (!addressInZones(customerAddress ?? "", settings.deliveryZones)) {
         return NextResponse.json(
           { error: "Wir liefern nicht an diese Adresse.", code: "zone" },
           { status: 400 }

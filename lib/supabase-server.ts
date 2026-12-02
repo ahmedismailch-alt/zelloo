@@ -24,11 +24,14 @@ import {
   DEFAULT_SETTINGS,
   canOrder,
   getAvailability,
+  parseDeliveryMinutes,
+  parseDeliveryRadiusKm,
   parseOpeningHours,
   parseWaitMinutes,
   type Availability,
   type RestaurantSettings,
 } from "./restaurant-settings";
+import { readLatLng } from "./geo";
 
 // Only Zelloo's own account may use admin-only endpoints.
 export const ADMIN_EMAIL = "ahmed.ismail.ch@gmail.com";
@@ -339,7 +342,21 @@ export async function getRestaurantSettings(
       .select("wait_minutes")
       .eq("id", restaurantId)
       .maybeSingle();
+    // Separate queries so a missing column only removes that one detail.
+    const area = await supabase
+      .from("restaurants")
+      .select("delivery_radius_km, delivery_minutes")
+      .eq("id", restaurantId)
+      .maybeSingle();
+    const coords = await supabase
+      .from("restaurants")
+      .select("lat, lng")
+      .eq("id", restaurantId)
+      .maybeSingle();
     return {
+      deliveryRadiusKm: area.error ? null : parseDeliveryRadiusKm(area.data?.delivery_radius_km),
+      deliveryMinutes: area.error ? null : parseDeliveryMinutes(area.data?.delivery_minutes),
+      location: coords.error ? null : readLatLng(coords.data?.lat, coords.data?.lng),
       waitMinutes: wait.error ? null : parseWaitMinutes(wait.data?.wait_minutes),
       accepting: row?.accepting_orders !== false,
       busy: row?.busy === true,

@@ -183,6 +183,7 @@ export default async function RestaurantOrderPage({
       delivery={{
         feeCents: settings.deliveryFeeCents,
         minCents: settings.deliveryMinCents,
+        minutes: settings.deliveryMinutes,
       }}
       restaurantName={restaurant.name}
       restaurantPhone={restaurant.phone}
