@@ -2,6 +2,7 @@ import { getSupabaseAdmin } from "./supabase-server";
 import { listDirectoryRestaurants } from "./restaurant-directory";
 import { readCuisine } from "./cuisines";
 import { readLogoUrl } from "./branding";
+import { readLatLng } from "./geo";
 import {
   isOpenNow,
   parseOpeningHours,
@@ -27,6 +28,8 @@ export type EatMember = {
   offersDelivery: boolean;
   deliveryFeeCents: number;
   deliveryMinCents: number;
+  lat: number | null;
+  lng: number | null;
 };
 
 export type EatListing = {
@@ -38,6 +41,8 @@ export type EatListing = {
   phone: string | null;
   website: string | null;
   cuisine: string | null;
+  lat: number | null;
+  lng: number | null;
 };
 
 type Extra = Map<string, Record<string, unknown>>;
@@ -63,14 +68,16 @@ function readCents(value: unknown) {
 }
 
 async function loadMembers(): Promise<EatMember[]> {
-  const [base, cuisineRows, logoRows, waitRows, hourRows, deliveryRows] = await Promise.all([
-    listDirectoryRestaurants(),
-    readExtra("cuisine, listed_in_eat"),
-    readExtra("logo_url"),
-    readExtra("wait_minutes"),
-    readExtra("opening_hours, accepting_orders"),
-    readExtra("delivery_fee_cents, delivery_min_order_cents, delivery_zones"),
-  ]);
+  const [base, cuisineRows, logoRows, waitRows, hourRows, deliveryRows, coordRows] =
+    await Promise.all([
+      listDirectoryRestaurants(),
+      readExtra("cuisine, listed_in_eat"),
+      readExtra("logo_url"),
+      readExtra("wait_minutes"),
+      readExtra("opening_hours, accepting_orders"),
+      readExtra("delivery_fee_cents, delivery_min_order_cents, delivery_zones"),
+      readExtra("lat, lng"),
+    ]);
 
   const members: EatMember[] = [];
   for (const restaurant of base) {
@@ -86,6 +93,8 @@ async function loadMembers(): Promise<EatMember[]> {
     const deliveryMinCents = readCents(deliveryRow?.delivery_min_order_cents);
     const zones =
       typeof deliveryRow?.delivery_zones === "string" ? deliveryRow.delivery_zones.trim() : "";
+    const coordRow = coordRows.get(restaurant.id);
+    const point = readLatLng(coordRow?.lat, coordRow?.lng);
 
     members.push({
       kind: "member",
@@ -101,6 +110,8 @@ async function loadMembers(): Promise<EatMember[]> {
       offersDelivery: deliveryFeeCents > 0 || deliveryMinCents > 0 || zones.length > 0,
       deliveryFeeCents,
       deliveryMinCents,
+      lat: point?.lat ?? null,
+      lng: point?.lng ?? null,
     });
   }
 
@@ -122,13 +133,30 @@ async function loadListings(): Promise<EatListing[]> {
     .limit(1000);
   if (error || !data) return [];
 
+  // Separate read so a missing lat/lng column never hides the listings.
+  const coords = new Map<string, { lat: number; lng: number }>();
+  const coordResult = await getSupabaseAdmin()
+    .from("directory_listings")
+    .select("id, lat, lng")
+    .not("lat", "is", null)
+    .limit(1000);
+  if (!coordResult.error && coordResult.data) {
+    for (const row of coordResult.data as Record<string, unknown>[]) {
+      const point = readLatLng(row.lat, row.lng);
+      if (point) coords.set(String(row.id), point);
+    }
+  }
+
   return (data as unknown as Record<string, unknown>[])
     .map(mapListing)
     .filter((listing) => listing.name && listing.city)
-    .map(toPublicListing);
+    .map((listing) => toPublicListing(listing, coords.get(listing.id) ?? null));
 }
 
-function toPublicListing(listing: DirectoryListing): EatListing {
+function toPublicListing(
+  listing: DirectoryListing,
+  point: { lat: number; lng: number } | null
+): EatListing {
   return {
     kind: "listing",
     id: listing.id,
@@ -138,6 +166,8 @@ function toPublicListing(listing: DirectoryListing): EatListing {
     phone: listing.phone,
     website: listing.website,
     cuisine: listing.cuisine,
+    lat: point?.lat ?? null,
+    lng: point?.lng ?? null,
   };
 }
 

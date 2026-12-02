@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "../../../../../lib/supabase-server";
+import { saveCoordinates } from "../../../../../lib/geocode";
 import {
   LISTING_COLUMNS,
   isListingId,
@@ -56,7 +57,11 @@ export async function PATCH(request: Request, { params }: Context) {
       return NextResponse.json({ error: "Eintrag konnte nicht gespeichert werden." }, { status: 500 });
     }
 
-    return NextResponse.json({ listing: mapListing(data as unknown as Record<string, unknown>) });
+    const listing = mapListing(data as unknown as Record<string, unknown>);
+    if ("address" in parsed.fields || "city" in parsed.fields) {
+      await saveCoordinates(auth.supabase, "directory_listings", listing.id, listing.address, listing.city);
+    }
+    return NextResponse.json({ listing });
   } catch (error) {
     console.error("Zelloo listing update error:", error);
     return NextResponse.json({ error: "Eintrag konnte nicht gespeichert werden." }, { status: 500 });
