@@ -1,5 +1,6 @@
 import { ADMIN_EMAIL, getSupabaseAdmin } from "./supabase-server";
 import { computeAccess } from "./subscription";
+import { readCuisine } from "./cuisines";
 import {
   citySlug,
   readAddress,
@@ -46,6 +47,19 @@ export async function getRestaurantLocation(
 
   if (error || !data) return { city: null, address: null };
   return { city: readCity(data.city), address: readAddress(data.address) };
+}
+
+// Separate query so a missing cuisine column never breaks the restaurant page.
+export async function getRestaurantCuisine(
+  restaurantId: string | number
+): Promise<string | null> {
+  const { data, error } = await getSupabaseAdmin()
+    .from("restaurants")
+    .select("cuisine")
+    .eq("id", restaurantId)
+    .maybeSingle();
+  if (error || !data) return null;
+  return readCuisine(data.cuisine);
 }
 
 // Only restaurants that entered a city, are not demos and may still take orders.
