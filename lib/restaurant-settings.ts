@@ -12,8 +12,21 @@ export type RestaurantSettings = {
   deliveryFeeCents: number;
   deliveryMinCents: number;
   deliveryZones: string;
+  deliveryRadiusKm: number | null;
+  deliveryMinutes: number | null;
+  location: { lat: number; lng: number } | null;
   waitMinutes: number | null;
 };
+
+export function parseDeliveryRadiusKm(value: unknown): number | null {
+  const number = Number(value);
+  return Number.isFinite(number) && number >= 0.5 && number <= 100 ? number : null;
+}
+
+export function parseDeliveryMinutes(value: unknown): number | null {
+  const number = Number(value);
+  return Number.isInteger(number) && number > 0 && number <= 240 ? number : null;
+}
 
 export const DAY_LABELS_DE = [
   "Montag",
@@ -32,6 +45,9 @@ export const DEFAULT_SETTINGS: RestaurantSettings = {
   deliveryFeeCents: 0,
   deliveryMinCents: 0,
   deliveryZones: "",
+  deliveryRadiusKm: null,
+  deliveryMinutes: null,
+  location: null,
   waitMinutes: null,
 };
 

@@ -18,7 +18,7 @@ export type CartLine = {
   note: string | null;
 };
 
-export type DeliveryInfo = { feeCents: number; minCents: number };
+export type DeliveryInfo = { feeCents: number; minCents: number; minutes?: number | null };
 
 export function cartLineKey(menuItemId: string, options: string[]) {
   return options.length > 0 ? `${menuItemId}::${optionsKey(options)}` : menuItemId;
@@ -308,6 +308,7 @@ export function Cart({
           paused: t.pausedError,
           closed: t.closedError,
           zone: t.zoneError,
+          address: t.addressNotFoundError,
           pickup_time: t.pickupTimeError,
           min_order: t.minOrderError(formatChf(delivery.minCents)),
         };
@@ -674,6 +675,12 @@ export function Cart({
                 {t.deliveryMinInfo(formatChf(delivery.minCents))}
               </p>
             )}
+
+            {isDelivery && delivery.minutes ? (
+              <p role="status" className="text-sm rounded-xl p-3 bg-gray-50 text-gray-600">
+                {t.deliveryTimeInfo(delivery.minutes)}
+              </p>
+            ) : null}
 
             {isDelivery && (
               <label className="flex flex-col gap-1 text-sm font-semibold">

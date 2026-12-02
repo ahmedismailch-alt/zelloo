@@ -5,6 +5,8 @@ import { supabase } from "../../lib/supabase";
 import {
   DAY_LABELS_DE,
   defaultOpeningHours,
+  parseDeliveryMinutes,
+  parseDeliveryRadiusKm,
   parseOpeningHours,
   parseWaitMinutes,
   WAIT_MINUTES_OPTIONS,
@@ -32,6 +34,10 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
   const [reservationsAvailable, setReservationsAvailable] = useState(false);
   const [waitAvailable, setWaitAvailable] = useState(false);
   const [waitMinutes, setWaitMinutes] = useState("");
+  const [areaAvailable, setAreaAvailable] = useState(false);
+  const [radiusKm, setRadiusKm] = useState("");
+  const [deliveryMinutes, setDeliveryMinutes] = useState("");
+  const [hasCoordinates, setHasCoordinates] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -68,6 +74,27 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
         setWaitAvailable(true);
         const savedWait = parseWaitMinutes(waitData.wait_minutes);
         setWaitMinutes(savedWait ? String(savedWait) : "");
+      }
+
+      const { data: areaData, error: areaError } = await supabase
+        .from("restaurants")
+        .select("delivery_radius_km, delivery_minutes")
+        .eq("id", restaurantId)
+        .maybeSingle();
+      if (!cancelled && !areaError && areaData) {
+        setAreaAvailable(true);
+        const savedRadius = parseDeliveryRadiusKm(areaData.delivery_radius_km);
+        const savedMinutes = parseDeliveryMinutes(areaData.delivery_minutes);
+        setRadiusKm(savedRadius !== null ? String(savedRadius) : "");
+        setDeliveryMinutes(savedMinutes !== null ? String(savedMinutes) : "");
+        const { data: coordData, error: coordError } = await supabase
+          .from("restaurants")
+          .select("lat, lng")
+          .eq("id", restaurantId)
+          .maybeSingle();
+        if (!cancelled && !coordError && coordData) {
+          setHasCoordinates(coordData.lat !== null && coordData.lng !== null);
+        }
       }
 
       const { data: reservationData, error: reservationError } = await supabase
@@ -114,6 +141,16 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
       const result = await supabase
         .from("restaurants")
         .update({ wait_minutes: parseWaitMinutes(waitMinutes) })
+        .eq("id", restaurantId);
+      reservationSaveError = result.error;
+    }
+    if (!updateError && !reservationSaveError && areaAvailable) {
+      const result = await supabase
+        .from("restaurants")
+        .update({
+          delivery_radius_km: parseDeliveryRadiusKm(radiusKm.replace(",", ".")),
+          delivery_minutes: parseDeliveryMinutes(deliveryMinutes),
+        })
         .eq("id", restaurantId);
       reservationSaveError = result.error;
     }
@@ -278,6 +315,46 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
             className="min-h-12 rounded-xl border border-gray-300 px-4 text-base"
           />
         </label>
+        {areaAvailable && (
+          <>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold">Lieferradius (km)</span>
+              <span className="text-xs text-gray-500">
+                Maximale Entfernung zu Ihrem Restaurant. Leer lassen für keine Begrenzung in
+                Kilometern.
+              </span>
+              <input
+                inputMode="decimal"
+                value={radiusKm}
+                onChange={(e) => {
+                  setRadiusKm(e.target.value);
+                  setSaved(false);
+                }}
+                placeholder="z. B. 5"
+                className="min-h-12 rounded-xl border border-gray-300 px-4 text-base"
+              />
+              {radiusKm.trim() !== "" && !hasCoordinates && (
+                <span className="text-xs font-medium text-red-700">
+                  Ihre Adresse ist noch nicht verortet. Bitte speichern Sie Stadt und Adresse im
+                  Profil, damit der Lieferradius gilt.
+                </span>
+              )}
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold">Lieferzeit (Minuten)</span>
+              <input
+                inputMode="numeric"
+                value={deliveryMinutes}
+                onChange={(e) => {
+                  setDeliveryMinutes(e.target.value);
+                  setSaved(false);
+                }}
+                placeholder="z. B. 30"
+                className="min-h-12 rounded-xl border border-gray-300 px-4 text-base"
+              />
+            </label>
+          </>
+        )}
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-semibold">Liefergebiete</span>
           <span className="text-xs text-gray-500">

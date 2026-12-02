@@ -5,6 +5,8 @@ import { readLogoUrl } from "./branding";
 import { readLatLng } from "./geo";
 import {
   isOpenNow,
+  parseDeliveryMinutes,
+  parseDeliveryRadiusKm,
   parseOpeningHours,
   parseWaitMinutes,
 } from "./restaurant-settings";
@@ -28,6 +30,8 @@ export type EatMember = {
   offersDelivery: boolean;
   deliveryFeeCents: number;
   deliveryMinCents: number;
+  deliveryRadiusKm: number | null;
+  deliveryMinutes: number | null;
   lat: number | null;
   lng: number | null;
 };
@@ -68,7 +72,7 @@ function readCents(value: unknown) {
 }
 
 async function loadMembers(): Promise<EatMember[]> {
-  const [base, cuisineRows, logoRows, waitRows, hourRows, deliveryRows, coordRows] =
+  const [base, cuisineRows, logoRows, waitRows, hourRows, deliveryRows, coordRows, areaRows] =
     await Promise.all([
       listDirectoryRestaurants(),
       readExtra("cuisine, listed_in_eat"),
@@ -77,6 +81,7 @@ async function loadMembers(): Promise<EatMember[]> {
       readExtra("opening_hours, accepting_orders"),
       readExtra("delivery_fee_cents, delivery_min_order_cents, delivery_zones"),
       readExtra("lat, lng"),
+      readExtra("delivery_radius_km, delivery_minutes"),
     ]);
 
   const members: EatMember[] = [];
@@ -95,6 +100,9 @@ async function loadMembers(): Promise<EatMember[]> {
       typeof deliveryRow?.delivery_zones === "string" ? deliveryRow.delivery_zones.trim() : "";
     const coordRow = coordRows.get(restaurant.id);
     const point = readLatLng(coordRow?.lat, coordRow?.lng);
+    const areaRow = areaRows.get(restaurant.id);
+    const deliveryRadiusKm = parseDeliveryRadiusKm(areaRow?.delivery_radius_km);
+    const deliveryMinutes = parseDeliveryMinutes(areaRow?.delivery_minutes);
 
     members.push({
       kind: "member",
@@ -107,9 +115,15 @@ async function loadMembers(): Promise<EatMember[]> {
       logoUrl: readLogoUrl(logoRows.get(restaurant.id)?.logo_url),
       openNow,
       waitMinutes: parseWaitMinutes(waitRows.get(restaurant.id)?.wait_minutes),
-      offersDelivery: deliveryFeeCents > 0 || deliveryMinCents > 0 || zones.length > 0,
+      offersDelivery:
+        deliveryRadiusKm !== null ||
+        deliveryFeeCents > 0 ||
+        deliveryMinCents > 0 ||
+        zones.length > 0,
       deliveryFeeCents,
       deliveryMinCents,
+      deliveryRadiusKm,
+      deliveryMinutes,
       lat: point?.lat ?? null,
       lng: point?.lng ?? null,
     });
