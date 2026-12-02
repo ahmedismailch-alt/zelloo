@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { OrderBell } from "../../lib/order-bell";
+import { DirectoryListingsPanel } from "../../components/admin/directory-listings-panel";
 
 const ADMIN_EMAIL = "ahmed.ismail.ch@gmail.com";
 const SUPPORT_POLL_INTERVAL_MS = 15000;
@@ -625,6 +626,8 @@ export default function AdminPage() {
                 </ul>
               )}
             </div>
+
+            <DirectoryListingsPanel />
           </>
         )}
       </div>

@@ -1,0 +1,279 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { EatListing, EatMember } from "@/lib/eat-directory";
+import { phoneHref } from "@/lib/directory-listings";
+
+function formatChf(cents: number) {
+  return `CHF ${(cents / 100).toFixed(2)}`;
+}
+
+function matches(query: string, parts: (string | null)[]) {
+  if (!query) return true;
+  return parts.some((part) => part?.toLowerCase().includes(query));
+}
+
+const chipBase =
+  "shrink-0 min-h-11 px-4 rounded-full border text-sm font-semibold transition-colors";
+const chipOff = "border-black/15 bg-white text-black hover:bg-gray-50";
+const chipOn = "border-black bg-black text-white";
+
+export function EatSearch({
+  members,
+  listings,
+}: {
+  members: EatMember[];
+  listings: EatListing[];
+}) {
+  const [query, setQuery] = useState("");
+  const [openOnly, setOpenOnly] = useState(false);
+  const [deliveryOnly, setDeliveryOnly] = useState(false);
+  const [cuisine, setCuisine] = useState<string | null>(null);
+
+  const cuisines = useMemo(() => {
+    const found = new Set<string>();
+    for (const entry of [...members, ...listings]) {
+      if (entry.cuisine) found.add(entry.cuisine);
+    }
+    return [...found].sort((a, b) => a.localeCompare(b, "de"));
+  }, [members, listings]);
+
+  const normalized = query.trim().toLowerCase();
+
+  const visibleMembers = members.filter(
+    (member) =>
+      matches(normalized, [member.name, member.city, member.address, member.cuisine]) &&
+      (!openOnly || member.openNow) &&
+      (!deliveryOnly || member.offersDelivery) &&
+      (!cuisine || member.cuisine === cuisine)
+  );
+
+  // Info-only entries carry no hours or delivery data, so those filters hide them.
+  const visibleListings =
+    openOnly || deliveryOnly
+      ? []
+      : listings.filter(
+          (listing) =>
+            matches(normalized, [listing.name, listing.city, listing.address, listing.cuisine]) &&
+            (!cuisine || listing.cuisine === cuisine)
+        );
+
+  const nothingFound = visibleMembers.length === 0 && visibleListings.length === 0;
+
+  return (
+    <div>
+      <div className="sticky top-0 z-10 -mx-5 bg-white/95 px-5 pb-3 pt-2 backdrop-blur">
+        <label htmlFor="eat-search" className="sr-only">
+          Ort, PLZ oder Restaurant
+        </label>
+        <div className="relative">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="eat-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Ort, PLZ oder Restaurant"
+            autoComplete="off"
+            className="min-h-14 w-full rounded-2xl border-2 border-black bg-white pl-12 pr-4 text-base font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c41e24]"
+          />
+        </div>
+
+        <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1">
+          <button
+            type="button"
+            aria-pressed={openOnly}
+            onClick={() => setOpenOnly((value) => !value)}
+            className={`${chipBase} ${openOnly ? chipOn : chipOff}`}
+          >
+            Jetzt geöffnet
+          </button>
+          <button
+            type="button"
+            aria-pressed={deliveryOnly}
+            onClick={() => setDeliveryOnly((value) => !value)}
+            className={`${chipBase} ${deliveryOnly ? chipOn : chipOff}`}
+          >
+            Lieferung
+          </button>
+          {cuisines.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={cuisine === name}
+              onClick={() => setCuisine((current) => (current === name ? null : name))}
+              className={`${chipBase} ${cuisine === name ? chipOn : chipOff}`}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {nothingFound ? (
+        <div className="mt-8 rounded-2xl border border-black/10 p-6 text-center">
+          <p className="font-bold">Kein Restaurant gefunden.</p>
+          <p className="mt-1 text-sm text-gray-600 text-pretty">
+            Versuchen Sie einen anderen Ort oder entfernen Sie einen Filter.
+          </p>
+        </div>
+      ) : null}
+
+      {visibleMembers.length > 0 ? (
+        <section aria-labelledby="eat-members" className="mt-5">
+          <h2 id="eat-members" className="text-lg font-black">
+            Direkt online bestellen
+          </h2>
+          <ul className="mt-3 flex flex-col gap-3">
+            {visibleMembers.map((member) => (
+              <li key={member.id}>
+                <MemberCard member={member} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {visibleListings.length > 0 ? (
+        <section aria-labelledby="eat-listings" className="mt-8">
+          <h2 id="eat-listings" className="text-lg font-black">
+            Weitere Restaurants
+          </h2>
+          <p className="mt-1 text-sm text-gray-600 text-pretty">
+            Noch nicht bei Zelloo. Hier erhalten Sie nur die Kontaktdaten und bestellen telefonisch.
+          </p>
+          <ul className="mt-3 flex flex-col gap-3">
+            {visibleListings.map((listing) => (
+              <li key={listing.id}>
+                <ListingCard listing={listing} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+function MemberCard({ member }: { member: EatMember }) {
+  return (
+    <Link
+      href={member.href}
+      className="flex gap-4 rounded-2xl border border-black/10 bg-white p-4 shadow-sm transition-colors hover:bg-gray-50"
+    >
+      {member.logoUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={member.logoUrl}
+          alt=""
+          loading="lazy"
+          className="size-16 shrink-0 rounded-xl border border-black/10 object-cover"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-black text-2xl font-black text-white"
+        >
+          {member.name.charAt(0).toUpperCase()}
+        </span>
+      )}
+
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <span className="flex items-start justify-between gap-2">
+          <span className="min-w-0 truncate text-base font-bold">{member.name}</span>
+          <span
+            className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${
+              member.openNow ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"
+            }`}
+          >
+            {member.openNow ? "Geöffnet" : "Geschlossen"}
+          </span>
+        </span>
+        <span className="truncate text-sm text-gray-600">
+          {[member.cuisine, member.city].filter(Boolean).join(" · ")}
+        </span>
+        <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-gray-700">
+          {member.waitMinutes ? <span>ca. {member.waitMinutes} Min.</span> : null}
+          <span>Abholung</span>
+          {member.offersDelivery ? (
+            <span>
+              Lieferung
+              {member.deliveryFeeCents > 0 ? ` ${formatChf(member.deliveryFeeCents)}` : ""}
+              {member.deliveryMinCents > 0
+                ? ` · ab ${formatChf(member.deliveryMinCents)}`
+                : ""}
+            </span>
+          ) : null}
+        </span>
+        <span className="mt-1 text-sm font-bold text-[#c41e24]">Jetzt bestellen</span>
+      </span>
+    </Link>
+  );
+}
+
+function trackCall(id: string) {
+  try {
+    const key = `zelloo-call-${id}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    void fetch("/api/listing-call", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+      keepalive: true,
+    });
+  } catch {
+    // Tracking must never block the call.
+  }
+}
+
+function ListingCard({ listing }: { listing: EatListing }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-white p-4">
+      <div className="min-w-0">
+        <p className="truncate text-base font-bold">{listing.name}</p>
+        <p className="truncate text-sm text-gray-600">
+          {[listing.cuisine, listing.city].filter(Boolean).join(" · ")}
+        </p>
+        {listing.address ? (
+          <p className="truncate text-sm text-gray-500">{listing.address}</p>
+        ) : null}
+      </div>
+      {listing.phone || listing.website ? (
+        <div className="flex gap-2">
+          {listing.phone ? (
+            <a
+              href={phoneHref(listing.phone)}
+              onClick={() => trackCall(listing.id)}
+              className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-black px-4 text-sm font-bold text-white"
+            >
+              Anrufen
+            </a>
+          ) : null}
+          {listing.website ? (
+            <a
+              href={listing.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-black/15 px-4 text-sm font-bold"
+            >
+              Webseite
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

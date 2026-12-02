@@ -11,6 +11,7 @@ import { PrintSettings } from "../../../components/dashboard/print-settings";
 import { ChannelStatus } from "../../../components/dashboard/channel-status";
 import { ShareMenu } from "../../../components/dashboard/share-menu";
 import { BrandingSettings } from "../../../components/dashboard/branding-settings";
+import { EatSettings } from "../../../components/dashboard/eat-settings";
 import { GooglePresence } from "../../../components/dashboard/google-presence";
 import { ReferralCard } from "../../../components/dashboard/referral-card";
 import { WHATSAPP_ORDERS_ENABLED } from "../../../lib/feature-flags";
@@ -445,6 +446,7 @@ export default function SettingsPage() {
             <ReferralCard />
             <OperationsSettings restaurantId={restaurantId} />
             <BrandingSettings restaurantId={restaurantId} />
+            <EatSettings restaurantId={restaurantId} />
             <GooglePresence restaurantId={restaurantId} />
 <PrintSettings />
             <ChannelStatus
