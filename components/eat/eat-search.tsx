@@ -6,6 +6,7 @@ import type { EatListing, EatMember } from "@/lib/eat-directory";
 import { phoneHref } from "@/lib/directory-listings";
 import { distanceKm, formatDistance } from "@/lib/geo";
 import { LocationBar, type UserLocation } from "@/components/eat/location-bar";
+import { RatingBadge } from "@/components/rating-badge";
 
 function formatChf(cents: number) {
   return `CHF ${(cents / 100).toFixed(2)}`;
@@ -31,6 +32,7 @@ export function EatSearch({
   const [query, setQuery] = useState("");
   const [openOnly, setOpenOnly] = useState(false);
   const [deliveryOnly, setDeliveryOnly] = useState(false);
+  const [bestRated, setBestRated] = useState(false);
   const [cuisine, setCuisine] = useState<string | null>(null);
   const [location, setLocation] = useState<UserLocation | null>(null);
 
@@ -71,7 +73,7 @@ export function EatSearch({
       .map(({ item }) => item);
   }
 
-  const visibleMembers = byDistance(
+  const nearbyMembers = byDistance(
     members.filter(
       (member) =>
         matches(normalized, [member.name, member.city, member.address, member.cuisine]) &&
@@ -80,6 +82,16 @@ export function EatSearch({
         (!cuisine || member.cuisine === cuisine)
     )
   );
+
+  // Array.sort is stable, so equal ratings keep the distance order.
+  const visibleMembers = bestRated
+    ? [...nearbyMembers].sort((a, b) => {
+        if (a.ratingAverage === null && b.ratingAverage === null) return 0;
+        if (a.ratingAverage === null) return 1;
+        if (b.ratingAverage === null) return -1;
+        return b.ratingAverage - a.ratingAverage;
+      })
+    : nearbyMembers;
 
   // Info-only entries carry no hours or delivery data, so those filters hide them.
   const visibleListings =
@@ -143,6 +155,14 @@ export function EatSearch({
             className={`${chipBase} ${deliveryOnly ? chipOn : chipOff}`}
           >
             Lieferung
+          </button>
+          <button
+            type="button"
+            aria-pressed={bestRated}
+            onClick={() => setBestRated((value) => !value)}
+            className={`${chipBase} ${bestRated ? chipOn : chipOff}`}
+          >
+            Beste Bewertung
           </button>
           {cuisines.map((name) => (
             <button
@@ -242,7 +262,12 @@ function MemberCard({ member, distance }: { member: EatMember; distance: number 
             .filter(Boolean)
             .join(" · ")}
         </span>
-        <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-gray-700">
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-gray-700">
+          {member.ratingAverage !== null ? (
+            <RatingBadge average={member.ratingAverage} count={member.ratingCount} />
+          ) : (
+            <span className="font-bold text-gray-500">Neu</span>
+          )}
           {member.waitMinutes ? <span>ca. {member.waitMinutes} Min.</span> : null}
           <span>Abholung</span>
           {member.offersDelivery ? (

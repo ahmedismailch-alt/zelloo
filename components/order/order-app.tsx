@@ -1,6 +1,7 @@
 "use client";
 
 import { Logo } from "@/components/logo";
+import { RatingBadge } from "@/components/rating-badge";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { PublicMenuItem, VenueType } from "../../lib/supabase-server";
 import { readableTextColor } from "../../lib/branding";
@@ -80,6 +81,7 @@ type Props = {
   googleReviewUrl?: string | null;
   popularItemNames?: string[];
   waitMinutes?: number | null;
+  rating?: { average: number; count: number } | null;
   openingHours?: OpeningHours | null;
   reservation?: { maxParty: number; openingHours: OpeningHours | null } | null;
   info?: RestaurantInfoData | null;
@@ -105,6 +107,7 @@ export function OrderApp({
   googleReviewUrl = null,
   popularItemNames = [],
   waitMinutes = null,
+  rating = null,
   openingHours = null,
   reservation = null,
   info = null,
@@ -401,6 +404,13 @@ export function OrderApp({
                 <h1 className="text-3xl font-black text-balance break-words">
                   {restaurantName}
                 </h1>
+                {rating && (
+                  <RatingBadge
+                    average={rating.average}
+                    count={rating.count}
+                    className="text-white"
+                  />
+                )}
               </div>
               <button
                 type="button"

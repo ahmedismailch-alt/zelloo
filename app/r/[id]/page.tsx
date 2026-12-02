@@ -13,6 +13,7 @@ import {
 import { getRestaurantLocation } from "../../../lib/restaurant-directory";
 import { restaurantUrl } from "../../../lib/restaurant-location";
 import { getReservationConfig } from "../../../lib/reservations-server";
+import { loadRatingSummary, publicAverage } from "../../../lib/ratings";
 import {
   getBranding,
   getCategoryImages,
@@ -132,6 +133,7 @@ export default async function RestaurantOrderPage({
     branding,
     googleReviewUrl,
     location,
+    ratingSummary,
   ] = await Promise.all([
     getRestaurant(id),
     getOrderableMenu(id),
@@ -147,9 +149,12 @@ export default async function RestaurantOrderPage({
     getBranding(id),
     getGoogleReviewUrl(id),
     getRestaurantLocation(id).catch(() => ({ city: null, address: null })),
+    isDemoPromise.then((demo) => (demo ? null : loadRatingSummary(id))),
   ]);
 
   if (!restaurant) notFound();
+
+  const ratingAverage = publicAverage(ratingSummary);
 
   const structuredData = isDemo
     ? null
@@ -199,6 +204,11 @@ export default async function RestaurantOrderPage({
       googleReviewUrl={googleReviewUrl}
       popularItemNames={popularItemNames}
       waitMinutes={settings.waitMinutes}
+      rating={
+        ratingAverage !== null && ratingSummary
+          ? { average: ratingAverage, count: ratingSummary.count }
+          : null
+      }
       openingHours={settings.openingHours}
       info={
         isDemo

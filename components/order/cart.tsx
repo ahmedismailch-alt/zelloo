@@ -113,6 +113,7 @@ export function Cart({
   const lastStatusRef = useRef<OrderStatus>("new");
   const [prepMinutes, setPrepMinutes] = useState<number | null>(null);
   const [rating, setRating] = useState<number | null>(null);
+  const [ratingComment, setRatingComment] = useState("");
   const [ratingSent, setRatingSent] = useState(false);
   const [ratingError, setRatingError] = useState(false);
   const [ratingSending, setRatingSending] = useState(false);
@@ -155,9 +156,8 @@ export function Cart({
     };
   }, [phone, restaurantId, table]);
 
-  async function submitRating(stars: number) {
-    if (!confirmed || ratingSending || ratingSent) return;
-    setRating(stars);
+  async function submitRating() {
+    if (!confirmed || rating === null || ratingSending || ratingSent) return;
     setRatingSending(true);
     setRatingError(false);
     try {
@@ -166,7 +166,11 @@ export function Cart({
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ restaurantId, rating: stars }),
+          body: JSON.stringify({
+            restaurantId,
+            rating,
+            comment: ratingComment.trim() || undefined,
+          }),
         }
       );
       if (!response.ok) throw new Error("rating failed");
@@ -492,8 +496,9 @@ export function Cart({
                         <button
                           key={star}
                           type="button"
-                          onClick={() => submitRating(star)}
+                          onClick={() => setRating(star)}
                           disabled={ratingSending}
+                          aria-pressed={rating === star}
                           aria-label={t.rateStar(star)}
                           className="size-11 flex items-center justify-center disabled:opacity-60"
                         >
@@ -508,6 +513,30 @@ export function Cart({
                       );
                     })}
                   </div>
+                  {rating !== null && (
+                    <>
+                      <label htmlFor="rating-comment" className="text-sm text-white/80">
+                        {t.rateComment}
+                      </label>
+                      <textarea
+                        id="rating-comment"
+                        value={ratingComment}
+                        onChange={(event) => setRatingComment(event.target.value)}
+                        maxLength={500}
+                        rows={3}
+                        disabled={ratingSending}
+                        className="w-full rounded-xl bg-white p-3 text-base text-black"
+                      />
+                      <button
+                        type="button"
+                        onClick={submitRating}
+                        disabled={ratingSending}
+                        className="min-h-11 rounded-xl bg-white px-4 font-bold text-black disabled:opacity-60"
+                      >
+                        {t.rateSubmit}
+                      </button>
+                    </>
+                  )}
                   {ratingError && (
                     <p role="alert" className="text-xs text-white/80">
                       {t.rateError}
@@ -534,6 +563,7 @@ export function Cart({
               setConfirmed(null);
               setOpen(false);
               setRating(null);
+              setRatingComment("");
               setRatingSent(false);
               setRatingError(false);
             }}

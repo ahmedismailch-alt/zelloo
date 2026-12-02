@@ -3,6 +3,7 @@ import { listDirectoryRestaurants } from "./restaurant-directory";
 import { readCuisine } from "./cuisines";
 import { readLogoUrl } from "./branding";
 import { readLatLng } from "./geo";
+import { loadRatingSummaries, publicAverage } from "./ratings";
 import {
   isOpenNow,
   parseDeliveryMinutes,
@@ -32,6 +33,8 @@ export type EatMember = {
   deliveryMinCents: number;
   deliveryRadiusKm: number | null;
   deliveryMinutes: number | null;
+  ratingAverage: number | null;
+  ratingCount: number;
   lat: number | null;
   lng: number | null;
 };
@@ -72,7 +75,17 @@ function readCents(value: unknown) {
 }
 
 async function loadMembers(): Promise<EatMember[]> {
-  const [base, cuisineRows, logoRows, waitRows, hourRows, deliveryRows, coordRows, areaRows] =
+  const [
+    base,
+    cuisineRows,
+    logoRows,
+    waitRows,
+    hourRows,
+    deliveryRows,
+    coordRows,
+    areaRows,
+    ratings,
+  ] =
     await Promise.all([
       listDirectoryRestaurants(),
       readExtra("cuisine, listed_in_eat"),
@@ -82,6 +95,7 @@ async function loadMembers(): Promise<EatMember[]> {
       readExtra("delivery_fee_cents, delivery_min_order_cents, delivery_zones"),
       readExtra("lat, lng"),
       readExtra("delivery_radius_km, delivery_minutes"),
+      loadRatingSummaries(),
     ]);
 
   const members: EatMember[] = [];
@@ -124,6 +138,8 @@ async function loadMembers(): Promise<EatMember[]> {
       deliveryMinCents,
       deliveryRadiusKm,
       deliveryMinutes,
+      ratingAverage: publicAverage(ratings.get(restaurant.id)),
+      ratingCount: ratings.get(restaurant.id)?.count ?? 0,
       lat: point?.lat ?? null,
       lng: point?.lng ?? null,
     });
