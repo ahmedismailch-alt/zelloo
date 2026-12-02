@@ -49,6 +49,8 @@ export function HelpAssistant() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [limitReached, setLimitReached] = useState(false);
+  const [failedQuestion, setFailedQuestion] = useState<string | null>(null);
+  const [failedReport, setFailedReport] = useState<"sending" | "sent" | "error" | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -72,6 +74,8 @@ export function HelpAssistant() {
     setMessages(next);
     setInput("");
     setError(null);
+    setFailedQuestion(null);
+    setFailedReport(null);
     setLoading(true);
 
     try {
@@ -97,6 +101,7 @@ export function HelpAssistant() {
       }
       if (!res.ok || !data?.answer) {
         setError(data?.error ?? "Der Hilfe-Assistent ist gerade nicht erreichbar.");
+        if (data?.unavailable || res.status >= 500) setFailedQuestion(question);
         return;
       }
 
@@ -106,8 +111,27 @@ export function HelpAssistant() {
       ]);
     } catch {
       setError("Der Hilfe-Assistent ist gerade nicht erreichbar.");
+      setFailedQuestion(question);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function reportFailedQuestion() {
+    if (!failedQuestion) return;
+    setFailedReport("sending");
+    try {
+      const token = await getToken();
+      if (!token) throw new Error("no session");
+      const res = await fetch("/api/restaurant-messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ report: `[Hilfe-Assistent] ${failedQuestion}` }),
+      });
+      if (!res.ok) throw new Error("report failed");
+      setFailedReport("sent");
+    } catch {
+      setFailedReport("error");
     }
   }
 
@@ -255,9 +279,34 @@ export function HelpAssistant() {
                 </div>
               )}
               {error && (
-                <p role="alert" className="text-sm font-semibold text-red-700">
-                  {error}
-                </p>
+                <div className="flex flex-col items-start gap-2">
+                  <p role="alert" className="text-sm font-semibold text-red-700">
+                    {error}
+                  </p>
+                  {failedQuestion && (
+                    <>
+                      {failedReport === "sent" ? (
+                        <p className="text-sm font-semibold text-green-700">
+                          Gesendet. Das Zelloo-Team meldet sich bei Ihnen.
+                        </p>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={failedReport === "sending"}
+                          onClick={() => void reportFailedQuestion()}
+                          className="min-h-11 rounded-xl bg-black px-4 text-sm font-bold text-white active:bg-gray-800 disabled:opacity-60"
+                        >
+                          {failedReport === "sending" ? "Wird gesendet..." : "An Zelloo melden"}
+                        </button>
+                      )}
+                      {failedReport === "error" && (
+                        <p className="text-sm text-red-700">
+                          Senden fehlgeschlagen. Bitte versuchen Sie es erneut.
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
               )}
               <div ref={endRef} />
             </div>

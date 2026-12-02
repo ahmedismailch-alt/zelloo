@@ -63,7 +63,11 @@ export async function POST(request: Request) {
   try {
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ error: "OPENAI_API_KEY fehlt." }, { status: 500 });
+      console.error("Zelloo help assistant: OPENAI_API_KEY is not set");
+      return NextResponse.json(
+        { error: "Der Hilfe-Assistent ist gerade nicht verfügbar.", unavailable: true },
+        { status: 503 }
+      );
     }
 
     const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
@@ -143,7 +147,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Zelloo help assistant error:", error);
     return NextResponse.json(
-      { error: "Der Hilfe-Assistent ist gerade nicht erreichbar." },
+      { error: "Der Hilfe-Assistent ist gerade nicht erreichbar.", unavailable: true },
       { status: 500 }
     );
   }
