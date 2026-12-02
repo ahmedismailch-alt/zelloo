@@ -9,6 +9,28 @@ export const runtime = "nodejs";
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const MAX_COMMENT_LENGTH = 500;
+
+function cleanComment(value: unknown) {
+  if (typeof value !== "string") return "";
+  return value.replace(/\s+/g, " ").trim().slice(0, MAX_COMMENT_LENGTH);
+}
+
+async function saveRating(
+  id: string,
+  restaurantId: string,
+  values: Record<string, unknown>
+) {
+  return getSupabaseAdmin()
+    .from("orders")
+    .update(values)
+    .eq("id", id)
+    .eq("restaurant_id", restaurantId)
+    .is("rating", null)
+    .select("id")
+    .maybeSingle();
+}
+
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -22,9 +44,10 @@ export async function POST(
     return NextResponse.json({ error: "Ungültige Anfrage." }, { status: 400 });
   }
 
-  const { restaurantId, rating } = (body ?? {}) as {
+  const { restaurantId, rating, comment } = (body ?? {}) as {
     restaurantId?: unknown;
     rating?: unknown;
+    comment?: unknown;
   };
 
   if (
@@ -38,18 +61,23 @@ export async function POST(
     return NextResponse.json({ error: "Ungültige Anfrage." }, { status: 400 });
   }
 
-  try {
-    const { data, error } = await getSupabaseAdmin()
-      .from("orders")
-      .update({ rating })
-      .eq("id", id)
-      .eq("restaurant_id", restaurantId)
-      .is("rating", null)
-      .select("id")
-      .maybeSingle();
+  const text = cleanComment(comment);
 
-    if (error) throw error;
-    if (!data) {
+  try {
+    let result = await saveRating(
+      id,
+      restaurantId,
+      text ? { rating, rating_comment: text } : { rating }
+    );
+
+    // The comment column may not exist yet; the stars must still be saved.
+    if (result.error && text) {
+      console.error("Zelloo rating comment not saved:", result.error);
+      result = await saveRating(id, restaurantId, { rating });
+    }
+
+    if (result.error) throw result.error;
+    if (!result.data) {
       return NextResponse.json(
         { error: "Bestellung nicht gefunden oder bereits bewertet." },
         { status: 404 }

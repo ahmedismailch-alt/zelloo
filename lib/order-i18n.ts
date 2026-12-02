@@ -148,6 +148,7 @@ export type OrderStrings = {
   rateThanks: string;
   rateError: string;
   rateGoogle: string;
+  rateComment: string;
   notifyButton: string;
   notifyOn: string;
   notifyDenied: string;
@@ -283,6 +284,7 @@ const de: OrderStrings = {
   rateThanks: "Danke für Ihre Bewertung!",
   rateError: "Bewertung konnte nicht gesendet werden.",
   rateGoogle: "Auch auf Google bewerten",
+  rateComment: "Möchten Sie etwas hinzufügen? (optional)",
   notifyButton: "Benachrichtigen, wenn bereit",
   notifyOn: "Sie werden benachrichtigt, sobald Ihre Bestellung bereit ist.",
   notifyDenied: "Benachrichtigungen sind im Browser blockiert.",
@@ -419,6 +421,7 @@ const fr: OrderStrings = {
   rateThanks: "Merci pour votre évaluation!",
   rateError: "L'évaluation n'a pas pu être envoyée.",
   rateGoogle: "Évaluer aussi sur Google",
+  rateComment: "Souhaitez-vous ajouter quelque chose ? (facultatif)",
   notifyButton: "Me prévenir quand c'est prêt",
   notifyOn: "Vous serez prévenu dès que votre commande sera prête.",
   notifyDenied: "Les notifications sont bloquées dans le navigateur.",
@@ -555,6 +558,7 @@ const it: OrderStrings = {
   rateThanks: "Grazie per la tua valutazione!",
   rateError: "Non è stato possibile inviare la valutazione.",
   rateGoogle: "Valuta anche su Google",
+  rateComment: "Vuoi aggiungere qualcosa? (facoltativo)",
   notifyButton: "Avvisami quando è pronto",
   notifyOn: "Riceverai un avviso appena il tuo ordine sarà pronto.",
   notifyDenied: "Le notifiche sono bloccate nel browser.",
@@ -691,6 +695,7 @@ const en: OrderStrings = {
   rateThanks: "Thanks for your rating!",
   rateError: "Your rating could not be sent.",
   rateGoogle: "Also review us on Google",
+  rateComment: "Want to add something? (optional)",
   notifyButton: "Notify me when it's ready",
   notifyOn: "We'll notify you as soon as your order is ready.",
   notifyDenied: "Notifications are blocked in your browser.",
@@ -828,6 +833,7 @@ const ar: OrderStrings = {
   rateThanks: "شكراً على تقييمك!",
   rateError: "لم نتمكن من إرسال التقييم.",
   rateGoogle: "قيّمنا أيضاً على Google",
+  rateComment: "هل تريد إضافة شيء؟ (اختياري)",
   notifyButton: "نبّهني عندما يكون جاهزاً",
   notifyOn: "سننبّهك فور أن يصبح طلبك جاهزاً.",
   notifyDenied: "الإشعارات محظورة في المتصفح.",
@@ -960,6 +966,7 @@ const tr: OrderStrings = {
   rateThanks: "Değerlendirmeniz için teşekkürler!",
   rateError: "Değerlendirme gönderilemedi.",
   rateGoogle: "Google'da da değerlendirin",
+  rateComment: "Eklemek ister misiniz? (isteğe bağlı)",
   notifyButton: "Hazır olunca haber ver",
   notifyOn: "Siparişiniz hazır olur olmaz size haber vereceğiz.",
   notifyDenied: "Bildirimler tarayıcıda engellenmiş.",
