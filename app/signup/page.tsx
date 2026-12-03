@@ -8,6 +8,7 @@ export default function SignupPage() {
   const [restaurantName, setRestaurantName] = useState("");
   const [restaurantUrl, setRestaurantUrl] = useState("");
   const [venueType, setVenueType] = useState("restaurant");
+  const [city, setCity] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -34,6 +35,7 @@ export default function SignupPage() {
           restaurant_name: restaurantName.trim(),
           restaurant_url: restaurantUrl.trim(),
           venue_type: venueType,
+          city: city.trim().replace(/\s+/g, " ").slice(0, 60),
           ...(referralCode ? { referral_code: referralCode } : {}),
         },
         emailRedirectTo: `${window.location.origin}/dashboard`,
@@ -107,6 +109,22 @@ export default function SignupPage() {
                 <option value="shisha_bar">Shisha Bar</option>
               </select>
             </label>
+
+            <div>
+              <input
+                type="text"
+                placeholder="Stadt (z. B. Zürich)"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                required
+                maxLength={60}
+                autoComplete="address-level2"
+                className="w-full p-3 rounded-lg bg-black border border-zinc-700 text-base"
+              />
+              <p className="text-xs text-gray-500 mt-2">
+                Damit Gäste Ihren Betrieb in Ihrer Stadt finden.
+              </p>
+            </div>
 
             <div>
               <input

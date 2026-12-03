@@ -30,7 +30,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const restaurants = await loadSeoRestaurants()
     const citySlugs = [...new Set(restaurants.map((restaurant) => restaurant.citySlug))]
 
-    pages.push({ url: `${BASE_URL}/restaurants`, changeFrequency: "daily", priority: 0.8 })
+    if (restaurants.length > 0) {
+      pages.push({ url: `${BASE_URL}/restaurants`, changeFrequency: "daily", priority: 0.8 })
+    }
     for (const slug of citySlugs) {
       pages.push({ url: `${BASE_URL}/restaurants/${slug}`, changeFrequency: "daily", priority: 0.7 })
       const cityRestaurants = restaurants.filter((restaurant) => restaurant.citySlug === slug)
