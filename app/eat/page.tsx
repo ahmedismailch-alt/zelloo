@@ -3,19 +3,29 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { EatSearch } from "@/components/eat/eat-search";
 import { loadEatEntries } from "@/lib/eat-directory";
-import { SITE_URL } from "@/lib/restaurant-location";
+import { citySlug, SITE_URL } from "@/lib/restaurant-location";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Zelloo Eat · Direkt beim Restaurant bestellen",
+  title: "Restaurants in meiner Nähe online bestellen · Zelloo Eat",
   description:
-    "Restaurants und Cafés in der Schweiz direkt bestellen: Abholung oder Lieferung, Bezahlung vor Ort, ohne Plattform-Kommission.",
+    "Restaurants und Cafés in Ihrer Nähe direkt bestellen: Abholung oder Lieferung in der Schweiz, Bezahlung vor Ort, ohne Plattform-Kommission.",
   alternates: { canonical: `${SITE_URL}/eat` },
+  openGraph: {
+    title: "Restaurants in meiner Nähe online bestellen · Zelloo Eat",
+    description:
+      "Restaurants und Cafés in Ihrer Nähe direkt bestellen: Abholung oder Lieferung, ohne Plattform-Kommission.",
+    url: `${SITE_URL}/eat`,
+    locale: "de_CH",
+  },
 };
 
 export default async function EatPage() {
   const { members, listings } = await loadEatEntries();
+  const cities = [
+    ...new Map(members.map((member) => [citySlug(member.city), member.city])).entries(),
+  ].sort((a, b) => a[1].localeCompare(b[1], "de"));
 
   return (
     <div className="min-h-screen bg-white">
@@ -36,6 +46,24 @@ export default async function EatPage() {
         <div className="mt-5">
           <EatSearch members={members} listings={listings} />
         </div>
+
+        {cities.length > 0 ? (
+          <nav aria-label="Städte" className="mt-12">
+            <h2 className="text-lg font-bold">Restaurants nach Stadt</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {cities.map(([slug, name]) => (
+                <li key={slug}>
+                  <Link
+                    href={`/restaurants/${slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-black/10 px-4 text-sm font-semibold hover:bg-gray-50"
+                  >
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
 
         <p className="mt-12 text-sm text-gray-500">
           Sie führen ein Restaurant oder Café?{" "}

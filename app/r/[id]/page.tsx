@@ -10,7 +10,10 @@ import {
   getNextOpening,
   type OpeningHours,
 } from "../../../lib/restaurant-settings";
-import { getRestaurantLocation } from "../../../lib/restaurant-directory";
+import {
+  getRestaurantCuisine,
+  getRestaurantLocation,
+} from "../../../lib/restaurant-directory";
 import { restaurantUrl } from "../../../lib/restaurant-location";
 import { getReservationConfig } from "../../../lib/reservations-server";
 import { loadRatingSummary, publicAverage } from "../../../lib/ratings";
@@ -134,6 +137,7 @@ export default async function RestaurantOrderPage({
     googleReviewUrl,
     location,
     ratingSummary,
+    cuisine,
   ] = await Promise.all([
     getRestaurant(id),
     getOrderableMenu(id),
@@ -150,6 +154,7 @@ export default async function RestaurantOrderPage({
     getGoogleReviewUrl(id),
     getRestaurantLocation(id).catch(() => ({ city: null, address: null })),
     isDemoPromise.then((demo) => (demo ? null : loadRatingSummary(id))),
+    getRestaurantCuisine(id).catch(() => null),
   ]);
 
   if (!restaurant) notFound();
@@ -166,6 +171,12 @@ export default async function RestaurantOrderPage({
         address: location.address,
         logoUrl: branding.logoUrl,
         openingHours: settings.openingHours,
+        cuisine,
+        acceptsReservations: reservationConfig?.enabled === true,
+        rating:
+          ratingAverage !== null && ratingSummary
+            ? { average: ratingAverage, count: ratingSummary.count }
+            : null,
       });
 
   return (
@@ -253,6 +264,9 @@ function buildRestaurantJsonLd(input: {
   address: string | null;
   logoUrl: string | null;
   openingHours: OpeningHours | null;
+  cuisine: string | null;
+  acceptsReservations: boolean;
+  rating: { average: number; count: number } | null;
 }) {
   const url = restaurantUrl(input.id);
   const hours = (input.openingHours ?? [])
@@ -275,7 +289,19 @@ function buildRestaurantJsonLd(input: {
     name: input.name,
     url,
     hasMenu: url,
-    acceptsReservations: false,
+    acceptsReservations: input.acceptsReservations,
+    ...(input.cuisine ? { servesCuisine: input.cuisine } : {}),
+    ...(input.rating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: input.rating.average,
+            ratingCount: input.rating.count,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     ...(input.phone ? { telephone: input.phone } : {}),
     ...(input.logoUrl ? { image: input.logoUrl } : {}),
     ...(input.city || input.address

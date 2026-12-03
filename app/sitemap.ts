@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { listDirectoryRestaurants } from "@/lib/restaurant-directory"
+import { listCuisines, loadSeoRestaurants } from "@/lib/seo-directory"
 
 const BASE_URL = "https://zelloo.ch"
 
@@ -27,12 +27,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   try {
-    const restaurants = await listDirectoryRestaurants()
+    const restaurants = await loadSeoRestaurants()
     const citySlugs = [...new Set(restaurants.map((restaurant) => restaurant.citySlug))]
 
     pages.push({ url: `${BASE_URL}/restaurants`, changeFrequency: "daily", priority: 0.8 })
     for (const slug of citySlugs) {
       pages.push({ url: `${BASE_URL}/restaurants/${slug}`, changeFrequency: "daily", priority: 0.7 })
+      const cityRestaurants = restaurants.filter((restaurant) => restaurant.citySlug === slug)
+      for (const cuisine of listCuisines(cityRestaurants)) {
+        pages.push({
+          url: `${BASE_URL}/restaurants/${slug}/${cuisine.slug}`,
+          changeFrequency: "daily",
+          priority: 0.7,
+        })
+      }
     }
     for (const restaurant of restaurants) {
       pages.push({ url: `${BASE_URL}/r/${restaurant.slug ?? restaurant.id}`, changeFrequency: "weekly", priority: 0.6 })
