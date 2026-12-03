@@ -436,21 +436,40 @@ export default function DashboardPage() {
         const createdColumns =
           "id, name, source_url, subscription_status, subscription_plan, current_period_end";
 
-        let { data: created, error: insertError } = await supabase
-          .from("restaurants")
-          .insert({ ...baseRow, venue_type: metadataVenueType })
-          .select(createdColumns)
-          .single();
+        const metadataCity =
+          typeof user.user_metadata?.city === "string"
+            ? user.user_metadata.city.trim().replace(/\s+/g, " ").slice(0, 60)
+            : "";
 
-        // venue_type column may not exist yet; create the restaurant without it.
-        if (insertError) {
-          const retry = await supabase
+        // Optional columns (city, venue_type) may not exist yet; fall back to fewer fields.
+        const candidateRows = [
+          ...(metadataCity
+            ? [{ ...baseRow, venue_type: metadataVenueType, city: metadataCity }]
+            : []),
+          { ...baseRow, venue_type: metadataVenueType },
+          baseRow,
+        ];
+
+        let created: Awaited<
+          ReturnType<typeof insertRestaurant>
+        >["data"] = null;
+        let insertError: Awaited<
+          ReturnType<typeof insertRestaurant>
+        >["error"] = null;
+
+        function insertRestaurant(row: (typeof candidateRows)[number]) {
+          return supabase
             .from("restaurants")
-            .insert(baseRow)
+            .insert(row)
             .select(createdColumns)
             .single();
-          created = retry.data;
-          insertError = retry.error;
+        }
+
+        for (const row of candidateRows) {
+          const result = await insertRestaurant(row);
+          created = result.data;
+          insertError = result.error;
+          if (!insertError) break;
         }
 
         if (insertError) throw insertError;
