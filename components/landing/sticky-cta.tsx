@@ -3,30 +3,30 @@
 import { useEffect, useState } from "react"
 import { heroCopy, useLang } from "./language-switcher"
 
-const SHOW_AFTER_SCROLL_PX = 700
-
-export function StickyCta({ hideNearId }: { hideNearId: string }) {
+export function StickyCta() {
   const { lang } = useLang()
   const h = heroCopy[lang]
-  const [pastHero, setPastHero] = useState(false)
-  const [nearFinalCta, setNearFinalCta] = useState(false)
+  const [ctaOnScreen, setCtaOnScreen] = useState(true)
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > SHOW_AFTER_SCROLL_PX)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    const targets = Array.from(document.querySelectorAll("[data-cta]"))
+    if (targets.length === 0) {
+      setCtaOnScreen(false)
+      return
+    }
+    const onScreen = new Set<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target)
+        else onScreen.delete(entry.target)
+      }
+      setCtaOnScreen(onScreen.size > 0)
+    })
+    targets.forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    const target = document.getElementById(hideNearId)
-    if (!target) return
-    const observer = new IntersectionObserver(([entry]) => setNearFinalCta(entry.isIntersecting))
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [hideNearId])
-
-  const visible = pastHero && !nearFinalCta
+  const visible = !ctaOnScreen
 
   return (
     <div

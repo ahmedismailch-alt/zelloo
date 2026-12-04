@@ -54,7 +54,7 @@ export function HeroContent() {
         </div>
 
         <div className="flex flex-wrap gap-3 mt-5">
-          <a href="/dashboard" className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
+          <a href="/dashboard" data-cta className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
             {t.cta}
           </a>
           <a
