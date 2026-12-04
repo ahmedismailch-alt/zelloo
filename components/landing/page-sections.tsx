@@ -85,11 +85,11 @@ export function PageSections() {
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.featuresTitle}</h2>
           <p className="text-gray-500 text-center mt-2">{p.featuresSubtitle}</p>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 mt-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-8 sm:mt-10">
             {p.features.map((feature) => (
-              <div key={feature.title} className="border rounded-2xl p-5">
-                <h3 className="font-bold">{feature.title}</h3>
-                <p className="text-gray-500 text-sm mt-1.5 leading-relaxed">{feature.desc}</p>
+              <div key={feature.title} className="border rounded-2xl p-4 sm:p-5">
+                <h3 className="font-bold text-sm sm:text-base leading-snug">{feature.title}</h3>
+                <p className="text-gray-500 text-xs sm:text-sm mt-1.5 leading-relaxed">{feature.desc}</p>
               </div>
             ))}
           </div>
