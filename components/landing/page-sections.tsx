@@ -3,6 +3,7 @@
 import { Logo } from "@/components/logo";
 import { AnimatedJourney } from "@/components/landing/animated-journey"
 import { Faq } from "./faq"
+import { FeaturesGrid } from "./features-grid"
 import { conversionCopy, googleCopy, heroCopy, mwstCopy, pageCopy, reservationCopy, useLang } from "./language-switcher"
 import { StickyCta } from "./sticky-cta"
 
@@ -18,7 +19,7 @@ export function PageSections() {
 
   return (
     <div dir={isRtl ? "rtl" : "ltr"}>
-      <StickyCta hideNearId="final-cta" />
+      <StickyCta />
       {/* How it works */}
       <div className="bg-[#f7f7f7] mt-16 py-16">
         <div className="max-w-[1200px] mx-auto px-6">
@@ -85,14 +86,7 @@ export function PageSections() {
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.featuresTitle}</h2>
           <p className="text-gray-500 text-center mt-2">{p.featuresSubtitle}</p>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 mt-10">
-            {p.features.map((feature) => (
-              <div key={feature.title} className="border rounded-2xl p-5">
-                <h3 className="font-bold">{feature.title}</h3>
-                <p className="text-gray-500 text-sm mt-1.5 leading-relaxed">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
+          <FeaturesGrid features={p.features} lang={lang} />
         </div>
       </div>
 
@@ -288,6 +282,7 @@ export function PageSections() {
             </ul>
             <a
               href="/dashboard"
+              data-cta
               className="inline-flex items-center bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg mt-6 min-h-11"
             >
               {h.cta}
@@ -343,6 +338,7 @@ export function PageSections() {
           </ul>
           <a
             href="/dashboard"
+            data-cta
             className="inline-flex items-center bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg mt-8 min-h-11"
           >
             {h.cta}
@@ -364,6 +360,7 @@ export function PageSections() {
           <p className="text-gray-500 mt-2">{p.finalCtaSubtitle}</p>
           <a
             href="/dashboard"
+            data-cta
             className="inline-block bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg mt-6 min-h-11"
           >
             {h.cta}
