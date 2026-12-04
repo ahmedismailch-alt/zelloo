@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 
 const STEP_DURATION_MS = 3200
@@ -15,16 +15,27 @@ export function AnimatedJourney({
   ]
 }) {
   const [activeStep, setActiveStep] = useState(0)
+  const [inView, setInView] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const node = rootRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!inView) return
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length)
     }, STEP_DURATION_MS)
     return () => clearInterval(interval)
-  }, [steps.length])
+  }, [inView, steps.length])
 
   return (
-    <div className="grid md:grid-cols-[1fr_1.1fr] gap-10 items-center">
+    <div ref={rootRef} className="grid md:grid-cols-[1fr_1.1fr] gap-10 items-center">
       {/* Step list */}
       <div className="space-y-3 order-2 md:order-1">
         {steps.map((step, index) => {
