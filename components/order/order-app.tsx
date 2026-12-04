@@ -394,7 +394,7 @@ export function OrderApp({
             <div className="flex items-start justify-between gap-3">
               <div className="flex flex-col gap-1">
                 {logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+                   
                   <img
                     src={logoUrl}
                     alt=""
