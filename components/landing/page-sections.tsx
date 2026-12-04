@@ -5,6 +5,7 @@ import { AnimatedJourney } from "@/components/landing/animated-journey"
 import { Faq } from "./faq"
 import { FeaturesGrid } from "./features-grid"
 import { conversionCopy, googleCopy, heroCopy, mwstCopy, pageCopy, reservationCopy, useLang } from "./language-switcher"
+import { navCopy } from "./site-nav"
 import { StickyCta } from "./sticky-cta"
 
 export function PageSections() {
@@ -15,13 +16,14 @@ export function PageSections() {
   const m = mwstCopy[lang]
   const h = heroCopy[lang]
   const cv = conversionCopy[lang]
+  const nav = navCopy[lang]
   const isRtl = lang === "ar"
 
   return (
     <div dir={isRtl ? "rtl" : "ltr"}>
       <StickyCta />
       {/* How it works */}
-      <div className="bg-[#f7f7f7] mt-16 py-16">
+      <div className="bg-[#f7f7f7] mt-10 py-10 md:mt-16 md:py-16">
         <div className="max-w-[1200px] mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.howItWorksTitle}</h2>
           <p className="text-gray-500 text-center mt-2">{p.howItWorksSubtitle}</p>
@@ -33,7 +35,7 @@ export function PageSections() {
       </div>
 
       {/* Direct ordering without commission */}
-      <div className="py-16 landing-defer">
+      <div className="py-10 md:py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.directTitle}</h2>
           <p className="text-gray-500 text-center mt-3 max-w-2xl mx-auto leading-relaxed text-pretty">
@@ -81,7 +83,7 @@ export function PageSections() {
       </div>
 
       {/* Features */}
-      <div className="py-16 landing-defer">
+      <div className="py-10 md:py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.featuresTitle}</h2>
           <p className="text-gray-500 text-center mt-2">{p.featuresSubtitle}</p>
@@ -91,7 +93,7 @@ export function PageSections() {
       </div>
 
       {/* Table reservation */}
-      <div className="py-16 landing-defer">
+      <div className="py-10 md:py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-orange-50 text-orange-800 px-3 py-1.5 rounded-full">
@@ -123,7 +125,7 @@ export function PageSections() {
             <p className="text-sm text-gray-500 mt-3">{rv.note}</p>
           </div>
 
-          <div className="flex justify-center" dir="ltr">
+          <div className="hidden md:flex justify-center" dir="ltr">
             <div className="w-full max-w-[320px] rounded-3xl border bg-white shadow-xl overflow-hidden">
               <div className="bg-black text-white px-5 py-4 font-bold">{rv.cardTitle}</div>
               <div className="p-5 space-y-3">
@@ -148,7 +150,7 @@ export function PageSections() {
       </div>
 
       {/* Found on Google */}
-      <div className="py-16 landing-defer">
+      <div className="py-10 md:py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
           <div className="md:order-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-orange-50 text-orange-800 px-3 py-1.5 rounded-full">
@@ -174,7 +176,7 @@ export function PageSections() {
             <p className="text-sm text-gray-500 mt-5">{g.note}</p>
           </div>
 
-          <div className="flex justify-center md:order-1" dir="ltr">
+          <div className="hidden md:flex justify-center md:order-1" dir="ltr">
             <div className="w-full max-w-[320px] rounded-3xl border bg-white shadow-xl overflow-hidden">
               <div className="bg-gray-100 px-5 py-3 text-xs font-semibold text-gray-500">google.com/maps</div>
               <div className="p-5 space-y-3">
@@ -195,7 +197,7 @@ export function PageSections() {
       </div>
 
       {/* Share your ordering link */}
-      <div className="py-16 overflow-hidden">
+      <div className="py-10 md:py-16 overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="bg-[#0a0a0a] rounded-[32px] px-6 py-12 md:px-14 md:py-16 grid md:grid-cols-2 gap-10 items-center">
             <div>
@@ -257,7 +259,7 @@ export function PageSections() {
       </div>
 
       {/* Swiss VAT */}
-      <div className="py-16">
+      <div className="py-10 md:py-16">
         <div className="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-orange-50 text-orange-800 px-3 py-1.5 rounded-full">
@@ -290,7 +292,7 @@ export function PageSections() {
             <p className="text-sm text-gray-500 mt-3">{m.note}</p>
           </div>
 
-          <div className="flex justify-center" dir="ltr">
+          <div className="hidden md:flex justify-center" dir="ltr">
             <div className="w-full max-w-[320px] rounded-3xl border bg-white shadow-xl overflow-hidden">
               <div className="bg-black text-white px-5 py-4 font-bold">{m.cardTitle}</div>
               <div className="p-5">
@@ -316,7 +318,7 @@ export function PageSections() {
       </div>
 
       {/* Pricing teaser */}
-      <div className="bg-black text-white py-16">
+      <div id="pricing" className="bg-black text-white py-10 md:py-16">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-black text-balance">{p.pricingTitle}</h2>
           <p className="text-gray-400 mt-2">{p.pricingSubtitle}</p>
@@ -354,7 +356,7 @@ export function PageSections() {
       <Faq />
 
       {/* Final CTA */}
-      <div id="final-cta" className="py-16">
+      <div id="final-cta" className="py-10 md:py-16">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-black text-balance">{p.finalCtaTitle}</h2>
           <p className="text-gray-500 mt-2">{p.finalCtaSubtitle}</p>
@@ -379,6 +381,12 @@ export function PageSections() {
               </a>
               <a href="/pricing" className="hover:text-black">
                 {p.footerPricing}
+              </a>
+              <a href="#faq" className="hover:text-black">
+                {nav.faq}
+              </a>
+              <a href="/eat" className="hover:text-black">
+                {nav.eat}
               </a>
               <a href="/restaurants" className="hover:text-black">
                 {p.footerRestaurants}

@@ -162,7 +162,7 @@ export function Faq() {
   const copy = faqCopy[lang]
 
   return (
-    <section className="py-16" dir={lang === "ar" ? "rtl" : "ltr"} aria-labelledby="faq-title">
+    <section id="faq" className="py-10 md:py-16 scroll-mt-4" dir={lang === "ar" ? "rtl" : "ltr"} aria-labelledby="faq-title">
       <div className="max-w-[800px] mx-auto px-6">
         <h2 id="faq-title" className="text-3xl md:text-4xl font-black text-center text-balance">
           {copy.title}
