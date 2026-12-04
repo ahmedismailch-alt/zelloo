@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { Logo } from "@/components/logo";
 import { AnimatedJourney } from "@/components/landing/animated-journey"
 import { Faq } from "./faq"
@@ -388,9 +389,9 @@ export function PageSections() {
               <a href="/eat" className="hover:text-black">
                 {nav.eat}
               </a>
-              <a href="/restaurants" className="hover:text-black">
+              <Link href="/restaurants" className="hover:text-black">
                 {p.footerRestaurants}
-              </a>
+              </Link>
               <a href="/login" className="hover:text-black">
                 {p.footerLogin}
               </a>

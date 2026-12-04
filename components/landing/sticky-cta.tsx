@@ -10,10 +10,6 @@ export function StickyCta() {
 
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll("[data-cta]"))
-    if (targets.length === 0) {
-      setCtaOnScreen(false)
-      return
-    }
     const onScreen = new Set<Element>()
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {

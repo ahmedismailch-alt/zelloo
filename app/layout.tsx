@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -20,9 +20,31 @@ export const metadata: Metadata = {
   title: "Zelloo – Bestellsystem für Restaurants und Cafés in der Schweiz",
   description:
     "Gäste bestellen per Text oder Sprache. Fixer Monatspreis, 0% Kommission pro Bestellung.",
+  applicationName: "Zelloo",
+  openGraph: {
+    type: "website",
+    siteName: "Zelloo",
+    locale: "de_CH",
+    url: "https://zelloo.ch",
+    title: "Zelloo – Bestellsystem für Restaurants und Cafés in der Schweiz",
+    description:
+      "Gäste bestellen per Text oder Sprache. Fixer Monatspreis, 0% Kommission pro Bestellung.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zelloo – Bestellsystem für Restaurants und Cafés in der Schweiz",
+    description:
+      "Gäste bestellen per Text oder Sprache. Fixer Monatspreis, 0% Kommission pro Bestellung.",
+  },
   verification: {
     google: "eTx1Tlx4lhfZXSQzLfFClLjg6E0eoPTt_Vy2SN7UzWQ",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#c41e24",
 };
 
 const structuredData = {
@@ -68,7 +90,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="de-CH"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
