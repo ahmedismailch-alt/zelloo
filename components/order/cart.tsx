@@ -278,9 +278,17 @@ export function Cart({
     () => (open ? pickupSlotsToday(openingHours, waitMinutes) : []),
     [open, openingHours, waitMinutes]
   );
-  const showPickupTime = !table && !isDelivery && pickupSlots.length > 0;
-  const chosenPickupTime =
-    showPickupTime && pickupSlots.includes(pickupTime) ? pickupTime : "";
+  const showPickupTime =
+    !table && !isDelivery && (isDemo || pickupSlots.length > 0);
+  const chosenPickupTime = !showPickupTime
+    ? ""
+    : isDemo
+      ? /^([01]\d|2[0-3]):[0-5]\d$/.test(pickupTime)
+        ? pickupTime
+        : ""
+      : pickupSlots.includes(pickupTime)
+        ? pickupTime
+        : "";
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -317,7 +325,7 @@ export function Cart({
           orderType: pickupOnly ? "pickup" : orderType,
           customerAddress: isDelivery ? address : "",
           notes,
-          pickupTime: chosenPickupTime || undefined,
+          pickupTime: isDemo ? undefined : chosenPickupTime || undefined,
           tipCents: tipCents > 0 ? tipCents : undefined,
           items: lines.map((line) => ({
             menuItemId: line.menuItemId,
@@ -368,6 +376,8 @@ export function Cart({
           customerName: name.trim(),
           customerPhone: phone.trim(),
           customerAddress: isDelivery ? address.trim() : "",
+          notes: notes.trim(),
+          pickupTime: chosenPickupTime || null,
           lines: lines.map((line) => ({
             name: [labelFor(line.item), ...line.optionNames].join(", "),
             quantity: line.quantity,
@@ -705,19 +715,29 @@ export function Cart({
             {showPickupTime && (
               <label className="flex flex-col gap-1 text-sm font-semibold">
                 {t.pickupTimeLabel}
-                <select
-                  value={chosenPickupTime}
-                  onChange={(event) => setPickupTime(event.target.value)}
-                  dir="ltr"
-                  className="min-h-12 rounded-xl border bg-white p-3 text-base font-normal"
-                >
-                  <option value="">{t.pickupAsap}</option>
-                  {pickupSlots.map((slot) => (
-                    <option key={slot} value={slot}>
-                      {slot}
-                    </option>
-                  ))}
-                </select>
+                {isDemo ? (
+                  <input
+                    type="time"
+                    value={pickupTime}
+                    onChange={(event) => setPickupTime(event.target.value)}
+                    dir="ltr"
+                    className="min-h-12 rounded-xl border bg-white p-3 text-base font-normal"
+                  />
+                ) : (
+                  <select
+                    value={chosenPickupTime}
+                    onChange={(event) => setPickupTime(event.target.value)}
+                    dir="ltr"
+                    className="min-h-12 rounded-xl border bg-white p-3 text-base font-normal"
+                  >
+                    <option value="">{t.pickupAsap}</option>
+                    {pickupSlots.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </label>
             )}
 

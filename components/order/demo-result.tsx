@@ -12,6 +12,8 @@ export type DemoSummary = {
   customerName: string;
   customerPhone: string;
   customerAddress: string;
+  notes: string;
+  pickupTime: string | null;
   lines: { name: string; quantity: number }[];
 };
 
@@ -36,6 +38,8 @@ type Copy = {
   tableLabel: (table: string) => string;
   customerLabel: string;
   addressLabel: string;
+  noteLabel: string;
+  pickupTimeLabel: string;
   cta: string;
   again: string;
   note: string;
@@ -66,6 +70,8 @@ const COPY: Record<OrderLang, Copy> = {
     tableLabel: (table) => `Tisch ${table}`,
     customerLabel: "Kunde",
     addressLabel: "Lieferadresse",
+    noteLabel: "Hinweis",
+    pickupTimeLabel: "Abholung um",
     cta: "Jetzt registrieren - 15 Tage gratis",
     again: "Nochmal ausprobieren",
     note: "Demo: keine echte Bestellung, es wird nichts zubereitet.",
@@ -94,6 +100,8 @@ const COPY: Record<OrderLang, Copy> = {
     tableLabel: (table) => `Table ${table}`,
     customerLabel: "Client",
     addressLabel: "Adresse de livraison",
+    noteLabel: "Remarque",
+    pickupTimeLabel: "Retrait à",
     cta: "S'inscrire maintenant - 15 jours gratuits",
     again: "Essayer encore",
     note: "Démo : pas de vraie commande, rien n'est préparé.",
@@ -122,6 +130,8 @@ const COPY: Record<OrderLang, Copy> = {
     tableLabel: (table) => `Tavolo ${table}`,
     customerLabel: "Cliente",
     addressLabel: "Indirizzo di consegna",
+    noteLabel: "Nota",
+    pickupTimeLabel: "Ritiro alle",
     cta: "Registrati ora - 15 giorni gratis",
     again: "Riprova",
     note: "Demo: nessun ordine reale, non viene preparato nulla.",
@@ -150,6 +160,8 @@ const COPY: Record<OrderLang, Copy> = {
     tableLabel: (table) => `Table ${table}`,
     customerLabel: "Customer",
     addressLabel: "Delivery address",
+    noteLabel: "Note",
+    pickupTimeLabel: "Pickup at",
     cta: "Sign up now - 15 days free",
     again: "Try again",
     note: "Demo: not a real order, nothing is being prepared.",
@@ -178,6 +190,8 @@ const COPY: Record<OrderLang, Copy> = {
     tableLabel: (table) => `طاولة ${table}`,
     customerLabel: "الزبون",
     addressLabel: "عنوان التوصيل",
+    noteLabel: "ملاحظة",
+    pickupTimeLabel: "الاستلام الساعة",
     cta: "سجّل الآن - 15 يوم مجاناً",
     again: "جرّب مرة ثانية",
     note: "تجريبي: مو طلب حقيقي، ما في شي عم يتحضّر.",
@@ -206,6 +220,8 @@ const COPY: Record<OrderLang, Copy> = {
     tableLabel: (table) => `Masa ${table}`,
     customerLabel: "Müşteri",
     addressLabel: "Teslimat adresi",
+    noteLabel: "Not",
+    pickupTimeLabel: "Teslim saati",
     cta: "Hemen kaydolun - 15 gün ücretsiz",
     again: "Tekrar dene",
     note: "Demo: gerçek sipariş değil, hiçbir şey hazırlanmıyor.",
@@ -293,6 +309,18 @@ export function DemoResult({
                 <p className="text-sm" dir="auto">
                   <span className="font-bold">{t.addressLabel}: </span>
                   {summary.customerAddress}
+                </p>
+              )}
+              {summary.orderType === "pickup" && summary.pickupTime && (
+                <p className="text-sm">
+                  <span className="font-bold">{t.pickupTimeLabel}: </span>
+                  <span dir="ltr">{summary.pickupTime}</span>
+                </p>
+              )}
+              {summary.notes && (
+                <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" dir="auto">
+                  <span className="font-bold">{t.noteLabel}: </span>
+                  {summary.notes}
                 </p>
               )}
               <ul className="flex flex-col gap-1 text-sm" dir="auto">
