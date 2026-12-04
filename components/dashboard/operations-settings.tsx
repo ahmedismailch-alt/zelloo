@@ -32,6 +32,8 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
   const [reservationsEnabled, setReservationsEnabled] = useState(false);
   const [maxParty, setMaxParty] = useState("12");
   const [reservationsAvailable, setReservationsAvailable] = useState(false);
+  const [tipsAvailable, setTipsAvailable] = useState(false);
+  const [tipsEnabled, setTipsEnabled] = useState(false);
   const [waitAvailable, setWaitAvailable] = useState(false);
   const [waitMinutes, setWaitMinutes] = useState("");
   const [areaAvailable, setAreaAvailable] = useState(false);
@@ -74,6 +76,16 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
         setWaitAvailable(true);
         const savedWait = parseWaitMinutes(waitData.wait_minutes);
         setWaitMinutes(savedWait ? String(savedWait) : "");
+      }
+
+      const { data: tipsData, error: tipsError } = await supabase
+        .from("restaurants")
+        .select("tips_enabled")
+        .eq("id", restaurantId)
+        .maybeSingle();
+      if (!cancelled && !tipsError && tipsData) {
+        setTipsAvailable(true);
+        setTipsEnabled(tipsData.tips_enabled === true);
       }
 
       const { data: areaData, error: areaError } = await supabase
@@ -144,6 +156,13 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
         .eq("id", restaurantId);
       reservationSaveError = result.error;
     }
+    if (!updateError && !reservationSaveError && tipsAvailable) {
+      const result = await supabase
+        .from("restaurants")
+        .update({ tips_enabled: tipsEnabled })
+        .eq("id", restaurantId);
+      reservationSaveError = result.error;
+    }
     if (!updateError && !reservationSaveError && areaAvailable) {
       const result = await supabase
         .from("restaurants")
@@ -209,6 +228,41 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
               </option>
             ))}
           </select>
+        </section>
+      )}
+
+      {tipsAvailable && (
+        <section className="flex flex-col gap-3" aria-labelledby="tips-title">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 id="tips-title" className="text-base font-bold">
+                Trinkgeld
+              </h2>
+              <p className="text-xs text-gray-500">
+                Gäste können freiwillig einen Betrag ihrer Wahl als Trinkgeld hinzufügen. Es ist
+                nie Pflicht.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={tipsEnabled}
+              aria-label="Trinkgeld aktivieren"
+              onClick={() => {
+                setTipsEnabled((v) => !v);
+                setSaved(false);
+              }}
+              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+                tipsEnabled ? "bg-orange-500" : "bg-gray-300"
+              }`}
+            >
+              <span
+                className={`absolute top-0.5 size-6 rounded-full bg-white transition-all ${
+                  tipsEnabled ? "left-[1.4rem]" : "left-0.5"
+                }`}
+              />
+            </button>
+          </div>
         </section>
       )}
 

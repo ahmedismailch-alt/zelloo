@@ -133,6 +133,11 @@ export type OrderStrings = {
   reorderUnavailable: string;
   badgeReady: string;
   badgeCancelled: string;
+  cancelReasonPrefix: string;
+  cancelReasons: Record<"sold_out" | "closed" | "busy" | "mistake" | "other", string>;
+  tipLabel: string;
+  tipHint: string;
+  tipLine: string;
   headline: {
     new: string;
     accepted: string;
@@ -269,6 +274,17 @@ const de: OrderStrings = {
   reorderUnavailable: "Einige Artikel der letzten Bestellung sind nicht mehr verfügbar.",
   badgeReady: "BEREIT",
   badgeCancelled: "STORNIERT",
+  cancelReasonPrefix: "Grund",
+  cancelReasons: {
+    sold_out: "Ein Artikel ist leider ausverkauft",
+    closed: "Wir haben leider geschlossen",
+    busy: "Es ist gerade zu viel los",
+    mistake: "Die Bestellung war fehlerhaft",
+    other: "Anderer Grund",
+  },
+  tipLabel: "Trinkgeld (freiwillig)",
+  tipHint: "Betrag in CHF, Sie bestimmen selbst",
+  tipLine: "Trinkgeld",
   headline: {
     new: "Danke! Ihre Bestellung ist eingegangen.",
     accepted: "Ihre Bestellung wurde angenommen.",
@@ -406,6 +422,17 @@ const fr: OrderStrings = {
   reorderUnavailable: "Certains articles de la dernière commande ne sont plus disponibles.",
   badgeReady: "PRÊTE",
   badgeCancelled: "ANNULÉE",
+  cancelReasonPrefix: "Motif",
+  cancelReasons: {
+    sold_out: "Un article est malheureusement épuisé",
+    closed: "Nous sommes malheureusement fermés",
+    busy: "Il y a trop de monde en ce moment",
+    mistake: "La commande était erronée",
+    other: "Autre motif",
+  },
+  tipLabel: "Pourboire (facultatif)",
+  tipHint: "Montant en CHF, à votre guise",
+  tipLine: "Pourboire",
   headline: {
     new: "Merci ! Votre commande a été reçue.",
     accepted: "Votre commande a été acceptée.",
@@ -543,6 +570,17 @@ const it: OrderStrings = {
   reorderUnavailable: "Alcuni articoli dell'ultimo ordine non sono più disponibili.",
   badgeReady: "PRONTO",
   badgeCancelled: "ANNULLATO",
+  cancelReasonPrefix: "Motivo",
+  cancelReasons: {
+    sold_out: "Un articolo è purtroppo esaurito",
+    closed: "Siamo purtroppo chiusi",
+    busy: "Al momento c'è troppo lavoro",
+    mistake: "L'ordine era errato",
+    other: "Altro motivo",
+  },
+  tipLabel: "Mancia (facoltativa)",
+  tipHint: "Importo in CHF, a tua scelta",
+  tipLine: "Mancia",
   headline: {
     new: "Grazie! Il tuo ordine è stato ricevuto.",
     accepted: "Il tuo ordine è stato accettato.",
@@ -680,6 +718,17 @@ const en: OrderStrings = {
   reorderUnavailable: "Some items from your last order are no longer available.",
   badgeReady: "READY",
   badgeCancelled: "CANCELLED",
+  cancelReasonPrefix: "Reason",
+  cancelReasons: {
+    sold_out: "An item is sold out, sorry",
+    closed: "We are closed, sorry",
+    busy: "We are too busy right now",
+    mistake: "The order was incorrect",
+    other: "Other reason",
+  },
+  tipLabel: "Tip (optional)",
+  tipHint: "Amount in CHF, entirely up to you",
+  tipLine: "Tip",
   headline: {
     new: "Thank you! Your order has been received.",
     accepted: "Your order has been accepted.",
@@ -742,7 +791,7 @@ const ar: OrderStrings = {
   micStart: "اضغط وتكلّم",
   micStop: "إيقاف التسجيل",
   micListening: "جاري الاستماع...",
-  micTranscribing: "جاري التحويل إلى نص...",
+  micTranscribing: "جاري التحوي�� إلى نص...",
   micDenied: "لا يوجد إذن للميكروفون. يرجى كتابة طلبك.",
   micUnsupported: "التسج��ل الصوتي غير مدعوم هنا. يرجى كتابة طلبك.",
   micError: "لم نتمكن من فهم الصوت. يرجى المحاولة مرة أخرى.",
@@ -815,6 +864,17 @@ const ar: OrderStrings = {
   reorderUnavailable: "بعض أصناف طلبك السابق لم تعد متوفرة.",
   badgeReady: "جاهز",
   badgeCancelled: "ملغى",
+  cancelReasonPrefix: "السبب",
+  cancelReasons: {
+    sold_out: "للأسف أحد الأصناف نفد",
+    closed: "للأسف نحن مغلقون",
+    busy: "لدينا ضغط كبير حالياً",
+    mistake: "كان الطلب خاطئاً",
+    other: "سبب آخر",
+  },
+  tipLabel: "إكرامية (اختيارية)",
+  tipHint: "المبلغ بالفرنك، وأنت من يقرر",
+  tipLine: "إكرامية",
   headline: {
     new: "شكراً! تم استلام طلبك.",
     accepted: "تم قبول طلبك.",
@@ -951,6 +1011,17 @@ const tr: OrderStrings = {
   reorderUnavailable: "Son siparişinizdeki bazı ürünler artık mevcut değil.",
   badgeReady: "HAZIR",
   badgeCancelled: "İPTAL EDİLDİ",
+  cancelReasonPrefix: "Sebep",
+  cancelReasons: {
+    sold_out: "Bir ürün maalesef tükendi",
+    closed: "Maalesef kapalıyız",
+    busy: "Şu anda çok yoğunuz",
+    mistake: "Sipariş hatalıydı",
+    other: "Başka bir sebep",
+  },
+  tipLabel: "Bahşiş (isteğe bağlı)",
+  tipHint: "CHF cinsinden tutar, size kalmış",
+  tipLine: "Bahşiş",
   headline: {
     new: "Teşekkürler! Siparişiniz alındı.",
     accepted: "Siparişiniz onaylandı.",
