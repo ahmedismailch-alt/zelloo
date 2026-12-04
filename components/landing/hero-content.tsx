@@ -83,14 +83,14 @@ export function HeroContent() {
         <p className="mt-4 border-t border-black/5 pt-4 text-sm text-gray-500 text-pretty">{c.trustLine}</p>
       </div>
 
-      <div className="flex justify-center pt-2" dir="ltr">
-        <div className="relative w-[300px]">
-          <div className="absolute -inset-8 bg-[#c41e24]/10 rounded-[56px] blur-3xl -z-10" />
+      <div className="flex justify-center pt-2" dir="ltr" aria-hidden="true">
+        <div className="relative w-full max-w-[300px]">
+          <div className="absolute -inset-5 bg-[#c41e24]/5 rounded-[56px] -z-10" />
 
           {/* Floating live notification chip */}
-          <div className="absolute -left-8 -top-3 z-20 bg-white rounded-xl shadow-xl border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5 animate-bounce [animation-duration:2.5s]">
+          <div className="landing-pop-in absolute -left-3 sm:-left-8 -top-3 z-20 bg-white rounded-xl shadow-xl border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5 [animation-delay:600ms]">
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c41e24] opacity-75" />
+              <span className="landing-ping absolute inline-flex h-full w-full rounded-full bg-[#c41e24] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c41e24]" />
             </span>
             <div className="leading-tight">
@@ -99,7 +99,7 @@ export function HeroContent() {
             </div>
           </div>
 
-          <div className="w-[300px] bg-black p-2.5 rounded-[44px] shadow-2xl ring-1 ring-white/10">
+          <div className="w-full bg-black p-2.5 rounded-[44px] shadow-2xl ring-1 ring-white/10">
             <div className="bg-white rounded-[36px] overflow-hidden relative">
               <div className="flex items-center justify-between px-6 pt-3.5 pb-1 text-[11px] font-semibold text-black">
                 <span>9:41</span>
@@ -112,12 +112,17 @@ export function HeroContent() {
                   <div className="text-[11px] text-white/70 -mt-0.5">Heute · 24 Bestellungen</div>
                 </div>
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                  <span className="landing-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
                 </span>
               </div>
-              <div className="p-3 bg-[#f7f7f7] space-y-2.5 min-h-[280px]">
-                <div className="bg-white p-4 rounded-xl shadow-md border border-[#c41e24]/20 ring-1 ring-[#c41e24]/10">
+              <div className="flex gap-1.5 px-3 pt-3 bg-[#f7f7f7] text-[11px] font-semibold">
+                <span className="rounded-full bg-black px-2.5 py-1 text-white">Alle 3</span>
+                <span className="rounded-full bg-white px-2.5 py-1 text-gray-600 border border-black/5">Tische</span>
+                <span className="rounded-full bg-white px-2.5 py-1 text-gray-600 border border-black/5">Abholung</span>
+              </div>
+              <div className="p-3 bg-[#f7f7f7] space-y-2.5 min-h-[260px]">
+                <div className="landing-pop-in bg-white p-4 rounded-xl shadow-md border border-[#c41e24]/20 ring-1 ring-[#c41e24]/10 [animation-delay:300ms]">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Neu</span>
                     <span className="text-[11px] text-gray-400">vor 12 Sek.</span>

@@ -32,7 +32,7 @@ export function PageSections() {
       </div>
 
       {/* Direct ordering without commission */}
-      <div className="py-16">
+      <div className="py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.directTitle}</h2>
           <p className="text-gray-500 text-center mt-3 max-w-2xl mx-auto leading-relaxed text-pretty">
@@ -80,7 +80,7 @@ export function PageSections() {
       </div>
 
       {/* Features */}
-      <div className="py-16">
+      <div className="py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-black text-center text-balance">{p.featuresTitle}</h2>
           <p className="text-gray-500 text-center mt-2">{p.featuresSubtitle}</p>
@@ -97,7 +97,7 @@ export function PageSections() {
       </div>
 
       {/* Table reservation */}
-      <div className="py-16">
+      <div className="py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-orange-50 text-orange-800 px-3 py-1.5 rounded-full">
@@ -154,7 +154,7 @@ export function PageSections() {
       </div>
 
       {/* Found on Google */}
-      <div className="py-16">
+      <div className="py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
           <div className="md:order-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-orange-50 text-orange-800 px-3 py-1.5 rounded-full">
