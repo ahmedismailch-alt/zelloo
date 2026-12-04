@@ -230,7 +230,7 @@ function MemberCard({ member, distance }: { member: EatMember; distance: number 
       className="flex gap-4 rounded-2xl border border-black/10 bg-white p-4 shadow-sm transition-colors hover:bg-gray-50"
     >
       {member.logoUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
+         
         <img
           src={member.logoUrl}
           alt=""

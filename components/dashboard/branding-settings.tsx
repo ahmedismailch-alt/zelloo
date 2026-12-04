@@ -280,7 +280,7 @@ export function BrandingSettings({
       <div className="flex items-center gap-3">
         <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-gray-300 bg-gray-50 flex items-center justify-center">
           {logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
+             
             <img src={logoUrl} alt="Ihr Logo" className="size-full object-contain" />
           ) : (
             <span className="text-xs text-gray-500">Kein Logo</span>

@@ -2252,7 +2252,7 @@ export default function DashboardPage() {
       {printingOrder && (
         <div className="hidden print:block p-6 font-mono text-black">
           {receiptLogoUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
+             
             <img
               src={receiptLogoUrl}
               alt=""

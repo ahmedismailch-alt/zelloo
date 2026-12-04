@@ -403,7 +403,7 @@ export function MarketingKit({
             <p className="mt-2 max-w-sm text-center text-base font-bold leading-relaxed text-white text-balance">
               Halten Sie das Bild gedrückt und wählen Sie „Zu Fotos hinzufügen“ oder „Bild sichern“.
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img
               src={saveSheetSrc}
               alt={`${template.label} zum Speichern`}
@@ -423,7 +423,7 @@ export function MarketingKit({
       {printSrc && (
         <div className="hidden print:block">
           <style>{`@page { size: ${template.pageSize ?? "A4"}; margin: 0 }`}</style>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          { }
           <img
             src={printSrc}
             alt=""
