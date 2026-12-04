@@ -138,6 +138,9 @@ export type OrderStrings = {
   tipLabel: string;
   tipHint: string;
   tipLine: string;
+  waiterCallButton: string;
+  waiterCallSent: string;
+  waiterCallError: string;
   headline: {
     new: string;
     accepted: string;
@@ -285,6 +288,9 @@ const de: OrderStrings = {
   tipLabel: "Trinkgeld (freiwillig)",
   tipHint: "Betrag in CHF, Sie bestimmen selbst",
   tipLine: "Trinkgeld",
+  waiterCallButton: "Kellner rufen",
+  waiterCallSent: "Der Kellner wurde benachrichtigt und kommt gleich.",
+  waiterCallError: "Der Kellner konnte nicht gerufen werden. Bitte winken Sie kurz.",
   headline: {
     new: "Danke! Ihre Bestellung ist eingegangen.",
     accepted: "Ihre Bestellung wurde angenommen.",
@@ -433,6 +439,9 @@ const fr: OrderStrings = {
   tipLabel: "Pourboire (facultatif)",
   tipHint: "Montant en CHF, à votre guise",
   tipLine: "Pourboire",
+  waiterCallButton: "Appeler le serveur",
+  waiterCallSent: "Le serveur a été prévenu et arrive tout de suite.",
+  waiterCallError: "Impossible d'appeler le serveur. Faites-lui signe, s'il vous plaît.",
   headline: {
     new: "Merci ! Votre commande a été reçue.",
     accepted: "Votre commande a été acceptée.",
@@ -581,6 +590,9 @@ const it: OrderStrings = {
   tipLabel: "Mancia (facoltativa)",
   tipHint: "Importo in CHF, a tua scelta",
   tipLine: "Mancia",
+  waiterCallButton: "Chiama il cameriere",
+  waiterCallSent: "Il cameriere è stato avvisato e arriva subito.",
+  waiterCallError: "Impossibile chiamare il cameriere. Fai un cenno, per favore.",
   headline: {
     new: "Grazie! Il tuo ordine è stato ricevuto.",
     accepted: "Il tuo ordine è stato accettato.",
@@ -729,6 +741,9 @@ const en: OrderStrings = {
   tipLabel: "Tip (optional)",
   tipHint: "Amount in CHF, entirely up to you",
   tipLine: "Tip",
+  waiterCallButton: "Call the waiter",
+  waiterCallSent: "The waiter has been notified and will be right with you.",
+  waiterCallError: "Couldn't call the waiter. Please wave to them.",
   headline: {
     new: "Thank you! Your order has been received.",
     accepted: "Your order has been accepted.",
@@ -875,6 +890,9 @@ const ar: OrderStrings = {
   tipLabel: "إكرامية (اختيارية)",
   tipHint: "المبلغ بالفرنك، وأنت من يقرر",
   tipLine: "إكرامية",
+  waiterCallButton: "نادِ النادل",
+  waiterCallSent: "تم إبلاغ النادل وسيأتي حالاً.",
+  waiterCallError: "تعذّر نداء النادل. من فضلك أشر إليه.",
   headline: {
     new: "شكراً! تم استلام طلبك.",
     accepted: "تم قبول طلبك.",
@@ -1022,6 +1040,9 @@ const tr: OrderStrings = {
   tipLabel: "Bahşiş (isteğe bağlı)",
   tipHint: "CHF cinsinden tutar, size kalmış",
   tipLine: "Bahşiş",
+  waiterCallButton: "Garsonu çağır",
+  waiterCallSent: "Garson bilgilendirildi, hemen gelecek.",
+  waiterCallError: "Garson çağrılamadı. Lütfen el sallayın.",
   headline: {
     new: "Teşekkürler! Siparişiniz alındı.",
     accepted: "Siparişiniz onaylandı.",

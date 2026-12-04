@@ -34,6 +34,7 @@ import {
 import { RESERVATION_STRINGS } from "../../lib/reservation-i18n";
 import { ReservationSheet } from "./reservation-sheet";
 import { RestaurantInfo, type RestaurantInfoData } from "./restaurant-info";
+import { WaiterCallButton } from "./waiter-call-button";
 
 const MAX_QUANTITY = 20;
 
@@ -608,6 +609,9 @@ export function OrderApp({
             phone={restaurantPhone}
             info={info}
           />
+        )}
+        {table && venueType === "restaurant" && (
+          <WaiterCallButton restaurantId={restaurantId} table={table} t={t} />
         )}
       </div>
 

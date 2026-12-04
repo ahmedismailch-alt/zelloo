@@ -1,7 +1,7 @@
 "use client";
 
 import { Logo } from "@/components/logo";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
@@ -12,6 +12,9 @@ import { DashboardShell } from "../../components/dashboard/dashboard-shell";
 import { BaristaView } from "../../components/dashboard/barista-view";
 import { NewReservationsBanner } from "../../components/dashboard/new-reservations-banner";
 import { useNewReservations } from "../../lib/use-new-reservations";
+import { useWaiterCalls } from "../../lib/use-waiter-calls";
+import { WaiterCallBanner } from "../../components/dashboard/waiter-call-banner";
+import { ConnectionBanner } from "../../components/dashboard/connection-banner";
 import type { Access } from "../../lib/subscription";
 import {
   CANCEL_REASONS,
@@ -154,6 +157,15 @@ const HIGHLIGHT_MS = 8000;
 const BELL_REPEAT_MS = 3000;
 const STUCK_ORDER_MINUTES = 3;
 
+function subscribeToOnlineStatus(onChange: () => void) {
+  window.addEventListener("online", onChange);
+  window.addEventListener("offline", onChange);
+  return () => {
+    window.removeEventListener("online", onChange);
+    window.removeEventListener("offline", onChange);
+  };
+}
+
 function formatMoney(cents: number | string) {
   return new Intl.NumberFormat("de-CH", {
     style: "currency",
@@ -225,6 +237,12 @@ export default function DashboardPage() {
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [ordersLoaded, setOrdersLoaded] = useState(false);
   const [ordersError, setOrdersError] = useState("");
+  const [pollFailures, setPollFailures] = useState(0);
+  const browserOnline = useSyncExternalStore(
+    subscribeToOnlineStatus,
+    () => navigator.onLine,
+    () => true
+  );
   const [actionError, setActionError] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
   const [openingBilling, setOpeningBilling] = useState(false);
@@ -321,7 +339,14 @@ export default function DashboardPage() {
 
   const restaurantId = restaurant?.id;
   const newReservations = useNewReservations(restaurantId);
-  const shouldRing = hasPending || newReservations > 0;
+  const { calls: waiterCalls, resolve: resolveWaiterCall } =
+    useWaiterCalls(restaurantId);
+  const connectionLost = !browserOnline || pollFailures >= 2;
+  const shouldRing =
+    hasPending ||
+    newReservations > 0 ||
+    waiterCalls.length > 0 ||
+    connectionLost;
 
   useEffect(() => {
     if (restaurantId === undefined) return;
@@ -783,10 +808,12 @@ export default function DashboardPage() {
         setOrders(fetched);
         setOrdersLoaded(true);
         setOrdersError("");
+        setPollFailures(0);
       } catch (error) {
         console.error(error);
 
         if (!cancelled) {
+          setPollFailures((count) => count + 1);
           setOrdersError(
             "Bestellungen konnten nicht aktualisiert werden. Angezeigte Daten können veraltet sein."
           );
@@ -1195,11 +1222,22 @@ export default function DashboardPage() {
     <>
     <DashboardShell restaurantName={restaurantName} />
     <main className="min-h-screen bg-[#f8f9fb] text-black p-5 pb-24 md:pb-5 md:pl-[17rem] print:hidden print:md:pl-0">
+      <div className="sticky top-0 z-50 -mx-5 -mt-5 mb-5 empty:hidden">
+      <ConnectionBanner
+        lost={connectionLost}
+        soundOn={soundOn}
+        onRetry={() => window.location.reload()}
+      />
+      <WaiterCallBanner
+        calls={waiterCalls}
+        now={nowTick}
+        onResolve={(callId) => void resolveWaiterCall(callId)}
+      />
       {hasPending && (
         <div
           role="alert"
           aria-live="assertive"
-          className={`sticky top-0 z-50 -mx-5 -mt-5 mb-5 text-white px-5 py-4 shadow-lg ${
+          className={`text-white px-5 py-4 shadow-lg ${
             oldestPendingMinutes >= STUCK_ORDER_MINUTES ? "bg-red-800" : "bg-red-600"
           }`}
         >
@@ -1264,6 +1302,7 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+      </div>
 
       {cancelTarget && (
         <div
