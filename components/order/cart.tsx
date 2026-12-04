@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { OrderLang, OrderStrings } from "../../lib/order-i18n";
 import { pickupSlotsToday } from "../../lib/pickup-slots";
-import type { OpeningHours } from "../../lib/restaurant-settings";
+import {
+  MAX_TIP_CENTS,
+  parseCancelReason,
+  type CancelReason,
+  type OpeningHours,
+} from "../../lib/restaurant-settings";
 import { playReadyChime, unlockReadyChime } from "../../lib/ready-chime";
 import { DemoResult, type DemoSummary } from "./demo-result";
 import { NotifyReadyButton } from "./notify-ready-button";
@@ -69,9 +74,18 @@ type Props = {
   googleReviewUrl?: string | null;
   openingHours?: OpeningHours | null;
   waitMinutes?: number | null;
+  tipsEnabled?: boolean;
   onSetQuantity: (key: string, quantity: number) => void;
   onOrdered: () => void;
 };
+
+function parseTipCents(input: string) {
+  const normalized = input.trim().replace(",", ".");
+  if (!normalized) return 0;
+  const value = Number(normalized);
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  return Math.min(Math.round(value * 100), MAX_TIP_CENTS);
+}
 
 export function Cart({
   restaurantId,
@@ -88,10 +102,13 @@ export function Cart({
   googleReviewUrl = null,
   openingHours = null,
   waitMinutes = null,
+  tipsEnabled = false,
   onSetQuantity,
   onOrdered,
 }: Props) {
   const [demoSummary, setDemoSummary] = useState<DemoSummary | null>(null);
+  const [tipInput, setTipInput] = useState("");
+  const [cancelReason, setCancelReason] = useState<CancelReason | null>(null);
   const labelFor = (item: PublicMenuItem) =>
     showArabic && item.nameAr ? item.nameAr : item.name;
   const [open, setOpen] = useState(false);
@@ -200,8 +217,10 @@ export function Cart({
           const data = (await response.json()) as {
             status: OrderStatus;
             prepMinutes?: number | null;
+            cancelReason?: string | null;
           };
           if (cancelled) return;
+          setCancelReason(parseCancelReason(data.cancelReason));
           if (data.status === "ready" && lastStatusRef.current !== "ready") {
             playReadyChime();
           }
@@ -251,7 +270,8 @@ export function Cart({
   const pickupOnly = Boolean(table) || quickOrder;
   const isDelivery = !pickupOnly && orderType === "delivery";
   const deliveryFeeCents = isDelivery ? delivery.feeCents : 0;
-  const estimatedCents = subtotalCents + deliveryFeeCents;
+  const tipCents = tipsEnabled ? parseTipCents(tipInput) : 0;
+  const estimatedCents = subtotalCents + deliveryFeeCents + tipCents;
   const belowMinimum =
     isDelivery && delivery.minCents > 0 && subtotalCents < delivery.minCents;
   const pickupSlots = useMemo(
@@ -298,6 +318,7 @@ export function Cart({
           customerAddress: isDelivery ? address : "",
           notes,
           pickupTime: chosenPickupTime || undefined,
+          tipCents: tipCents > 0 ? tipCents : undefined,
           items: lines.map((line) => ({
             menuItemId: line.menuItemId,
             quantity: line.quantity,
@@ -362,6 +383,8 @@ export function Cart({
       });
       setNotes("");
       setPickupTime("");
+      setTipInput("");
+      setCancelReason(null);
       onOrdered();
     } catch (err) {
       setError(err instanceof Error ? err.message : t.sendError);
@@ -407,6 +430,11 @@ export function Cart({
             {isCancelled ? t.badgeCancelled : isReady ? t.badgeReady : t.badgeSent}
           </p>
           <p className="text-2xl font-black text-balance">{statusHeadline(orderStatus, t)}</p>
+          {isCancelled && cancelReason && (
+            <p className="text-base font-semibold text-white/90" dir="auto">
+              {t.cancelReasonPrefix}: {t.cancelReasons[cancelReason]}
+            </p>
+          )}
           {prepMinutes !== null &&
             (orderStatus === "accepted" || orderStatus === "preparing") && (
               <p className="text-base font-bold text-orange-400">
@@ -779,6 +807,22 @@ export function Cart({
               />
             </label>
 
+            {tipsEnabled && (
+              <label className="flex flex-col gap-1 text-sm font-semibold">
+                {t.tipLabel}
+                <input
+                  value={tipInput}
+                  onChange={(event) => setTipInput(event.target.value)}
+                  inputMode="decimal"
+                  maxLength={7}
+                  placeholder="0.00"
+                  dir="ltr"
+                  className="rounded-xl border p-3 text-base font-normal"
+                />
+                <span className="text-xs font-normal text-gray-500">{t.tipHint}</span>
+              </label>
+            )}
+
             <dl className="flex flex-col gap-1 rounded-xl bg-gray-50 p-3 text-sm">
               <div className="flex justify-between gap-3">
                 <dt>{t.subtotalLabel}</dt>
@@ -788,6 +832,12 @@ export function Cart({
                 <div className="flex justify-between gap-3">
                   <dt>{t.deliveryFeeLabel}</dt>
                   <dd dir="ltr">{formatChf(deliveryFeeCents)}</dd>
+                </div>
+              )}
+              {tipCents > 0 && (
+                <div className="flex justify-between gap-3">
+                  <dt>{t.tipLine}</dt>
+                  <dd dir="ltr">{formatChf(tipCents)}</dd>
                 </div>
               )}
               <div className="flex justify-between gap-3 border-t pt-1 font-black">

@@ -342,6 +342,11 @@ export async function getRestaurantSettings(
       .select("wait_minutes")
       .eq("id", restaurantId)
       .maybeSingle();
+    const tips = await supabase
+      .from("restaurants")
+      .select("tips_enabled")
+      .eq("id", restaurantId)
+      .maybeSingle();
     // Separate queries so a missing column only removes that one detail.
     const area = await supabase
       .from("restaurants")
@@ -358,6 +363,7 @@ export async function getRestaurantSettings(
       deliveryMinutes: area.error ? null : parseDeliveryMinutes(area.data?.delivery_minutes),
       location: coords.error ? null : readLatLng(coords.data?.lat, coords.data?.lng),
       waitMinutes: wait.error ? null : parseWaitMinutes(wait.data?.wait_minutes),
+      tipsEnabled: tips.error ? false : tips.data?.tips_enabled === true,
       accepting: row?.accepting_orders !== false,
       busy: row?.busy === true,
       openingHours: parseOpeningHours(row?.opening_hours),

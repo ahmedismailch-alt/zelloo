@@ -3,6 +3,7 @@ import {
   getSupabaseAdmin,
   isValidRestaurantId,
 } from "../../../../lib/supabase-server";
+import { parseCancelReason } from "../../../../lib/restaurant-settings";
 
 export const runtime = "nodejs";
 
@@ -58,8 +59,19 @@ export async function GET(
       );
     }
 
+    let cancelReason: string | null = null;
+    if (status === "cancelled") {
+      const reason = await supabase
+        .from("orders")
+        .select("cancel_reason")
+        .eq("id", id)
+        .eq("restaurant_id", restaurantId)
+        .maybeSingle();
+      if (!reason.error) cancelReason = parseCancelReason(reason.data?.cancel_reason);
+    }
+
     return NextResponse.json(
-      { status, prepMinutes },
+      { status, prepMinutes, cancelReason },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {

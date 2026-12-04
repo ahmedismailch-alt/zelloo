@@ -16,7 +16,27 @@ export type RestaurantSettings = {
   deliveryMinutes: number | null;
   location: { lat: number; lng: number } | null;
   waitMinutes: number | null;
+  tipsEnabled: boolean;
 };
+
+export const MAX_TIP_CENTS = 20000;
+
+export const CANCEL_REASONS = ["sold_out", "closed", "busy", "mistake", "other"] as const;
+export type CancelReason = (typeof CANCEL_REASONS)[number];
+
+export const CANCEL_REASON_LABELS_DE: Record<CancelReason, string> = {
+  sold_out: "Artikel ausverkauft",
+  closed: "Wir haben geschlossen",
+  busy: "Zu viel los",
+  mistake: "Falsche Bestellung",
+  other: "Anderer Grund",
+};
+
+export function parseCancelReason(value: unknown): CancelReason | null {
+  return typeof value === "string" && (CANCEL_REASONS as readonly string[]).includes(value)
+    ? (value as CancelReason)
+    : null;
+}
 
 export function parseDeliveryRadiusKm(value: unknown): number | null {
   const number = Number(value);
@@ -49,6 +69,7 @@ export const DEFAULT_SETTINGS: RestaurantSettings = {
   deliveryMinutes: null,
   location: null,
   waitMinutes: null,
+  tipsEnabled: false,
 };
 
 export const WAIT_MINUTES_OPTIONS = [5, 10, 15, 20, 30, 45, 60];

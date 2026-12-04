@@ -215,6 +215,7 @@ export default async function RestaurantOrderPage({
       googleReviewUrl={googleReviewUrl}
       popularItemNames={popularItemNames}
       waitMinutes={settings.waitMinutes}
+      tipsEnabled={settings.tipsEnabled}
       rating={
         ratingAverage !== null && ratingSummary
           ? { average: ratingAverage, count: ratingSummary.count }

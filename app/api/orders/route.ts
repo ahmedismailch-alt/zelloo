@@ -15,7 +15,7 @@ import {
   optionsKey,
   resolveSelection,
 } from "../../../lib/menu-options";
-import { addressInZones, canOrder } from "../../../lib/restaurant-settings";
+import { addressInZones, canOrder, MAX_TIP_CENTS } from "../../../lib/restaurant-settings";
 import { resolvePickupTime } from "../../../lib/pickup-slots";
 import { geocodeAddress } from "../../../lib/geocode";
 import { distanceKm } from "../../../lib/geo";
@@ -236,7 +236,21 @@ export async function POST(request: Request) {
       deliveryFeeCents = settings.deliveryFeeCents;
     }
 
-    const totalCents = subtotalCents + deliveryFeeCents;
+    const rawTip = body.tipCents;
+    if (
+      rawTip !== undefined &&
+      rawTip !== null &&
+      (typeof rawTip !== "number" ||
+        !Number.isInteger(rawTip) ||
+        rawTip < 0 ||
+        rawTip > MAX_TIP_CENTS)
+    ) {
+      return badRequest("Ungültiges Trinkgeld.");
+    }
+    const tipCents =
+      settings.tipsEnabled && typeof rawTip === "number" ? rawTip : 0;
+
+    const totalCents = subtotalCents + deliveryFeeCents + tipCents;
 
     const supabase = getSupabaseAdmin();
 
@@ -258,19 +272,22 @@ export async function POST(request: Request) {
         ...orderRow,
         ...(deliveryFeeCents > 0 ? { delivery_fee_cents: deliveryFeeCents } : {}),
         ...(pickupAt ? { pickup_at: pickupAt } : {}),
+        ...(tipCents > 0 ? { tip_cents: tipCents } : {}),
       })
       .select("id")
       .single();
 
-    // delivery_fee_cents / pickup_at may not exist until the SQL migration has
-    // been run. The pickup time is kept in the notes so it is never lost.
-    if (orderError && (deliveryFeeCents > 0 || pickupAt)) {
+    // delivery_fee_cents / pickup_at / tip_cents may not exist until the SQL migration
+    // has been run. The pickup time and tip are kept in the notes so they are never lost.
+    if (orderError && (deliveryFeeCents > 0 || pickupAt || tipCents > 0)) {
       const pickupLabel = pickupAt ? `Abholung um ${requestedPickup} Uhr` : "";
+      const tipLabel = tipCents > 0 ? `Trinkgeld CHF ${(tipCents / 100).toFixed(2)}` : "";
       ({ data: order, error: orderError } = await supabase
         .from("orders")
         .insert({
           ...orderRow,
-          notes: [pickupLabel, orderNote].filter(Boolean).join(" · ") || null,
+          notes:
+            [pickupLabel, tipLabel, orderNote].filter(Boolean).join(" · ") || null,
         })
         .select("id")
         .single());

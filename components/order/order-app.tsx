@@ -81,6 +81,7 @@ type Props = {
   googleReviewUrl?: string | null;
   popularItemNames?: string[];
   waitMinutes?: number | null;
+  tipsEnabled?: boolean;
   rating?: { average: number; count: number } | null;
   openingHours?: OpeningHours | null;
   reservation?: { maxParty: number; openingHours: OpeningHours | null } | null;
@@ -107,6 +108,7 @@ export function OrderApp({
   googleReviewUrl = null,
   popularItemNames = [],
   waitMinutes = null,
+  tipsEnabled = false,
   rating = null,
   openingHours = null,
   reservation = null,
@@ -624,6 +626,7 @@ export function OrderApp({
   googleReviewUrl={googleReviewUrl}
   openingHours={openingHours}
   waitMinutes={waitMinutes}
+  tipsEnabled={tipsEnabled}
   onSetQuantity={setQuantity}
         onOrdered={() => {
           setCart({});

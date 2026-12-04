@@ -13,6 +13,12 @@ import { BaristaView } from "../../components/dashboard/barista-view";
 import { NewReservationsBanner } from "../../components/dashboard/new-reservations-banner";
 import { useNewReservations } from "../../lib/use-new-reservations";
 import type { Access } from "../../lib/subscription";
+import {
+  CANCEL_REASONS,
+  CANCEL_REASON_LABELS_DE,
+  parseCancelReason,
+  type CancelReason,
+} from "../../lib/restaurant-settings";
 
 type Restaurant = {
   id: number | string;
@@ -54,6 +60,8 @@ type Order = {
   created_at: string;
   paid_at?: string | null;
   pickup_at?: string | null;
+  tip_cents?: number | null;
+  cancel_reason?: string | null;
   order_items: OrderItem[];
 };
 
@@ -65,7 +73,7 @@ const paidFilterOptions: { value: PaidFilter; label: string }[] = [
   { value: "paid", label: "Bezahlt" },
 ];
 
-function orderColumns(withPaid: boolean, withPickup = false) {
+function orderColumns(withPaid: boolean, withPickup = false, withExtras = false) {
   return `
     id,
     order_number,
@@ -80,6 +88,7 @@ function orderColumns(withPaid: boolean, withPickup = false) {
     created_at,
     ${withPaid ? "paid_at," : ""}
     ${withPickup ? "pickup_at," : ""}
+    ${withExtras ? "tip_cents, cancel_reason," : ""}
     order_items (
       id,
       item_name,
@@ -143,6 +152,7 @@ const PREP_MINUTE_OPTIONS = [10, 15, 20, 30];
 const POLL_INTERVAL_MS = 10000;
 const HIGHLIGHT_MS = 8000;
 const BELL_REPEAT_MS = 3000;
+const STUCK_ORDER_MINUTES = 3;
 
 function formatMoney(cents: number | string) {
   return new Intl.NumberFormat("de-CH", {
@@ -230,6 +240,7 @@ export default function DashboardPage() {
   const [togglingBusy, setTogglingBusy] = useState(false);
   const [nowTick, setNowTick] = useState(() => Date.now());
   const [prepMinutes, setPrepMinutes] = useState(15);
+  const [cancelTarget, setCancelTarget] = useState<Order | null>(null);
   const [view, setView] = useState<"active" | "history">("active");
   const [isCafeMode, setIsCafeMode] = useState(false);
   const [receiptLogoUrl, setReceiptLogoUrl] = useState<string | null>(null);
@@ -299,6 +310,14 @@ export default function DashboardPage() {
 
   const pendingOrders = orders.filter((order) => order.status === "new");
   const hasPending = pendingOrders.length > 0;
+  const oldestPendingMinutes = pendingOrders.reduce(
+    (max, order) =>
+      Math.max(
+        max,
+        Math.floor((nowTick - new Date(order.created_at).getTime()) / 60000)
+      ),
+    0
+  );
 
   const restaurantId = restaurant?.id;
   const newReservations = useNewReservations(restaurantId);
@@ -695,10 +714,10 @@ export default function DashboardPage() {
       setOrdersLoading(true);
 
       try {
-        const fetchOrders = (withPaid: boolean, withPickup = false) =>
+        const fetchOrders = (withPaid: boolean, withPickup = false, withExtras = false) =>
           supabase
             .from("orders")
-            .select(orderColumns(withPaid, withPickup))
+            .select(orderColumns(withPaid, withPickup, withExtras))
             .eq("restaurant_id", restaurantId)
             .order("created_at", { ascending: false })
             .limit(50);
@@ -709,11 +728,12 @@ export default function DashboardPage() {
               p_restaurant_id: restaurantId,
             })
             .single(),
-          fetchOrders(true, true),
+          fetchOrders(true, true, true),
         ]);
 
-        // paid_at / pickup_at columns may not exist yet; step back one at a time.
+        // paid_at / pickup_at / tip_cents / cancel_reason columns may not exist yet; step back one at a time.
         let ordersResult = firstOrdersResult;
+        if (ordersResult.error) ordersResult = await fetchOrders(true, true);
         if (ordersResult.error) ordersResult = await fetchOrders(true);
         if (ordersResult.error) ordersResult = await fetchOrders(false);
 
@@ -857,7 +877,8 @@ export default function DashboardPage() {
   async function changeStatus(
     order: Order,
     nextStatus: OrderStatus,
-    prep?: number
+    prep?: number,
+    cancelReason?: CancelReason
   ) {
     if (
       restaurantId === undefined ||
@@ -881,12 +902,14 @@ export default function DashboardPage() {
           .select("id, status")
           .single();
 
-      let { error } = await runUpdate(
-        prep ? { status: nextStatus, prep_minutes: prep } : { status: nextStatus }
-      );
+      let { error } = await runUpdate({
+        status: nextStatus,
+        ...(prep ? { prep_minutes: prep } : {}),
+        ...(cancelReason ? { cancel_reason: cancelReason } : {}),
+      });
 
-      // prep_minutes column may not exist yet; still save the status.
-      if (error && prep) {
+      // prep_minutes / cancel_reason columns may not exist yet; still save the status.
+      if (error && (prep || cancelReason)) {
         ({ error } = await runUpdate({ status: nextStatus }));
       }
 
@@ -895,7 +918,11 @@ export default function DashboardPage() {
       setOrders((current) =>
         current.map((item) =>
           item.id === order.id
-            ? { ...item, status: nextStatus }
+            ? {
+                ...item,
+                status: nextStatus,
+                ...(cancelReason ? { cancel_reason: cancelReason } : {}),
+              }
             : item
         )
       );
@@ -1172,7 +1199,9 @@ export default function DashboardPage() {
         <div
           role="alert"
           aria-live="assertive"
-          className="sticky top-0 z-50 -mx-5 -mt-5 mb-5 bg-red-600 text-white px-5 py-4 shadow-lg"
+          className={`sticky top-0 z-50 -mx-5 -mt-5 mb-5 text-white px-5 py-4 shadow-lg ${
+            oldestPendingMinutes >= STUCK_ORDER_MINUTES ? "bg-red-800" : "bg-red-600"
+          }`}
         >
           <div className="max-w-5xl mx-auto flex flex-col gap-3">
             <div>
@@ -1181,6 +1210,11 @@ export default function DashboardPage() {
                   ? "Neue Bestellung!"
                   : `${pendingOrders.length} neue Bestellungen!`}
               </p>
+              {oldestPendingMinutes >= STUCK_ORDER_MINUTES && (
+                <p className="text-sm font-black">
+                  Achtung: Seit {oldestPendingMinutes} Min. unbeantwortet!
+                </p>
+              )}
               <p className="text-sm font-semibold">
                 {pendingOrders[pendingOrders.length - 1].table_number
                   ? `Tisch ${pendingOrders[pendingOrders.length - 1].table_number}`
@@ -1226,6 +1260,54 @@ export default function DashboardPage() {
               className="w-full min-h-12 rounded-xl bg-white text-red-700 font-black text-lg px-4 py-3 disabled:opacity-60"
             >
               {savingId !== null ? "Wird gespeichert..." : "Annehmen"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {cancelTarget && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cancel-dialog-title"
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-3 sm:items-center"
+          onClick={() => setCancelTarget(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="cancel-dialog-title" className="text-lg font-black">
+              {cancelTarget.status === "new"
+                ? "Bestellung ablehnen?"
+                : "Bestellung stornieren?"}
+            </h2>
+            <p className="text-sm text-gray-600 mt-1">
+              Wählen Sie einen Grund. Der Kunde sieht ihn in seiner Bestellung.
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              {CANCEL_REASONS.map((reason) => (
+                <button
+                  key={reason}
+                  type="button"
+                  disabled={savingId !== null}
+                  onClick={() => {
+                    const target = cancelTarget;
+                    setCancelTarget(null);
+                    void changeStatus(target, "cancelled", undefined, reason);
+                  }}
+                  className="min-h-12 rounded-xl border border-gray-300 bg-white px-4 text-left text-base font-bold active:bg-gray-100 disabled:opacity-60"
+                >
+                  {CANCEL_REASON_LABELS_DE[reason]}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setCancelTarget(null)}
+              className="mt-3 w-full min-h-12 rounded-xl bg-gray-100 text-base font-bold"
+            >
+              Zurück
             </button>
           </div>
         </div>
@@ -1886,7 +1968,23 @@ export default function DashboardPage() {
                         </li>
                       ) : null;
                     })()}
+                  {typeof order.tip_cents === "number" && order.tip_cents > 0 && (
+                    <li className="text-sm flex justify-between gap-3 font-semibold text-gray-700">
+                      <span>Trinkgeld</span>
+                      <span className="whitespace-nowrap">
+                        {formatMoney(order.tip_cents)}
+                      </span>
+                    </li>
+                  )}
                 </ul>
+
+                {order.status === "cancelled" &&
+                  parseCancelReason(order.cancel_reason) && (
+                    <p className="text-sm font-semibold text-red-700 mt-3">
+                      Grund:{" "}
+                      {CANCEL_REASON_LABELS_DE[parseCancelReason(order.cancel_reason)!]}
+                    </p>
+                  )}
 
                 {order.notes && (
                   <p className="text-sm font-bold bg-yellow-100 text-yellow-950 border border-yellow-300 rounded-lg p-3 mt-3">
@@ -1947,15 +2045,7 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       disabled={savingId !== null}
-                      onClick={() => {
-                        const question =
-                          order.status === "new"
-                            ? "Bestellung ablehnen?"
-                            : "Bestellung stornieren?";
-                        if (window.confirm(question)) {
-                          void changeStatus(order, "cancelled");
-                        }
-                      }}
+                      onClick={() => setCancelTarget(order)}
                       className="flex-1 min-h-12 rounded-xl border border-red-200 text-red-700 font-semibold text-sm px-3 py-2.5 disabled:opacity-50"
                     >
                       {order.status === "new" ? "Ablehnen" : "Stornieren"}
