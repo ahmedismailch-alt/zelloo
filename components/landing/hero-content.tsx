@@ -30,12 +30,11 @@ export function HeroContent() {
   return (
     <div className="max-w-[1200px] mx-auto px-6 pt-16 grid md:grid-cols-2 gap-10" dir={isRtl ? "rtl" : "ltr"}>
       <div>
-        <h1 className="text-[40px] sm:text-[56px] font-black leading-[0.95] text-balance">
-          {t.headline[0]}
-          <br />
-          {t.headline[1]}
-          <br />
-          {t.headline[2]}
+        <h1 className="text-[34px] sm:text-[56px] font-black leading-[1.02] sm:leading-[0.95] text-balance">
+          {t.headline[0]} {t.headline[1]}
+          <span className="mt-2 block text-[24px] leading-tight text-[#c41e24] sm:mt-0 sm:text-[56px] sm:leading-[0.95] sm:text-inherit">
+            {t.headline[2]}
+          </span>
         </h1>
         <p className="text-gray-500 mt-4">{t.channels}</p>
 
