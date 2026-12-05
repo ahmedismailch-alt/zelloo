@@ -7,6 +7,8 @@ import { Faq } from "./faq"
 import { FeaturesGrid } from "./features-grid"
 import { conversionCopy, googleCopy, heroCopy, mwstCopy, pageCopy, reservationCopy, useLang } from "./language-switcher"
 import { navCopy } from "./site-nav"
+import { SavingsCalculator } from "./savings-calculator"
+import { SetupChecklist } from "./setup-checklist"
 import { StickyCta } from "./sticky-cta"
 
 export function PageSections() {
@@ -35,6 +37,8 @@ export function PageSections() {
         </div>
       </div>
 
+      <SetupChecklist />
+
       {/* Direct ordering without commission */}
       <div className="py-10 md:py-16 landing-defer">
         <div className="max-w-[1200px] mx-auto px-6">
@@ -59,27 +63,7 @@ export function PageSections() {
           </div>
           <p className="text-sm text-gray-500 text-center mt-5">{p.directNote}</p>
 
-          <div className="mt-12 max-w-3xl mx-auto">
-            <h3 className="text-2xl font-black text-center text-balance">{cv.compareTitle}</h3>
-            <p className="text-gray-500 text-center mt-1">{cv.compareExample}</p>
-            <div className="grid sm:grid-cols-2 gap-4 mt-6">
-              <div className="border rounded-2xl p-6 text-center">
-                <p className="text-sm font-semibold text-gray-500">{cv.platformName}</p>
-                <p className="text-3xl font-black mt-2 text-gray-500" dir="ltr">
-                  {cv.platformValue}
-                </p>
-                <p className="text-sm text-gray-500 mt-1">{cv.platformSub}</p>
-              </div>
-              <div className="bg-black text-white rounded-2xl p-6 text-center">
-                <p className="text-sm font-semibold text-gray-300">Zelloo</p>
-                <p className="text-3xl font-black mt-2" dir="ltr">
-                  {cv.zellooValue}
-                </p>
-                <p className="text-sm text-gray-300 mt-1">{cv.zellooSub}</p>
-              </div>
-            </div>
-            <p className="text-xs text-gray-500 text-center mt-3">{cv.compareNote}</p>
-          </div>
+          <SavingsCalculator />
         </div>
       </div>
 
