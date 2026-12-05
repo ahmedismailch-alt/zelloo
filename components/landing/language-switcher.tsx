@@ -761,6 +761,7 @@ export const mwstCopy: Record<
     paragraph: string
     points: [string, string, string, string]
     cardTitle: string
+    cardExample: string
     cardInHouse: string
     cardTakeaway: string
     cardTotal: string
@@ -780,6 +781,7 @@ export const mwstCopy: Record<
       "Im Abo enthalten, ohne Zusatzkosten",
     ],
     cardTitle: "Tagesabschluss",
+    cardExample: "Beispiel: MWST automatisch nach Steuersatz getrennt",
     cardInHouse: "Im Lokal · 8.1%",
     cardTakeaway: "Take-away · 2.6%",
     cardTotal: "MWST total",
@@ -798,6 +800,7 @@ export const mwstCopy: Record<
       "Inclus dans l'abonnement, sans frais supplémentaires",
     ],
     cardTitle: "Clôture du jour",
+    cardExample: "Exemple : TVA séparée automatiquement par taux",
     cardInHouse: "Sur place · 8.1%",
     cardTakeaway: "À emporter · 2.6%",
     cardTotal: "TVA totale",
@@ -816,6 +819,7 @@ export const mwstCopy: Record<
       "Incluso nell'abbonamento, senza costi aggiuntivi",
     ],
     cardTitle: "Chiusura giornaliera",
+    cardExample: "Esempio: IVA separata automaticamente per aliquota",
     cardInHouse: "Al tavolo · 8.1%",
     cardTakeaway: "Asporto · 2.6%",
     cardTotal: "IVA totale",
@@ -834,6 +838,7 @@ export const mwstCopy: Record<
       "Included in your plan, no extra cost",
     ],
     cardTitle: "Daily closing",
+    cardExample: "Example: VAT split automatically by tax rate",
     cardInHouse: "Dine-in · 8.1%",
     cardTakeaway: "Takeaway · 2.6%",
     cardTotal: "VAT total",
@@ -852,6 +857,7 @@ export const mwstCopy: Record<
       "مشمول بالاشتراك، بدون تكلفة إضافية",
     ],
     cardTitle: "إغلاق اليوم",
+    cardExample: "مثال: الضريبة مفصولة تلقائياً حسب النسبة",
     cardInHouse: "بالمطعم · 8.1%",
     cardTakeaway: "استلام · 2.6%",
     cardTotal: "إجمالي الضريبة",
@@ -870,6 +876,7 @@ export const mwstCopy: Record<
       "Aboneliğe dahil, ek maliyet yok",
     ],
     cardTitle: "Gün sonu",
+    cardExample: "Örnek: KDV oranına göre otomatik ayrılır",
     cardInHouse: "Salonda · %8.1",
     cardTakeaway: "Paket · %2.6",
     cardTotal: "Toplam KDV",

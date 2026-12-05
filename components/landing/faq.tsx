@@ -28,6 +28,18 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         q: "Gibt es Gebühren pro Bestellung?",
         a: "Nein. Ein fixer Monatspreis, keine Kommission pro Bestellung.",
       },
+      {
+        q: "Brauche ich spezielle Geräte?",
+        a: "Nein. Zelloo läuft im Browser auf dem Tablet oder Handy, das Sie bereits haben. Spezialhardware oder Drucker sind nicht nötig.",
+      },
+      {
+        q: "Wie funktioniert die MWST?",
+        a: "Zelloo trennt jede Bestellung nach Steuersatz (8.1% im Lokal, 2.6% bei Take-away und Lieferung). Sie sehen den Tagesabschluss und laden am Monatsende alles als CSV herunter. Das sind Richtwerte, bitte mit Ihrer Treuhandstelle abstimmen.",
+      },
+      {
+        q: "Wie funktioniert die Lieferung?",
+        a: "Gäste wählen Abholung oder Lieferung und geben ihre Adresse an. Sie liefern selbst. Eine Fahrerverfolgung oder Liefergebiete gibt es nicht.",
+      },
     ],
   },
   fr: {
@@ -52,6 +64,18 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       {
         q: "Y a-t-il des frais par commande ?",
         a: "Non. Un prix mensuel fixe, sans commission par commande.",
+      },
+      {
+        q: "Ai-je besoin d'appareils spéciaux ?",
+        a: "Non. Zelloo fonctionne dans le navigateur de la tablette ou du téléphone que vous avez déjà. Aucun matériel spécial ni imprimante n'est nécessaire.",
+      },
+      {
+        q: "Comment fonctionne la TVA ?",
+        a: "Zelloo sépare chaque commande par taux (8.1% sur place, 2.6% à emporter et en livraison). Vous voyez la clôture du jour et téléchargez tout en CSV en fin de mois. Ce sont des valeurs indicatives, à valider avec votre fiduciaire.",
+      },
+      {
+        q: "Comment fonctionne la livraison ?",
+        a: "Les clients choisissent retrait ou livraison et indiquent leur adresse. Vous livrez vous-même. Il n'y a ni suivi de livreur ni zones de livraison.",
       },
     ],
   },
@@ -78,6 +102,18 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         q: "Ci sono costi per ogni ordine?",
         a: "No. Un prezzo mensile fisso, nessuna commissione per ordine.",
       },
+      {
+        q: "Servono dispositivi speciali?",
+        a: "No. Zelloo funziona nel browser del tablet o dello smartphone che avete già. Non servono hardware speciale né stampanti.",
+      },
+      {
+        q: "Come funziona l'IVA?",
+        a: "Zelloo separa ogni ordine per aliquota (8.1% al tavolo, 2.6% per asporto e consegna). Vedete la chiusura giornaliera e a fine mese scaricate tutto in CSV. Sono valori indicativi, da verificare con il vostro fiduciario.",
+      },
+      {
+        q: "Come funziona la consegna?",
+        a: "I clienti scelgono ritiro o consegna e indicano il loro indirizzo. La consegna la fate voi. Non c'è tracciamento del fattorino né zone di consegna.",
+      },
     ],
   },
   en: {
@@ -102,6 +138,18 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       {
         q: "Are there fees per order?",
         a: "No. One fixed monthly price, no commission per order.",
+      },
+      {
+        q: "Do I need special equipment?",
+        a: "No. Zelloo runs in the browser on the tablet or phone you already have. No special hardware or printer is needed.",
+      },
+      {
+        q: "How does VAT work?",
+        a: "Zelloo splits every order by tax rate (8.1% dine-in, 2.6% takeaway and delivery). You see the daily closing and download everything as CSV at month end. These are indicative values, please confirm with your accountant.",
+      },
+      {
+        q: "How does delivery work?",
+        a: "Guests choose pickup or delivery and enter their address. You deliver yourself. There is no driver tracking or delivery zones.",
       },
     ],
   },
@@ -128,6 +176,18 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         q: "في رسوم على كل طلب؟",
         a: "لا. سعر شهري ثابت، بدون عمولة على كل طلب.",
       },
+      {
+        q: "بحتاج أجهزة خاصة؟",
+        a: "لا. Zelloo بيشتغل بالمتصفح على التابلت أو الجوال اللي عندك أصلاً. ما بتحتاج أجهزة خاصة ولا طابعة.",
+      },
+      {
+        q: "كيف بتشتغل الضريبة (MWST)؟",
+        a: "Zelloo بيفصل كل طلب حسب نسبة الضريبة (8.1% للأكل بالمطعم، و2.6% للاستلام والتوصيل). بتشوف إغلاق اليوم وبآخر الشهر بتنزّل كل شي بملف CSV. هي أرقام تقريبية، يرجى مراجعتها مع المحاسب.",
+      },
+      {
+        q: "كيف بيشتغل التوصيل؟",
+        a: "الزبون بيختار استلام أو توصيل وبيكتب عنوانه. التوصيل بتعمله أنت بنفسك. ما في تتبع للسائق ولا مناطق توصيل.",
+      },
     ],
   },
   tr: {
@@ -152,6 +212,18 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       {
         q: "Sipariş başına ücret var mı?",
         a: "Hayır. Sabit aylık ücret, sipariş başına komisyon yok.",
+      },
+      {
+        q: "Özel cihaz gerekir mi?",
+        a: "Hayır. Zelloo, zaten sahip olduğunuz tablet veya telefonun tarayıcısında çalışır. Özel donanım veya yazıcı gerekmez.",
+      },
+      {
+        q: "KDV nasıl çalışır?",
+        a: "Zelloo her siparişi vergi oranına göre ayırır (salonda %8.1, paket ve teslimatta %2.6). Gün sonu raporunu görür, ay sonunda her şeyi CSV olarak indirirsiniz. Bunlar yaklaşık değerlerdir, lütfen mali müşavirinizle doğrulayın.",
+      },
+      {
+        q: "Teslimat nasıl çalışır?",
+        a: "Müşteriler gel-al veya teslimatı seçer ve adreslerini girer. Teslimatı kendiniz yaparsınız. Sürücü takibi veya teslimat bölgesi yoktur.",
       },
     ],
   },

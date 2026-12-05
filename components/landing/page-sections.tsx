@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/logo";
 import { AnimatedJourney } from "@/components/landing/animated-journey"
+import { ComparisonTable } from "./comparison-table"
 import { Faq } from "./faq"
 import { FeaturesGrid } from "./features-grid"
 import { conversionCopy, googleCopy, heroCopy, mwstCopy, pageCopy, reservationCopy, useLang } from "./language-switcher"
@@ -64,6 +65,7 @@ export function PageSections() {
           <p className="text-sm text-gray-500 text-center mt-5">{p.directNote}</p>
 
           <SavingsCalculator />
+          <ComparisonTable />
         </div>
       </div>
 
@@ -277,10 +279,11 @@ export function PageSections() {
             <p className="text-sm text-gray-500 mt-3">{m.note}</p>
           </div>
 
-          <div className="hidden md:flex justify-center" dir="ltr">
+          <div className="flex justify-center" dir="ltr">
             <div className="w-full max-w-[320px] rounded-3xl border bg-white shadow-xl overflow-hidden">
               <div className="bg-black text-white px-5 py-4 font-bold">{m.cardTitle}</div>
               <div className="p-5">
+                <p className="text-xs text-gray-500 pb-1">{m.cardExample}</p>
                 <div className="flex items-baseline justify-between py-3 border-b">
                   <span className="text-sm text-gray-600">{m.cardInHouse}</span>
                   <span className="font-black">CHF 1.50</span>
