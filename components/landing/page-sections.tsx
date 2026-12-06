@@ -11,6 +11,8 @@ import { navCopy } from "./site-nav"
 import { SavingsCalculator } from "./savings-calculator"
 import { SetupChecklist } from "./setup-checklist"
 import { StickyCta } from "./sticky-cta"
+import { PricingIncluded } from "./pricing-included"
+import { TrustStrip } from "./trust-strip"
 
 export function PageSections() {
   const { lang } = useLang()
@@ -305,6 +307,8 @@ export function PageSections() {
         </div>
       </div>
 
+      <TrustStrip />
+
       {/* Pricing teaser */}
       <div id="pricing" className="bg-black text-white py-10 md:py-16">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
@@ -316,6 +320,7 @@ export function PageSections() {
             </span>
             <span className="text-sm text-gray-400 mt-2">{p.priceNote}</span>
           </div>
+          <PricingIncluded />
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
             {cv.pricingPoints.map((point) => (
               <li key={point} className="flex items-center gap-1.5">
