@@ -40,6 +40,10 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         q: "Wie funktioniert die Lieferung?",
         a: "Gäste wählen Abholung oder Lieferung und geben ihre Adresse an. Sie liefern selbst. Eine Fahrerverfolgung oder Liefergebiete gibt es nicht.",
       },
+      {
+        q: "Wie kündige ich das Abo?",
+        a: "Im Dashboard unter «Abonnement verwalten». Die Kündigung ist jederzeit möglich, das Abo läuft bis zum Ende des bezahlten Zeitraums weiter.",
+      },
     ],
   },
   fr: {
@@ -76,6 +80,10 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       {
         q: "Comment fonctionne la livraison ?",
         a: "Les clients choisissent retrait ou livraison et indiquent leur adresse. Vous livrez vous-même. Il n'y a ni suivi de livreur ni zones de livraison.",
+      },
+      {
+        q: "Comment résilier l'abonnement ?",
+        a: "Dans le tableau de bord sous « Gérer l'abonnement ». La résiliation est possible à tout moment, l'abonnement reste actif jusqu'à la fin de la période payée.",
       },
     ],
   },
@@ -114,6 +122,10 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         q: "Come funziona la consegna?",
         a: "I clienti scelgono ritiro o consegna e indicano il loro indirizzo. La consegna la fate voi. Non c'è tracciamento del fattorino né zone di consegna.",
       },
+      {
+        q: "Come disdico l'abbonamento?",
+        a: "Nella dashboard sotto «Gestisci abbonamento». La disdetta è possibile in qualsiasi momento, l'abbonamento resta attivo fino alla fine del periodo pagato.",
+      },
     ],
   },
   en: {
@@ -150,6 +162,10 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       {
         q: "How does delivery work?",
         a: "Guests choose pickup or delivery and enter their address. You deliver yourself. There is no driver tracking or delivery zones.",
+      },
+      {
+        q: "How do I cancel the subscription?",
+        a: "In the dashboard under \"Manage subscription\". You can cancel at any time, and the subscription stays active until the end of the paid period.",
       },
     ],
   },
@@ -188,6 +204,10 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         q: "كيف بيشتغل التوصيل؟",
         a: "الزبون بيختار استلام أو توصيل وبيكتب عنوانه. التوصيل بتعمله أنت بنفسك. ما في تتبع للسائق ولا مناطق توصيل.",
       },
+      {
+        q: "كيف بلغي الاشتراك؟",
+        a: "من لوحة التحكم تحت «إدارة الاشتراك». بتقدر تلغي بأي وقت، ويضل الاشتراك شغال لحد نهاية الفترة المدفوعة.",
+      },
     ],
   },
   tr: {
@@ -224,6 +244,10 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       {
         q: "Teslimat nasıl çalışır?",
         a: "Müşteriler gel-al veya teslimatı seçer ve adreslerini girer. Teslimatı kendiniz yaparsınız. Sürücü takibi veya teslimat bölgesi yoktur.",
+      },
+      {
+        q: "Aboneliği nasıl iptal ederim?",
+        a: "Panelde «Aboneliği yönet» bölümünden. İstediğiniz zaman iptal edebilirsiniz, abonelik ödenen dönemin sonuna kadar devam eder.",
       },
     ],
   },
