@@ -13,6 +13,7 @@ import { SetupChecklist } from "./setup-checklist"
 import { StickyCta } from "./sticky-cta"
 import { PricingIncluded } from "./pricing-included"
 import { TrustStrip } from "./trust-strip"
+import { WhyTestBox } from "./why-test-box"
 
 export function PageSections() {
   const { lang } = useLang()
@@ -345,6 +346,8 @@ export function PageSections() {
           </div>
         </div>
       </div>
+
+      <WhyTestBox />
 
       <Faq />
 
