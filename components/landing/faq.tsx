@@ -17,8 +17,8 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         a: "Sie erhalten einen Bestell-Link und einen QR-Code. Den Link hinterlegen Sie in Ihrem Google-Profil, in der Instagram-Bio oder auf Ihrer Facebook-Seite, den QR-Code stellen Sie auf den Tisch. Gäste öffnen ihn und bestellen per Text oder Sprache direkt im Browser.",
       },
       {
-        q: "Kann ich auch Bestellungen über WhatsApp erhalten?",
-        a: "Die WhatsApp-Bestellung ist noch nicht allgemein verfügbar. Wir richten sie gemeinsam mit interessierten Restaurants ein. Schreiben Sie uns an info@zelloo.ch.",
+        q: "Wie schnell kann ich mein Menü einrichten?",
+        a: "In rund 10 Minuten. Sie können Ihr Menü per KI-Import erfassen, QR-Codes erstellen und sofort 15 Tage kostenlos testen – ohne Kreditkarte.",
       },
       {
         q: "Was passiert nach den 15 Gratis-Tagen?",
@@ -58,8 +58,8 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         a: "Vous recevez un lien de commande et un QR code. Le lien se place dans votre profil Google, la bio Instagram ou votre page Facebook, et le QR code sur la table. Les clients l'ouvrent et commandent par texte ou à la voix, directement dans le navigateur.",
       },
       {
-        q: "Puis-je aussi recevoir des commandes par WhatsApp ?",
-        a: "La commande WhatsApp n'est pas encore disponible pour tous. Nous la configurons avec les restaurants intéressés. Écrivez-nous à info@zelloo.ch.",
+        q: "En combien de temps puis-je configurer mon menu ?",
+        a: "En environ 10 minutes. Vous pouvez saisir votre menu par import IA, créer vos QR codes et tester gratuitement pendant 15 jours dès maintenant – sans carte de crédit.",
       },
       {
         q: "Que se passe-t-il après les 15 jours gratuits ?",
@@ -99,8 +99,8 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         a: "Ricevete un link d'ordine e un QR code. Il link va nel profilo Google, nella bio di Instagram o sulla pagina Facebook, il QR code sul tavolo. I clienti lo aprono e ordinano a testo o a voce direttamente nel browser.",
       },
       {
-        q: "Posso ricevere ordini anche via WhatsApp?",
-        a: "L'ordine via WhatsApp non è ancora disponibile per tutti. Lo configuriamo insieme ai ristoranti interessati. Scrivete a info@zelloo.ch.",
+        q: "Quanto velocemente posso configurare il mio menu?",
+        a: "In circa 10 minuti. Puoi inserire il menu con l'importazione IA, creare i codici QR e provare subito gratis per 15 giorni – senza carta di credito.",
       },
       {
         q: "Cosa succede dopo i 15 giorni gratuiti?",
@@ -140,8 +140,8 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         a: "You get an order link and a QR code. Put the link in your Google profile, Instagram bio or Facebook page, and the QR code on the table. Guests open it and order by text or voice right in the browser.",
       },
       {
-        q: "Can I also receive orders via WhatsApp?",
-        a: "WhatsApp ordering is not generally available yet. We set it up together with interested restaurants. Email info@zelloo.ch.",
+        q: "How quickly can I set up my menu?",
+        a: "In about 10 minutes. You can capture your menu with AI import, create QR codes and start a free 15-day trial right away – no credit card needed.",
       },
       {
         q: "What happens after the 15 free days?",
@@ -181,8 +181,8 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         a: "بتاخد رابط طلب وكود QR. الرابط بتحطه ببروفايل Google أو بايو Instagram أو صفحة Facebook، والكود على الطاولة. الزبون بيفتحه وبيطلب بالكتابة أو بالصوت مباشرة بالمتصفح.",
       },
       {
-        q: "بقدر استقبل طلبات عبر واتساب كمان؟",
-        a: "الطلب عبر واتساب لسا مو متاح للكل. منجهّزه مع المطاعم المهتمة. راسلنا على info@zelloo.ch.",
+        q: "قديش بسرعة بقدر جهّز المنيو؟",
+        a: "بحوالي 10 دقايق. بتقدر تضيف المنيو بالاستيراد بالذكاء الاصطناعي، تعمل رموز QR وتجرّب مجاناً 15 يوم فوراً – بدون بطاقة ائتمان.",
       },
       {
         q: "شو بيصير بعد الـ 15 يوم المجانية؟",
@@ -222,8 +222,8 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
         a: "Bir sipariş bağlantısı ve QR kodu alırsınız. Bağlantıyı Google profilinize, Instagram biyografinize veya Facebook sayfanıza, QR kodunu masaya koyarsınız. Müşteriler açıp doğrudan tarayıcıda yazıyla veya sesle sipariş verir.",
       },
       {
-        q: "WhatsApp üzerinden de sipariş alabilir miyim?",
-        a: "WhatsApp siparişi henüz herkese açık değil. İlgilenen restoranlarla birlikte kuruyoruz. info@zelloo.ch adresine yazın.",
+        q: "Menümü ne kadar hızlı kurabilirim?",
+        a: "Yaklaşık 10 dakikada. Menünüzü yapay zekâ ile içe aktarabilir, QR kodları oluşturabilir ve hemen 15 gün ücretsiz deneyebilirsiniz – kredi kartı gerekmez.",
       },
       {
         q: "15 ücretsiz günden sonra ne olur?",
