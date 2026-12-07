@@ -35,7 +35,7 @@ const copy: Record<Lang, Copy> = {
     perMonth: "pro Monat",
     platformNote:
       "Hinweis: Lieferplattformen verlangen oft bis zu 30 % Kommission. Mit Zelloo behalten Sie bei Direktbestellungen Ihrer Gäste 100 % – zum fixen Monatspreis.",
-    note: "Unverbindliche Schätzung. Provisionen variieren je nach Anbieter. Zahlungsgebühren (z. B. Stripe, TWINT) sind separat und in keiner der beiden Rechnungen enthalten.",
+    note: "Unverbindliche Schätzung. Provisionen variieren je nach Plattform; Zahlungsgebühren (z. B. TWINT oder Karte) sind separat und nicht in diesen Werten enthalten.",
     noSavings: "Bei diesen Werten ist eine Provision günstiger als der Fixpreis.",
   },
   fr: {
@@ -51,7 +51,7 @@ const copy: Record<Lang, Copy> = {
     perMonth: "par mois",
     platformNote:
       "Remarque : les plateformes de livraison prélèvent souvent jusqu'à 30 % de commission. Avec Zelloo, vous conservez 100 % des commandes directes de vos clients, pour un prix mensuel fixe.",
-    note: "Estimation non contractuelle. Les commissions varient selon le fournisseur. Les frais de paiement (p. ex. Stripe, TWINT) sont séparés et ne figurent dans aucun des deux calculs.",
+    note: "Estimation non contractuelle. Les commissions varient selon la plateforme ; les frais de paiement (p. ex. TWINT ou carte) sont séparés et ne figurent pas dans ces valeurs.",
     noSavings: "Avec ces valeurs, une commission revient moins cher que le prix fixe.",
   },
   it: {
@@ -67,7 +67,7 @@ const copy: Record<Lang, Copy> = {
     perMonth: "al mese",
     platformNote:
       "Nota: le piattaforme di consegna richiedono spesso fino al 30 % di commissione. Con Zelloo trattieni il 100 % degli ordini diretti dei tuoi ospiti, a un prezzo mensile fisso.",
-    note: "Stima non vincolante. Le commissioni variano in base al fornitore. Le spese di pagamento (ad es. Stripe, TWINT) sono separate e non incluse in nessuno dei due calcoli.",
+    note: "Stima non vincolante. Le commissioni variano in base alla piattaforma; le spese di pagamento (ad es. TWINT o carta) sono separate e non incluse in questi valori.",
     noSavings: "Con questi valori una commissione costa meno del prezzo fisso.",
   },
   en: {
@@ -83,7 +83,7 @@ const copy: Record<Lang, Copy> = {
     perMonth: "per month",
     platformNote:
       "Note: delivery platforms often charge up to 30% commission. With Zelloo you keep 100% of your guests' direct orders, for a fixed monthly price.",
-    note: "Non-binding estimate. Commissions vary by provider. Payment fees (e.g. Stripe, TWINT) are separate and not included in either figure.",
+    note: "Non-binding estimate. Commissions vary by platform; payment fees (e.g. TWINT or card) are separate and not included in these figures.",
     noSavings: "At these values, a commission is cheaper than the fixed price.",
   },
   ar: {
@@ -99,7 +99,7 @@ const copy: Record<Lang, Copy> = {
     perMonth: "في الشهر",
     platformNote:
       "ملاحظة: غالباً ما تفرض منصات التوصيل عمولة تصل إلى 30%. مع Zelloo بتحتفظ بـ 100% من الطلبات المباشرة لضيوفك، بسعر شهري ثابت.",
-    note: "تقدير غير ملزم. تختلف العمولات حسب المزوّد. رسوم الدفع (مثل Stripe وTWINT) منفصلة وغير مشمولة في أي من الحسابين.",
+    note: "تقدير غير ملزم. تختلف العمولات حسب المنصّة؛ رسوم الدفع (مثل TWINT أو البطاقة) منفصلة وغير مشمولة في هذه القيم.",
     noSavings: "عند هذه القيم، تكون العمولة أرخص من السعر الثابت.",
   },
   tr: {
@@ -115,7 +115,7 @@ const copy: Record<Lang, Copy> = {
     perMonth: "aylık",
     platformNote:
       "Not: Teslimat platformları genellikle %30'a kadar komisyon alır. Zelloo ile misafirlerinizin doğrudan siparişlerinin %100'ünü sabit aylık fiyatla elde tutarsınız.",
-    note: "Bağlayıcı olmayan tahmindir. Komisyonlar sağlayıcıya göre değişir. Ödeme ücretleri (ör. Stripe, TWINT) ayrıdır ve iki hesaba da dahil değildir.",
+    note: "Bağlayıcı olmayan tahmindir. Komisyonlar platforma göre değişir; ödeme ücretleri (ör. TWINT veya kart) ayrıdır ve bu değerlere dahil değildir.",
     noSavings: "Bu değerlerde komisyon, sabit fiyattan daha ucuzdur.",
   },
 }
