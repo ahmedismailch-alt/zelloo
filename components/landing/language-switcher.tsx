@@ -19,79 +19,58 @@ export const heroCopy: Record<
     headline: [string, string, string]
     channels: string
     badge1: string
-    badge2: string
     cta: string
     demo: string
     ctaNote: string
-    check1: string
-    check2: string
   }
 > = {
   de: {
     headline: ["Nie mehr eine", "Bestellung verpassen.", "Fixer Preis. 0% Kommission."],
     channels: "Bestell-Link für Google, Instagram und Facebook · QR-Code am Tisch",
-    badge1: "Ein fixer Monatspreis. Keine Kommission pro Bestellung.",
-    badge2: "Bis zu 15 Std./Monat gespart",
+    badge1: "Fixer Monatspreis · 0 % Kommission · bis zu 15 Std./Monat gespart",
     cta: "15 Tage gratis testen",
     demo: "Live-Demo ansehen",
     ctaNote: "Ohne Kreditkarte · Jederzeit kündbar · In 10 Min. startklar",
-    check1: "In 10 Minuten eingerichtet",
-    check2: "Bestellungen per Text oder Sprache, direkt per QR-Code",
   },
   fr: {
     headline: ["Plus jamais une", "commande manquée.", "Prix fixe. 0% de commission."],
     channels: "Lien de commande pour Google, Instagram et Facebook · QR code sur la table",
-    badge1: "Un prix mensuel fixe. Aucune commission par commande.",
-    badge2: "Jusqu'à 15h/mois économisées",
+    badge1: "Prix mensuel fixe · 0 % de commission · jusqu'à 15 h/mois économisées",
     cta: "Essayer 15 jours gratuitement",
     demo: "Voir la démo en direct",
     ctaNote: "Sans carte de crédit · Annulable à tout moment · Prêt en 10 min",
-    check1: "Installé en 10 minutes",
-    check2: "Commandes par texte ou voix, directement via QR code",
   },
   it: {
     headline: ["Non perdere più", "nessun ordine.", "Prezzo fisso. 0% di commissione."],
     channels: "Link d'ordine per Google, Instagram e Facebook · QR code al tavolo",
-    badge1: "Un prezzo mensile fisso. Nessuna commissione per ordine.",
-    badge2: "Fino a 15 ore/mese risparmiate",
+    badge1: "Prezzo mensile fisso · 0 % di commissione · fino a 15 ore/mese risparmiate",
     cta: "Prova 15 giorni gratis",
     demo: "Guarda la demo live",
     ctaNote: "Senza carta di credito · Annullabile in ogni momento · Pronto in 10 min",
-    check1: "Pronto in 10 minuti",
-    check2: "Ordini con testo o voce, direttamente tramite QR code",
   },
   en: {
     headline: ["Never miss", "an order again.", "Fixed price. 0% commission."],
     channels: "Order link for Google, Instagram and Facebook · QR code at the table",
-    badge1: "One fixed monthly price. No commission per order.",
-    badge2: "Up to 15 hrs/month saved",
+    badge1: "Fixed monthly price · 0% commission · up to 15 hrs/month saved",
     cta: "Try free for 15 days",
     demo: "Watch live demo",
     ctaNote: "No credit card · Cancel anytime · Ready in 10 min",
-    check1: "Set up in 10 minutes",
-    check2: "Orders by text or voice, straight from a QR code",
   },
   ar: {
     headline: ["ما تفوّتي ولا طلب", "بعد اليوم.", "سعر ثابت. 0% عمولة."],
     channels: "رابط طلب لـ Google وInstagram وFacebook · كود QR على الطاولة",
-    badge1: "سعر شهري ثابت. بدون عمولة على كل طلب.",
-    badge2: "وفّري حتى 15 ساعة بالشهر",
+    badge1: "سعر شهري ثابت · 0% عمولة · وفّري حتى 15 ساعة بالشهر",
     cta: "جرّبي 15 يوم مجاناً",
     demo: "شوفي العرض المباشر",
     ctaNote: "بدون بطاقة ائتمان · إلغاء بأي وقت · جاهز خلال 10 دقائق",
-    check1: "جاهز خلال 10 دقائق",
-    check2: "طلبات بالنص أو الصوت، مباشرة من رمز QR",
   },
   tr: {
     headline: ["Bir daha sipariş", "kaçırmayın.", "Sabit fiyat. %0 komisyon."],
     channels: "Google, Instagram ve Facebook için sipariş bağlantısı · masada QR kodu",
-    badge1: "Sabit aylık ücret. Sipariş başına komisyon yok.",
-    badge2: "Ayda 15 saate kadar tasarruf",
+    badge1: "Sabit aylık ücret · %0 komisyon · ayda 15 saate kadar tasarruf",
     cta: "15 gün ücretsiz deneyin",
     demo: "Canlı demoyu izleyin",
     ctaNote: "Kredi kartı gerekmez · Her zaman iptal edilebilir · 10 dk'da hazır",
-    check1: "10 dakikada kurulur",
-    check2: "Metin veya sesle sipariş, doğrudan QR kod ile",
   },
 }
 
