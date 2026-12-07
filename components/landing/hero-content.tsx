@@ -43,14 +43,9 @@ export function HeroContent() {
           {r.heroBadge}
         </p>
 
-        <div className="flex flex-wrap gap-2 mt-4">
-          <span className="inline-flex items-center gap-1.5 text-base font-bold bg-green-50 text-green-700 px-4 py-2 rounded-2xl text-pretty">
-            {t.badge1}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold bg-green-50 text-green-700 px-3 py-1.5 rounded-full">
-            {t.badge2}
-          </span>
-        </div>
+        <p className="mt-4 rounded-2xl bg-green-50 px-4 py-2.5 text-base font-bold text-green-700 text-pretty">
+          {t.badge1}
+        </p>
 
         <div className="flex flex-wrap gap-3 mt-5">
           <a href="/dashboard" data-cta className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
@@ -65,21 +60,7 @@ export function HeroContent() {
         </div>
         <p className="text-sm text-gray-500 mt-3">{t.ctaNote}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <div className="flex items-center gap-1.5">
-            <svg className="w-4 h-4 text-[#c41e24] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" />
-            </svg>
-            <span className="text-sm text-gray-600">{t.check1}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <svg className="w-4 h-4 text-[#c41e24] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" />
-            </svg>
-            <span className="text-sm text-gray-600">{t.check2}</span>
-          </div>
-        </div>
-        <p className="mt-4 border-t border-black/5 pt-4 text-sm text-gray-500 text-pretty">{c.trustLine}</p>
+        <p className="mt-6 border-t border-black/5 pt-4 text-sm text-gray-500 text-pretty">{c.trustLine}</p>
       </div>
 
       <div className="flex justify-center pt-2" dir="ltr" aria-hidden="true">
