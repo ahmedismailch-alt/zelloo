@@ -669,7 +669,7 @@ export const googleCopy: Record<
     mockMeta: "Café · Zürich · Geöffnet bis 18:00",
     mockOrder: "Bestellen",
     mockMenu: "Speisekarte",
-    note: "Sie tragen nur Ort und Adresse ein, den Rest erklärt Ihnen Zelloo Schritt für Schritt.",
+    note: "Geben Sie einfach Adresse und Öffnungszeiten ein – Zelloo führt Sie Schritt für Schritt zum fertigen Bestell-Link.",
   },
   fr: {
     badge: "Nouveau · Être trouvé sur Google",
@@ -685,7 +685,7 @@ export const googleCopy: Record<
     mockMeta: "Café · Zurich · Ouvert jusqu'à 18h00",
     mockOrder: "Commander",
     mockMenu: "Menu",
-    note: "Vous saisissez seulement la ville et l'adresse, Zelloo vous guide pour le reste, étape par étape.",
+    note: "Saisissez simplement l'adresse et les horaires d'ouverture – Zelloo vous guide étape par étape jusqu'au lien de commande prêt à l'emploi.",
   },
   it: {
     badge: "Novità · Farsi trovare su Google",
@@ -701,7 +701,7 @@ export const googleCopy: Record<
     mockMeta: "Caffè · Zurigo · Aperto fino alle 18:00",
     mockOrder: "Ordina",
     mockMenu: "Menu",
-    note: "Inserisci solo città e indirizzo, Zelloo ti guida passo dopo passo per il resto.",
+    note: "Inserisci semplicemente indirizzo e orari di apertura – Zelloo ti guida passo dopo passo fino al link d'ordine pronto.",
   },
   en: {
     badge: "New · Get found on Google",
@@ -717,7 +717,7 @@ export const googleCopy: Record<
     mockMeta: "Café · Zurich · Open until 6:00 pm",
     mockOrder: "Order",
     mockMenu: "Menu",
-    note: "You only enter your city and address, Zelloo walks you through the rest step by step.",
+    note: "Just enter your address and opening hours – Zelloo guides you step by step to your finished ordering link.",
   },
   ar: {
     badge: "جديد · ظهور على غوغل",
@@ -733,7 +733,7 @@ export const googleCopy: Record<
     mockMeta: "مقهى · زيورخ · مفتوح حتى 18:00",
     mockOrder: "اطلب",
     mockMenu: "القائمة",
-    note: "بتكتب فقط المدينة والعنوان، وZelloo بيشرح لك الباقي خطوة بخطوة.",
+    note: "اكتب فقط العنوان وأوقات الدوام – وZelloo بيرافقك خطوة بخطوة لحد ما يصير رابط الطلب جاهز.",
   },
   tr: {
     badge: "Yeni · Google'da bulunun",
@@ -749,7 +749,7 @@ export const googleCopy: Record<
     mockMeta: "Kafe · Zürih · 18:00'e kadar açık",
     mockOrder: "Sipariş ver",
     mockMenu: "Menü",
-    note: "Sadece şehir ve adresi girersiniz, gerisini Zelloo adım adım anlatır.",
+    note: "Sadece adresinizi ve çalışma saatlerinizi girin – Zelloo sizi adım adım hazır sipariş bağlantısına götürür.",
   },
 }
 

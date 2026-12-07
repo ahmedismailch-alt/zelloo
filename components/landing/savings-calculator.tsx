@@ -16,6 +16,7 @@ type Copy = {
   savingsLabel: string
   perYear: string
   perMonth: string
+  platformNote: string
   note: string
   noSavings: string
 }
@@ -32,6 +33,8 @@ const copy: Record<Lang, Copy> = {
     savingsLabel: "Ihre Ersparnis",
     perYear: "pro Jahr",
     perMonth: "pro Monat",
+    platformNote:
+      "Hinweis: Lieferplattformen verlangen oft bis zu 30 % Kommission. Mit Zelloo behalten Sie bei Direktbestellungen Ihrer Gäste 100 % – zum fixen Monatspreis.",
     note: "Unverbindliche Schätzung. Provisionen variieren je nach Anbieter. Zahlungsgebühren (z. B. Stripe, TWINT) sind separat und in keiner der beiden Rechnungen enthalten.",
     noSavings: "Bei diesen Werten ist eine Provision günstiger als der Fixpreis.",
   },
@@ -46,6 +49,8 @@ const copy: Record<Lang, Copy> = {
     savingsLabel: "Votre économie",
     perYear: "par an",
     perMonth: "par mois",
+    platformNote:
+      "Remarque : les plateformes de livraison prélèvent souvent jusqu'à 30 % de commission. Avec Zelloo, vous conservez 100 % des commandes directes de vos clients, pour un prix mensuel fixe.",
     note: "Estimation non contractuelle. Les commissions varient selon le fournisseur. Les frais de paiement (p. ex. Stripe, TWINT) sont séparés et ne figurent dans aucun des deux calculs.",
     noSavings: "Avec ces valeurs, une commission revient moins cher que le prix fixe.",
   },
@@ -60,6 +65,8 @@ const copy: Record<Lang, Copy> = {
     savingsLabel: "Il suo risparmio",
     perYear: "all'anno",
     perMonth: "al mese",
+    platformNote:
+      "Nota: le piattaforme di consegna richiedono spesso fino al 30 % di commissione. Con Zelloo trattieni il 100 % degli ordini diretti dei tuoi ospiti, a un prezzo mensile fisso.",
     note: "Stima non vincolante. Le commissioni variano in base al fornitore. Le spese di pagamento (ad es. Stripe, TWINT) sono separate e non incluse in nessuno dei due calcoli.",
     noSavings: "Con questi valori una commissione costa meno del prezzo fisso.",
   },
@@ -74,6 +81,8 @@ const copy: Record<Lang, Copy> = {
     savingsLabel: "Your savings",
     perYear: "per year",
     perMonth: "per month",
+    platformNote:
+      "Note: delivery platforms often charge up to 30% commission. With Zelloo you keep 100% of your guests' direct orders, for a fixed monthly price.",
     note: "Non-binding estimate. Commissions vary by provider. Payment fees (e.g. Stripe, TWINT) are separate and not included in either figure.",
     noSavings: "At these values, a commission is cheaper than the fixed price.",
   },
@@ -88,6 +97,8 @@ const copy: Record<Lang, Copy> = {
     savingsLabel: "توفيرك",
     perYear: "في السنة",
     perMonth: "في الشهر",
+    platformNote:
+      "ملاحظة: غالباً ما تفرض منصات التوصيل عمولة تصل إلى 30%. مع Zelloo بتحتفظ بـ 100% من الطلبات المباشرة لضيوفك، بسعر شهري ثابت.",
     note: "تقدير غير ملزم. تختلف العمولات حسب المزوّد. رسوم الدفع (مثل Stripe وTWINT) منفصلة وغير مشمولة في أي من الحسابين.",
     noSavings: "عند هذه القيم، تكون العمولة أرخص من السعر الثابت.",
   },
@@ -102,6 +113,8 @@ const copy: Record<Lang, Copy> = {
     savingsLabel: "Tasarrufunuz",
     perYear: "yıllık",
     perMonth: "aylık",
+    platformNote:
+      "Not: Teslimat platformları genellikle %30'a kadar komisyon alır. Zelloo ile misafirlerinizin doğrudan siparişlerinin %100'ünü sabit aylık fiyatla elde tutarsınız.",
     note: "Bağlayıcı olmayan tahmindir. Komisyonlar sağlayıcıya göre değişir. Ödeme ücretleri (ör. Stripe, TWINT) ayrıdır ve iki hesaba da dahil değildir.",
     noSavings: "Bu değerlerde komisyon, sabit fiyattan daha ucuzdur.",
   },
@@ -231,7 +244,8 @@ export function SavingsCalculator() {
         </div>
       </div>
 
-      <p className="mt-3 text-xs leading-relaxed text-gray-500 text-center text-pretty">{c.note}</p>
+      <p className="mt-4 text-sm leading-relaxed text-gray-700 text-center text-pretty">{c.platformNote}</p>
+      <p className="mt-2 text-xs leading-relaxed text-gray-500 text-center text-pretty">{c.note}</p>
     </div>
   )
 }
