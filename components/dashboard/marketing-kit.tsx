@@ -174,11 +174,28 @@ export function MarketingKit({
       openSaveSheet();
       return;
     }
-    navigator.share({ files: [file], title: restaurantName }).catch((error: unknown) => {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      console.error(error);
-      openSaveSheet();
-    });
+    navigator
+      .share({ files: [file], title: restaurantName, text: caption })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error(error);
+        openSaveSheet();
+      });
+  }
+
+  function shareLink() {
+    setActionError(null);
+    if (typeof navigator.share !== "function") {
+      void copyCaption();
+      return;
+    }
+    navigator
+      .share({ title: restaurantName, text: caption, url: restaurantLink })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error(error);
+        void copyCaption();
+      });
   }
 
   async function savePdf() {
@@ -328,6 +345,15 @@ export function MarketingKit({
                 Als Bild speichern
               </button>
             )}
+            {isTouch && !template.printable && (
+              <button
+                type="button"
+                onClick={shareLink}
+                className="min-h-12 flex-1 rounded-xl border border-gray-300 px-4 font-semibold"
+              >
+                Link teilen (mit Vorschau)
+              </button>
+            )}
             {template.printable &&
               (isTouch ? (
                 <button
@@ -358,7 +384,7 @@ export function MarketingKit({
               ? isTouch
                 ? "Das PDF können Sie an eine Druckerei senden oder von einem Gerät mit Drucker ausdrucken. Farben und Logo stammen aus Ihren Einstellungen."
                 : "Beim Drucken Seitengrösse und „Originalgrösse“ prüfen. Farben und Logo stammen aus Ihren Einstellungen."
-              : "Teilen Sie das Bild direkt auf Instagram, Facebook oder WhatsApp. Ein Bild selbst ist nicht klickbar: Fügen Sie in der Instagram-Story den Sticker „Link“ ein und kopieren Sie den Text unten. Auf Facebook und TikTok gehört der Link in die Beschreibung."}
+              : "Ein Bild selbst ist nicht klickbar. Mit „Link teilen“ erscheint in WhatsApp, Facebook und iMessage eine Vorschau-Karte, die direkt zu Ihrer Bestellseite führt. Beim Bild wird der Link als Text mitgesendet. In der Instagram-Story fügen Sie den Sticker „Link“ ein, auf Facebook und TikTok gehört der Link in die Beschreibung."}
           </p>
           {isTouch && (
             <p className="mt-2 text-xs leading-relaxed text-gray-500">
