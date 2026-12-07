@@ -12,6 +12,7 @@ type AdminRestaurant = {
   subscription_status: string | null;
   is_demo?: boolean;
   referred_by?: number | string | null;
+  created_at?: string | null;
 };
 
 export async function GET(request: Request) {
@@ -25,6 +26,7 @@ export async function GET(request: Request) {
 
     // Optional columns may not exist yet (SQL not run): try the richest select first.
     const selects = [
+      `${columns}, is_demo, referred_by, created_at`,
       `${columns}, is_demo, referred_by`,
       `${columns}, is_demo`,
       columns,
