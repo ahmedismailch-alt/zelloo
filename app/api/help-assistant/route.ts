@@ -1,6 +1,7 @@
 import OpenAI from "openai";
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { getSupabaseAdmin } from "../../../lib/supabase-server";
+import { logActivity } from "../../../lib/activity-log";
 import { HELP_KNOWLEDGE, HELP_LINK_PATHS, type HelpLink } from "../../../lib/help-knowledge";
 
 export const runtime = "nodejs";
@@ -138,6 +139,15 @@ export async function POST(request: Request) {
 
     const answer = parsed.answer.trim().slice(0, 1500);
     if (!answer) throw new Error("Empty help answer");
+
+    after(() =>
+      logActivity({
+        type: "assistant_question",
+        detail: messages[messages.length - 1].content,
+        restaurantId: restaurant.id,
+        known: parsed.known,
+      })
+    );
 
     return NextResponse.json({
       answer,

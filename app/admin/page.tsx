@@ -7,6 +7,7 @@ import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { OrderBell } from "../../lib/order-bell";
 import { DirectoryListingsPanel } from "../../components/admin/directory-listings-panel";
+import { ActivityPanel } from "../../components/admin/activity-panel";
 
 const ADMIN_EMAIL = "ahmed.ismail.ch@gmail.com";
 const SUPPORT_POLL_INTERVAL_MS = 15000;
@@ -21,6 +22,7 @@ type RestaurantRow = {
   subscription_plan: string | null;
   current_period_end: string | null;
   referred_by_name?: string | null;
+  created_at?: string | null;
 };
 
 type Summary = {
@@ -72,6 +74,13 @@ function formatDate(value: string | null) {
     month: "2-digit",
     year: "numeric",
   }).format(new Date(value));
+}
+
+const NEW_SIGNUP_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
+
+function isNewSignup(createdAt: string | null | undefined) {
+  if (!createdAt) return false;
+  return Date.now() - new Date(createdAt).getTime() < NEW_SIGNUP_WINDOW_MS;
 }
 
 function formatDateTime(value: string | null) {
@@ -500,6 +509,8 @@ export default function AdminPage() {
               </div>
             )}
 
+            <ActivityPanel />
+
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
               {cards.map((card) => (
                 <div
@@ -578,7 +589,18 @@ export default function AdminPage() {
                             <div className="min-w-0">
                               <p className="font-bold break-words">
                                 {restaurant.name}
+                                {isNewSignup(restaurant.created_at) && (
+                                  <span className="ml-2 align-middle rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-black">
+                                    Neu
+                                  </span>
+                                )}
                               </p>
+                              {restaurant.created_at && (
+                                <p className="text-gray-500 text-xs mt-0.5">
+                                  {"Angemeldet am "}
+                                  {formatDate(restaurant.created_at)}
+                                </p>
+                              )}
                               {restaurant.email && (
                                 <p className="text-gray-400 text-xs break-all mt-0.5">
                                   {restaurant.email}

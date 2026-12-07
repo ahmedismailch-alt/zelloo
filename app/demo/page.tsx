@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { getSupabaseAdmin } from "../../lib/supabase-server";
+import { logActivity } from "../../lib/activity-log";
 import { DemoChooser, isDemoLang } from "../../components/demo/demo-chooser";
 
 export const dynamic = "force-dynamic";
@@ -48,9 +50,11 @@ export default async function DemoPage({
   const lang = isDemoLang(params.lang) ? params.lang : "de";
 
   if (type !== "restaurant" && type !== "cafe") {
+    after(() => logActivity({ type: "demo_open", detail: "chooser" }));
     return <DemoChooser lang={lang} />;
   }
 
+  after(() => logActivity({ type: "demo_open", detail: type }));
   const demoId = await findDemoId(type);
   redirect(demoId !== null ? `/r/${demoId}` : "/");
 }
