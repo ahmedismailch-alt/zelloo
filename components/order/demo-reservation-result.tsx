@@ -55,7 +55,7 @@ const COPY: Record<OrderLang, Copy> = {
     noteLabel: "Bemerkung",
     cta: "Jetzt registrieren - 15 Tage gratis",
     again: "Nochmal ausprobieren",
-    note: "Demo: keine echte Reservierung, es wird nichts gespeichert und keine E-Mail gesendet.",
+    note: "Das ist eine interaktive Vorschau. Im echten Zelloo landet die Reservierung direkt im Dashboard Ihres Restaurants.",
   },
   fr: {
     title: "Voici comment la réservation arrive au restaurant",
@@ -77,7 +77,7 @@ const COPY: Record<OrderLang, Copy> = {
     noteLabel: "Remarque",
     cta: "S'inscrire maintenant - 15 jours gratuits",
     again: "Essayer encore",
-    note: "Démo : pas de vraie réservation, rien n'est enregistré et aucun e-mail n'est envoyé.",
+    note: "Ceci est un aperçu interactif. Avec le vrai Zelloo, la réservation arrive directement dans le tableau de bord de votre restaurant.",
   },
   it: {
     title: "Ecco come la prenotazione arriva al ristorante",
@@ -99,7 +99,7 @@ const COPY: Record<OrderLang, Copy> = {
     noteLabel: "Nota",
     cta: "Registrati ora - 15 giorni gratis",
     again: "Riprova",
-    note: "Demo: nessuna prenotazione reale, non viene salvato nulla né inviata alcuna e-mail.",
+    note: "Questa è un'anteprima interattiva. Con il vero Zelloo la prenotazione arriva direttamente nella dashboard del tuo ristorante.",
   },
   en: {
     title: "This is how your reservation reaches the restaurant",
@@ -121,7 +121,7 @@ const COPY: Record<OrderLang, Copy> = {
     noteLabel: "Note",
     cta: "Sign up now - 15 days free",
     again: "Try again",
-    note: "Demo: not a real reservation, nothing is saved and no email is sent.",
+    note: "This is an interactive preview. In the real Zelloo, the reservation lands directly in your restaurant's dashboard.",
   },
   ar: {
     title: "هيك بيوصل الحجز عند المطعم",
@@ -143,7 +143,7 @@ const COPY: Record<OrderLang, Copy> = {
     noteLabel: "ملاحظة",
     cta: "سجّل الآن - 15 يوم مجاناً",
     again: "جرّب مرة ثانية",
-    note: "تجريبي: مو حجز حقيقي، ما بينحفظ شي وما بيتبعت إيميل.",
+    note: "هاي معاينة تفاعلية. بزيلو الحقيقي الحجز بيوصل مباشرة للوحة تحكم مطعمك.",
   },
   tr: {
     title: "Rezervasyonunuz restorana böyle ulaşır",
@@ -165,7 +165,7 @@ const COPY: Record<OrderLang, Copy> = {
     noteLabel: "Not",
     cta: "Hemen kaydolun - 15 gün ücretsiz",
     again: "Tekrar dene",
-    note: "Demo: gerçek rezervasyon değil, hiçbir şey kaydedilmez ve e-posta gönderilmez.",
+    note: "Bu etkileşimli bir önizlemedir. Gerçek Zelloo'da rezervasyon doğrudan restoranınızın panosuna düşer.",
   },
 };
 
@@ -208,6 +208,12 @@ export function DemoReservationResult({
         <header className="flex flex-col gap-2">
           <h2 className="text-2xl font-black text-balance">{t.title}</h2>
           <p className="text-sm text-gray-600">{t.intro}</p>
+          <p
+            role="note"
+            className="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-900 text-pretty"
+          >
+            {t.note}
+          </p>
         </header>
 
         <section aria-labelledby="demo-reservation-restaurant" className="flex flex-col gap-2">
@@ -311,7 +317,6 @@ export function DemoReservationResult({
           >
             {t.again}
           </button>
-          <p className="text-center text-xs text-gray-500">{t.note}</p>
         </div>
       </div>
     </div>
