@@ -15,6 +15,8 @@ import { useNewReservations } from "../../lib/use-new-reservations";
 import { useWaiterCalls } from "../../lib/use-waiter-calls";
 import { WaiterCallBanner } from "../../components/dashboard/waiter-call-banner";
 import { ConnectionBanner } from "../../components/dashboard/connection-banner";
+import { StartGuide } from "../../components/dashboard/start-guide";
+import { TEST_ORDER_NAME, isTestOrder } from "../../lib/test-order";
 import type { Access } from "../../lib/subscription";
 import {
   CANCEL_REASONS,
@@ -631,7 +633,8 @@ export default function DashboardPage() {
           supabase
             .from("orders")
             .select("id", { count: "exact", head: true })
-            .eq("restaurant_id", restaurantId),
+            .eq("restaurant_id", restaurantId)
+            .neq("customer_name", TEST_ORDER_NAME),
           supabase
             .from("restaurants")
             .select("city, address")
@@ -676,6 +679,17 @@ export default function DashboardPage() {
       cancelled = true;
     };
   }, [restaurantId, refreshVersion]);
+
+  async function removeTestOrder() {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return;
+    await fetch("/api/orders/test", {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    setRefreshVersion((current) => current + 1);
+  }
 
   useEffect(() => {
     if (restaurantId === undefined || welcomeRequestedRef.current) return;
@@ -1432,6 +1446,15 @@ export default function DashboardPage() {
           </div>
         )}
 
+        {onboarding && restaurantId !== undefined && (
+          <StartGuide
+            restaurantId={restaurantId}
+            menuItemsCount={onboarding.menuItemsCount}
+            realOrdersCount={onboarding.totalOrders}
+            onTestOrderSent={() => setRefreshVersion((current) => current + 1)}
+          />
+        )}
+
         {onboarding &&
           (onboarding.menuItemsCount === 0 ||
             onboarding.totalOrders === 0 ||
@@ -1924,6 +1947,21 @@ export default function DashboardPage() {
                     )}
 
                     <h3 className="font-bold mt-1 text-sm">{order.customer_name}</h3>
+
+                    {isTestOrder(order.customer_name) && (
+                      <div className="mt-1 flex items-center gap-2">
+                        <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-black text-blue-700">
+                          TEST
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => void removeTestOrder()}
+                          className="min-h-8 text-xs font-bold text-blue-700 underline"
+                        >
+                          Test beenden
+                        </button>
+                      </div>
+                    )}
 
                     <p className="text-sm text-gray-500 mt-1">
                       {order.table_number
