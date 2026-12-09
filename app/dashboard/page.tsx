@@ -1235,7 +1235,7 @@ export default function DashboardPage() {
   return (
     <>
     <DashboardShell restaurantName={restaurantName} />
-    <main className="min-h-screen bg-[#f8f9fb] text-black p-5 pb-24 md:pb-5 md:pl-[17rem] print:hidden print:md:pl-0">
+    <main className="min-h-screen bg-[#f8f9fb] text-black p-5 pb-40 md:pb-5 md:pl-[17rem] print:hidden print:md:pl-0">
       <div className="sticky top-0 z-50 -mx-5 -mt-5 mb-5 empty:hidden">
       <ConnectionBanner
         lost={connectionLost}
@@ -1475,13 +1475,6 @@ export default function DashboardPage() {
                     label: "Menü hinzufügen",
                     href: "/menu",
                     cta: "Zur Speisekarte",
-                  },
-                  {
-                    done: true,
-                    label: "Tisch-QR-Codes einrichten",
-                    href: "/dashboard/tables",
-                    cta: "QR-Codes ansehen",
-                    optional: true,
                   },
                   ...(onboarding.hasLocation === null
                     ? []
@@ -2271,12 +2264,14 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              <Link
-                href="/pricing"
-                className="inline-block w-full text-center min-h-12 rounded-xl bg-orange-500 text-black font-bold px-4 py-3 mt-4 hover:bg-orange-400 transition-colors"
-              >
-                Jetzt abonnieren
-              </Link>
+              {access?.kind !== "exempt" && (
+                <Link
+                  href="/pricing"
+                  className="inline-block w-full text-center min-h-12 rounded-xl bg-orange-500 text-black font-bold px-4 py-3 mt-4 hover:bg-orange-400 transition-colors"
+                >
+                  Jetzt abonnieren
+                </Link>
+              )}
             </>
           )}
         </section>
