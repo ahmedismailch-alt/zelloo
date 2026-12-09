@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "../../../../lib/supabase-server";
+import { TEST_ORDER_NAME } from "../../../../lib/test-order";
 
 export const runtime = "nodejs";
+
+const SETUP_GRACE_MS = 24 * 60 * 60 * 1000;
 
 // Only Zelloo's own account may view this data. This is an internal
 // business-overview endpoint, not a per-restaurant resource.
@@ -50,7 +53,7 @@ export async function GET(request: Request) {
     const all = data || [];
     const nameById = new Map(all.map((r) => [String(r.id), r.name]));
 
-    const restaurants = all
+    const baseRestaurants = all
       .filter((restaurant) => !restaurant.is_demo)
       .map((restaurant) => ({
         ...restaurant,
@@ -58,6 +61,40 @@ export async function GET(request: Request) {
           ? nameById.get(String(restaurant.referred_by)) ?? null
           : null,
       }));
+
+    // Setup progress is only needed for restaurants older than a day that are
+    // still customers: newer ones are still onboarding, cancelled ones are gone.
+    const restaurants = await Promise.all(
+      baseRestaurants.map(async (restaurant) => {
+        const createdAt = restaurant.created_at
+          ? new Date(restaurant.created_at).getTime()
+          : null;
+        const isOldEnough =
+          createdAt !== null && Date.now() - createdAt >= SETUP_GRACE_MS;
+        const isGone = ["canceled", "unpaid", "incomplete_expired"].includes(
+          restaurant.subscription_status || ""
+        );
+        if (!isOldEnough || isGone) return restaurant;
+
+        const [{ count: menuItems }, { count: orders }] = await Promise.all([
+          supabase
+            .from("menu_items")
+            .select("id", { count: "exact", head: true })
+            .eq("restaurant_id", restaurant.id)
+            .eq("is_confirmed", true),
+          supabase
+            .from("orders")
+            .select("id", { count: "exact", head: true })
+            .eq("restaurant_id", restaurant.id)
+            .neq("customer_name", TEST_ORDER_NAME),
+        ]);
+
+        return {
+          ...restaurant,
+          setup: { menuItems: menuItems || 0, orders: orders || 0 },
+        };
+      })
+    );
     const activeStatuses = new Set(["active", "trialing"]);
 
     const summary = {
