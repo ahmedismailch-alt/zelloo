@@ -8,6 +8,10 @@ import { supabase } from "../../lib/supabase";
 import { OrderBell } from "../../lib/order-bell";
 import { DirectoryListingsPanel } from "../../components/admin/directory-listings-panel";
 import { ActivityPanel } from "../../components/admin/activity-panel";
+import {
+  IncompleteSetupPanel,
+  type SetupProgress,
+} from "../../components/admin/incomplete-setup-panel";
 
 const ADMIN_EMAIL = "ahmed.ismail.ch@gmail.com";
 const SUPPORT_POLL_INTERVAL_MS = 15000;
@@ -23,6 +27,7 @@ type RestaurantRow = {
   current_period_end: string | null;
   referred_by_name?: string | null;
   created_at?: string | null;
+  setup?: SetupProgress;
 };
 
 type Summary = {
@@ -315,6 +320,17 @@ export default function AdminPage() {
     }
   }
 
+  function contactRestaurant(restaurantId: string) {
+    setSearchQuery("");
+    setStatusFilter("all");
+    setExpandedId(restaurantId);
+    window.setTimeout(() => {
+      document
+        .getElementById(`restaurant-${restaurantId}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  }
+
   if (checking) {
     return (
       <main className="min-h-screen bg-black flex items-center justify-center">
@@ -523,6 +539,11 @@ export default function AdminPage() {
               ))}
             </div>
 
+            <IncompleteSetupPanel
+              restaurants={restaurants}
+              onContact={contactRestaurant}
+            />
+
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
               <div className="p-4 border-b border-zinc-800 flex flex-col gap-3">
                 <h2 className="font-bold">Restaurants</h2>
@@ -577,7 +598,11 @@ export default function AdminPage() {
                     const isExpanded = expandedId === restaurantId;
 
                     return (
-                      <li key={restaurant.id} className="flex flex-col">
+                      <li
+                        key={restaurant.id}
+                        id={`restaurant-${restaurantId}`}
+                        className="flex flex-col scroll-mt-4"
+                      >
                         <button
                           type="button"
                           onClick={() =>
