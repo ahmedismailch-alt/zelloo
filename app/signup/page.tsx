@@ -63,10 +63,6 @@ export default function SignupPage() {
           <h1>
             <Logo size="lg" />
           </h1>
-
-          <p className="text-gray-400 mt-2">
-            ORDER
-          </p>
         </div>
 
         <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
@@ -75,8 +71,12 @@ export default function SignupPage() {
             Betrieb registrieren
           </h2>
 
-          <p className="text-gray-400 mb-6">
+          <p className="text-gray-400 mb-3">
             Erstellen Sie Ihr Zelloo-Konto.
+          </p>
+
+          <p className="text-sm font-medium text-green-400 mb-6">
+            15 Tage gratis · Ohne Kreditkarte · Jederzeit kündbar
           </p>
 
           <form
@@ -129,18 +129,17 @@ export default function SignupPage() {
             <div>
               <input
                 type="url"
-                placeholder="Google Maps oder Instagram Link"
+                placeholder="Google Maps oder Instagram Link (optional)"
                 value={restaurantUrl}
                 onChange={(e) =>
                   setRestaurantUrl(e.target.value)
                 }
-                required
-                className="w-full p-3 rounded-lg bg-black border border-zinc-700"
+                className="w-full p-3 rounded-lg bg-black border border-zinc-700 text-base"
               />
 
               <p className="text-xs text-gray-500 mt-2">
-                Fügen Sie den Link zu Ihrem Betrieb
-                auf Google Maps oder Instagram ein.
+                Optional: Link zu Ihrem Betrieb auf Google Maps
+                oder Instagram. Sie können ihn auch später hinzufügen.
               </p>
             </div>
 
@@ -170,7 +169,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-orange-500 text-black font-semibold p-3 rounded-lg disabled:opacity-50"
+              className="w-full bg-[#c41e24] text-white font-semibold p-3 min-h-11 rounded-lg disabled:opacity-50"
             >
               {loading
                 ? "Wird erstellt..."
