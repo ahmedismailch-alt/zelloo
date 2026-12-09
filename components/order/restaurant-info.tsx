@@ -103,9 +103,9 @@ export function RestaurantInfo({
 
   if (!hours && !place && !phone) return null;
 
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    [restaurantName, place].filter(Boolean).join(", ")
-  )}`;
+  // Search by street address when we have one: a restaurant name that is not listed on Google Maps returns "no results".
+  const mapsQuery = info.address ? place : [restaurantName, place].filter(Boolean).join(", ");
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 
   return (
     <section
