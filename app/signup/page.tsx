@@ -4,11 +4,16 @@ import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
+import { signupCopy } from "@/lib/i18n/auth-copy";
 
 const inputClass =
   "w-full p-3 rounded-lg bg-black border border-zinc-600 text-base placeholder:text-zinc-400 focus:border-white focus:outline-none";
 
 export default function SignupPage() {
+  const { lang } = useLang();
+  const t = signupCopy[lang];
+
   const [restaurantName, setRestaurantName] = useState("");
   const [restaurantUrl, setRestaurantUrl] = useState("");
   const [venueType, setVenueType] = useState("restaurant");
@@ -58,8 +63,15 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center p-4 sm:p-6">
+    <main
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      className="min-h-screen bg-black text-white flex items-center justify-center p-4 sm:p-6"
+    >
       <div className="w-full max-w-md">
+
+        <div className="flex justify-end mb-4" dir="ltr">
+          <LanguageSwitcher tone="dark" />
+        </div>
 
         <div className="mb-8">
           <h1>
@@ -75,32 +87,32 @@ export default function SignupPage() {
               className="rounded-xl border border-green-500/40 bg-green-500/10 p-5"
             >
               <h2 className="text-xl font-semibold text-green-400 mb-2">
-                Fast geschafft!
+                {t.doneTitle}
               </h2>
               <p className="text-gray-200 leading-relaxed">
-                Wir haben Ihnen eine E-Mail an{" "}
+                {t.doneBefore}{" "}
                 <span className="font-medium text-white break-all">
                   {email.trim()}
-                </span>{" "}
-                geschickt. Klicken Sie auf den Link in der E-Mail, um zu
-                starten.
+                </span>
+                {t.doneAfter.startsWith(".") ? "" : " "}
+                {t.doneAfter}
               </p>
               <p className="text-sm text-gray-400 mt-3">
-                Keine E-Mail erhalten? Bitte prüfen Sie auch den Spam-Ordner.
+                {t.spam}
               </p>
             </div>
           ) : (
             <>
               <h2 className="text-2xl font-semibold mb-2">
-                Betrieb registrieren
+                {t.title}
               </h2>
 
               <p className="text-gray-400 mb-3">
-                Erstellen Sie Ihr Zelloo-Konto.
+                {t.intro}
               </p>
 
               <p className="text-sm font-medium text-green-400 mb-6">
-                15 Tage gratis · Ohne Kreditkarte · Jederzeit kündbar
+                {t.trial}
               </p>
 
               <form
@@ -110,8 +122,8 @@ export default function SignupPage() {
 
                 <input
                   type="text"
-                  placeholder="Name des Betriebs"
-                  aria-label="Name des Betriebs"
+                  placeholder={t.name}
+                  aria-label={t.name}
                   value={restaurantName}
                   onChange={(e) =>
                     setRestaurantName(e.target.value)
@@ -122,24 +134,24 @@ export default function SignupPage() {
 
                 <label className="block">
                   <span className="block text-sm text-gray-400 mb-2">
-                    Art des Betriebs
+                    {t.typeLabel}
                   </span>
                   <select
                     value={venueType}
                     onChange={(e) => setVenueType(e.target.value)}
                     className={inputClass}
                   >
-                    <option value="restaurant">Restaurant</option>
-                    <option value="cafe">Café</option>
-                    <option value="shisha_bar">Shisha Bar</option>
+                    <option value="restaurant">{t.restaurant}</option>
+                    <option value="cafe">{t.cafe}</option>
+                    <option value="shisha_bar">{t.shisha}</option>
                   </select>
                 </label>
 
                 <div>
                   <input
                     type="text"
-                    placeholder="Stadt (z. B. Zürich)"
-                    aria-label="Stadt"
+                    placeholder={t.cityPlaceholder}
+                    aria-label={t.cityLabel}
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     required
@@ -148,15 +160,15 @@ export default function SignupPage() {
                     className={inputClass}
                   />
                   <p className="text-xs text-gray-400 mt-2">
-                    Damit Gäste Ihren Betrieb in Ihrer Stadt finden.
+                    {t.cityHint}
                   </p>
                 </div>
 
                 <div>
                   <input
                     type="url"
-                    placeholder="Google Maps oder Instagram Link (optional)"
-                    aria-label="Google Maps oder Instagram Link (optional)"
+                    placeholder={t.urlLabel}
+                    aria-label={t.urlLabel}
                     value={restaurantUrl}
                     onChange={(e) =>
                       setRestaurantUrl(e.target.value)
@@ -165,15 +177,14 @@ export default function SignupPage() {
                   />
 
                   <p className="text-xs text-gray-400 mt-2">
-                    Optional: Link zu Ihrem Betrieb auf Google Maps
-                    oder Instagram. Sie können ihn auch später hinzufügen.
+                    {t.urlHint}
                   </p>
                 </div>
 
                 <input
                   type="email"
-                  placeholder="E-Mail"
-                  aria-label="E-Mail"
+                  placeholder={t.email}
+                  aria-label={t.email}
                   value={email}
                   onChange={(e) =>
                     setEmail(e.target.value)
@@ -186,8 +197,8 @@ export default function SignupPage() {
                 <div>
                   <input
                     type="password"
-                    placeholder="Passwort"
-                    aria-label="Passwort"
+                    placeholder={t.password}
+                    aria-label={t.password}
                     value={password}
                     onChange={(e) =>
                       setPassword(e.target.value)
@@ -198,24 +209,24 @@ export default function SignupPage() {
                     className={inputClass}
                   />
                   <p className="text-xs text-gray-400 mt-2">
-                    Mindestens 6 Zeichen.
+                    {t.passwordHint}
                   </p>
                 </div>
 
                 <p className="text-xs text-gray-400 leading-relaxed">
-                  Mit der Registrierung akzeptieren Sie die{" "}
+                  {t.legalBefore}{" "}
                   <Link
                     href="/terms"
                     className="underline text-gray-200"
                   >
-                    AGB
+                    {t.terms}
                   </Link>{" "}
-                  und die{" "}
+                  {t.legalMiddle}{" "}
                   <Link
                     href="/privacy"
                     className="underline text-gray-200"
                   >
-                    Datenschutzerklärung
+                    {t.privacy}
                   </Link>
                   .
                 </p>
@@ -225,9 +236,7 @@ export default function SignupPage() {
                   disabled={loading}
                   className="w-full bg-[#c41e24] text-white font-semibold p-3 min-h-11 rounded-lg disabled:opacity-50"
                 >
-                  {loading
-                    ? "Wird erstellt..."
-                    : "Konto erstellen"}
+                  {loading ? t.submitting : t.submit}
                 </button>
 
               </form>

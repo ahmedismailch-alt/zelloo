@@ -4,9 +4,13 @@ import { Logo } from "@/components/logo";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
+import { loginCopy } from "@/lib/i18n/auth-copy";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = loginCopy[lang];
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +29,7 @@ export default function LoginPage() {
     });
 
     if (error) {
-      setMessage("E-Mail oder Passwort ist falsch.");
+      setMessage(t.wrongCredentials);
       setLoading(false);
       return;
     }
@@ -35,8 +39,15 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center p-6">
+    <main
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      className="min-h-screen bg-black text-white flex items-center justify-center p-6"
+    >
       <div className="w-full max-w-md">
+
+        <div className="flex justify-end mb-4" dir="ltr">
+          <LanguageSwitcher tone="dark" />
+        </div>
 
         <div className="mb-8">
           <h1>
@@ -51,11 +62,11 @@ export default function LoginPage() {
         <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
 
           <h2 className="text-2xl font-bold mb-2">
-            Anmelden
+            {t.title}
           </h2>
 
           <p className="text-gray-400 mb-6">
-            Melden Sie sich bei Ihrem Zelloo-Konto an.
+            {t.intro}
           </p>
 
           <form
@@ -65,7 +76,8 @@ export default function LoginPage() {
 
             <input
               type="email"
-              placeholder="E-Mail"
+              placeholder={t.email}
+              aria-label={t.email}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -75,7 +87,8 @@ export default function LoginPage() {
 
             <input
               type="password"
-              placeholder="Passwort"
+              placeholder={t.password}
+              aria-label={t.password}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -83,13 +96,13 @@ export default function LoginPage() {
               className="w-full p-3 rounded-lg bg-black border border-zinc-700"
             />
 
-            <div className="text-right">
+            <div className="text-end">
               <button
                 type="button"
                 onClick={() => router.push("/forgot-password")}
                 className="text-sm text-orange-500 font-semibold"
               >
-                Passwort vergessen?
+                {t.forgot}
               </button>
             </div>
 
@@ -98,7 +111,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full bg-orange-500 text-black font-bold p-3 rounded-lg disabled:opacity-50"
             >
-              {loading ? "Anmeldung..." : "Anmelden"}
+              {loading ? t.submitting : t.submit}
             </button>
 
           </form>
@@ -111,14 +124,14 @@ export default function LoginPage() {
 
           <div className="border-t border-zinc-800 mt-6 pt-6 text-center">
             <p className="text-sm text-gray-400">
-              Noch kein Zelloo-Konto?
+              {t.noAccount}
             </p>
 
             <button
               onClick={() => router.push("/signup")}
               className="text-orange-500 font-bold mt-2"
             >
-              Restaurant registrieren
+              {t.register}
             </button>
           </div>
 
