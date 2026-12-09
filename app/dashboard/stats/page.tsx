@@ -18,6 +18,7 @@ import {
   type StatsPeriod,
 } from "../../../lib/order-stats";
 import { readVatNumber } from "../../../lib/vat";
+import { TEST_ORDER_NAME } from "../../../lib/test-order";
 
 const PAGE_SIZE = 1000;
 const MAX_ORDERS = 5000;
@@ -104,6 +105,7 @@ export default function StatsPage() {
             .from("orders")
             .select("status, total_cents, created_at, order_items (item_name, quantity, unit_price_cents)")
             .eq("restaurant_id", restaurantId)
+            .neq("customer_name", TEST_ORDER_NAME)
             .gte("created_at", since)
             .order("created_at", { ascending: false })
             .range(from, from + PAGE_SIZE - 1);

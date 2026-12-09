@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isValidRestaurantId, requireAdmin } from "../../../../../../lib/supabase-server";
+import { TEST_ORDER_NAME } from "../../../../../../lib/test-order";
 
 export const runtime = "nodejs";
 
@@ -24,16 +25,19 @@ export async function GET(
         supabase
           .from("orders")
           .select("id", { count: "exact", head: true })
-          .eq("restaurant_id", id),
+          .eq("restaurant_id", id)
+          .neq("customer_name", TEST_ORDER_NAME),
         supabase
           .from("orders")
           .select("id", { count: "exact", head: true })
           .eq("restaurant_id", id)
+          .neq("customer_name", TEST_ORDER_NAME)
           .gte("created_at", sevenDaysAgoIso),
         supabase
           .from("orders")
           .select("created_at")
           .eq("restaurant_id", id)
+          .neq("customer_name", TEST_ORDER_NAME)
           .order("created_at", { ascending: false })
           .limit(1)
           .maybeSingle(),
