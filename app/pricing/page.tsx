@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { PLANS } from "../../lib/products";
+import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
+import { pricingCopy } from "@/lib/i18n/pricing-copy";
 import StripeCheckout from "./stripe-checkout";
 
 function formatMoney(cents: number) {
@@ -17,6 +19,9 @@ function formatMoney(cents: number) {
 
 export default function PricingPage() {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = pricingCopy[lang];
+  const dir = lang === "ar" ? "rtl" : "ltr";
 
   const [checking, setChecking] = useState(true);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
@@ -49,28 +54,36 @@ export default function PricingPage() {
   if (checking) {
     return (
       <main className="min-h-screen bg-black text-white flex items-center justify-center">
-        <p className="text-gray-400">Wird geladen...</p>
+        <p className="text-gray-400">{t.loading}</p>
       </main>
     );
   }
+
+  const planName = (interval: "month" | "year") =>
+    interval === "year" ? t.planYearly : t.planMonthly;
 
   if (selectedPlanId) {
     const plan = PLANS.find((item) => item.id === selectedPlanId);
 
     return (
-      <main className="min-h-screen bg-black text-white p-5">
+      <main dir={dir} className="min-h-screen bg-black text-white p-5">
         <div className="max-w-md mx-auto">
-          <button
-            type="button"
-            onClick={() => setSelectedPlanId(null)}
-            className="text-sm text-gray-400 font-semibold mb-4"
-          >
-            ← Zurück zur Auswahl
-          </button>
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <button
+              type="button"
+              onClick={() => setSelectedPlanId(null)}
+              className="text-sm text-gray-400 font-semibold min-h-11"
+            >
+              {t.back}
+            </button>
+            <div dir="ltr">
+              <LanguageSwitcher tone="dark" />
+            </div>
+          </div>
 
           <Logo size="sm" className="text-orange-500" />
           <h1 className="text-2xl font-black mt-1 mb-6">
-            {plan ? `Abonnieren – ${plan.name}` : "Abonnieren"}
+            {plan ? `${t.subscribeTitle} – ${planName(plan.interval)}` : t.subscribeTitle}
           </h1>
 
           <StripeCheckout planId={selectedPlanId} />
@@ -80,13 +93,16 @@ export default function PricingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-black text-white p-5">
+    <main dir={dir} className="min-h-screen bg-black text-white p-5">
       <div className="max-w-md mx-auto">
-        <Logo size="sm" className="text-orange-500" />
-        <h1 className="text-3xl font-black mt-1">Preise</h1>
-        <p className="text-gray-400 mt-2 leading-relaxed">
-          Ein Preis, keine Provision pro Bestellung. Jederzeit kündbar.
-        </p>
+        <div className="flex items-center justify-between gap-3">
+          <Logo size="sm" className="text-orange-500" />
+          <div dir="ltr">
+            <LanguageSwitcher tone="dark" />
+          </div>
+        </div>
+        <h1 className="text-3xl font-black mt-1">{t.title}</h1>
+        <p className="text-gray-400 mt-2 leading-relaxed">{t.intro}</p>
 
         <div className="mt-8 space-y-4">
           {PLANS.map((plan) => {
@@ -106,32 +122,33 @@ export default function PricingPage() {
               >
                 {isYearly && (
                   <span className="inline-block bg-orange-500 text-black text-xs font-bold px-3 py-1 rounded-full mb-3">
-                    2 Monate gratis
+                    {t.twoMonthsFree}
                   </span>
                 )}
 
-                <h2 className="text-xl font-black">{plan.name}</h2>
+                <h2 className="text-xl font-black">{planName(plan.interval)}</h2>
 
                 <p className="mt-3">
-                  <span className="text-4xl font-black">
+                  <span className="text-4xl font-black" dir="ltr">
                     {formatMoney(plan.priceInCents)}
                   </span>
-                  <span className="text-gray-400 ml-1">
-                    / {plan.interval === "year" ? "Jahr" : "Monat"}
+                  <span className="text-gray-400 ms-1">
+                    / {isYearly ? t.perYear : t.perMonth}
                   </span>
                 </p>
 
                 {monthlyEquivalent && (
                   <p className="text-sm text-gray-400 mt-1">
-                    entspricht {formatMoney(monthlyEquivalent)} / Monat
+                    {t.equalsBefore}{" "}
+                    <span dir="ltr">{formatMoney(monthlyEquivalent)}</span>{" "}
+                    {t.equalsAfter}
                   </p>
                 )}
 
                 <ul className="mt-5 space-y-2 text-sm text-gray-300">
-                  <li>Unbegrenzte Bestellungen</li>
-                  <li>QR-Code Bestellsystem je Tisch</li>
-                  <li>KI-Speisekarten-Erkennung</li>
-                  <li>Keine Provision pro Bestellung</li>
+                  {t.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
                 </ul>
 
                 <button
@@ -143,7 +160,7 @@ export default function PricingPage() {
                       : "bg-white text-black"
                   }`}
                 >
-                  Jetzt abonnieren
+                  {t.subscribe}
                 </button>
               </div>
             );
@@ -152,7 +169,7 @@ export default function PricingPage() {
 
         <p className="text-center text-sm text-gray-500 mt-8">
           <Link href="/dashboard" className="underline">
-            Zurück zum Dashboard
+            {t.backToDashboard}
           </Link>
         </p>
       </div>
