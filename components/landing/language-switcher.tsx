@@ -27,7 +27,7 @@ export const heroCopy: Record<
   de: {
     headline: ["Nie mehr eine", "Bestellung verpassen.", "Fixer Preis. 0% Kommission."],
     channels: "Bestell-Link für Google, Instagram und Facebook · QR-Code am Tisch",
-    badge1: "Fixer Monatspreis · 0 % Kommission · bis zu 15 Std./Monat gespart",
+    badge1: "Fixer Monatspreis CHF 39 · 0 % Kommission · bis zu 15 Std./Monat gespart",
     cta: "15 Tage gratis testen",
     demo: "Live-Demo ansehen",
     ctaNote: "Ohne Kreditkarte · Jederzeit kündbar · In 10 Min. startklar",
@@ -35,7 +35,7 @@ export const heroCopy: Record<
   fr: {
     headline: ["Plus jamais une", "commande manquée.", "Prix fixe. 0% de commission."],
     channels: "Lien de commande pour Google, Instagram et Facebook · QR code sur la table",
-    badge1: "Prix mensuel fixe · 0 % de commission · jusqu'à 15 h/mois économisées",
+    badge1: "Prix fixe CHF 39/mois · 0 % de commission · jusqu'à 15 h/mois économisées",
     cta: "Essayer 15 jours gratuitement",
     demo: "Voir la démo en direct",
     ctaNote: "Sans carte de crédit · Annulable à tout moment · Prêt en 10 min",
@@ -43,7 +43,7 @@ export const heroCopy: Record<
   it: {
     headline: ["Non perdere più", "nessun ordine.", "Prezzo fisso. 0% di commissione."],
     channels: "Link d'ordine per Google, Instagram e Facebook · QR code al tavolo",
-    badge1: "Prezzo mensile fisso · 0 % di commissione · fino a 15 ore/mese risparmiate",
+    badge1: "Prezzo fisso CHF 39/mese · 0 % di commissione · fino a 15 ore/mese risparmiate",
     cta: "Prova 15 giorni gratis",
     demo: "Guarda la demo live",
     ctaNote: "Senza carta di credito · Annullabile in ogni momento · Pronto in 10 min",
@@ -51,7 +51,7 @@ export const heroCopy: Record<
   en: {
     headline: ["Never miss", "an order again.", "Fixed price. 0% commission."],
     channels: "Order link for Google, Instagram and Facebook · QR code at the table",
-    badge1: "Fixed monthly price · 0% commission · up to 15 hrs/month saved",
+    badge1: "Fixed CHF 39/month · 0% commission · up to 15 hrs/month saved",
     cta: "Try free for 15 days",
     demo: "Watch live demo",
     ctaNote: "No credit card · Cancel anytime · Ready in 10 min",
@@ -59,7 +59,7 @@ export const heroCopy: Record<
   ar: {
     headline: ["ما تفوّت ولا طلب", "بعد اليوم.", "سعر ثابت. 0% عمولة."],
     channels: "رابط طلب لـ Google وInstagram وFacebook · كود QR على الطاولة",
-    badge1: "سعر شهري ثابت · 0% عمولة · وفّر حتى 15 ساعة بالشهر",
+    badge1: "سعر ثابت 39 فرنك بالشهر · 0% عمولة · وفّر حتى 15 ساعة بالشهر",
     cta: "جرّب 15 يوم مجاناً",
     demo: "شوف العرض المباشر",
     ctaNote: "بدون بطاقة ائتمان · إلغاء بأي وقت · جاهز خلال 10 دقائق",
@@ -67,7 +67,7 @@ export const heroCopy: Record<
   tr: {
     headline: ["Bir daha sipariş", "kaçırmayın.", "Sabit fiyat. %0 komisyon."],
     channels: "Google, Instagram ve Facebook için sipariş bağlantısı · masada QR kodu",
-    badge1: "Sabit aylık ücret · %0 komisyon · ayda 15 saate kadar tasarruf",
+    badge1: "Sabit aylık CHF 39 · %0 komisyon · ayda 15 saate kadar tasarruf",
     cta: "15 gün ücretsiz deneyin",
     demo: "Canlı demoyu izleyin",
     ctaNote: "Kredi kartı gerekmez · Her zaman iptal edilebilir · 10 dk'da hazır",
@@ -132,7 +132,7 @@ export const pageCopy: Record<
     shareNote: "Ihre Gäste sehen das Menü und bestellen direkt, ohne App und ohne Kommission.",
     directTitle: "Direkt bestellen, ohne Provision",
     directParagraph:
-      "Ihre Stammgäste bestellen direkt bei Ihnen — zum Mitnehmen, mit Lieferung oder am Tisch. Sie sparen die Provision pro Bestellung. CHF 39 pro Monat, fix.",
+      "Ihre Stammgäste bestellen direkt bei Ihnen — zum Mitnehmen, mit Lieferung oder am Tisch. Sie sparen die Provision pro Bestellung. Bei Lieferung fahren Sie selbst aus — Zelloo vermittelt keine Fahrer. CHF 39 pro Monat, fix.",
     directPoints: [
       "QR-Code für Ihr Restaurant — an der Kasse, auf der Speisekarte oder in der Verpackung",
       "Bestellung per Text oder Sprache",
@@ -192,7 +192,7 @@ export const pageCopy: Record<
     shareNote: "Vos clients voient le menu et commandent directement, sans application et sans commission.",
     directTitle: "Commandez en direct, sans commission",
     directParagraph:
-      "Vos clients habituels commandent directement chez vous — à emporter, en livraison ou à table. Vous économisez la commission sur chaque commande. CHF 39 par mois, fixe.",
+      "Vos clients habituels commandent directement chez vous — à emporter, en livraison ou à table. Vous économisez la commission sur chaque commande. Pour la livraison, vous livrez vous-même — Zelloo ne fournit pas de livreurs. CHF 39 par mois, fixe.",
     directPoints: [
       "Un code QR pour votre restaurant — à la caisse, sur la carte ou dans l'emballage",
       "Commande par texte ou par la voix",
@@ -252,7 +252,7 @@ export const pageCopy: Record<
     shareNote: "I tuoi clienti vedono il menu e ordinano direttamente, senza app e senza commissioni.",
     directTitle: "Ordina direttamente, senza commissioni",
     directParagraph:
-      "I tuoi clienti abituali ordinano direttamente da te — da asporto, a domicilio o al tavolo. Risparmi la commissione su ogni ordine. CHF 39 al mese, fissi.",
+      "I tuoi clienti abituali ordinano direttamente da te — da asporto, a domicilio o al tavolo. Risparmi la commissione su ogni ordine. Per la consegna ci pensi tu — Zelloo non fornisce fattorini. CHF 39 al mese, fissi.",
     directPoints: [
       "Un codice QR per il tuo ristorante — alla cassa, sul menu o nella confezione",
       "Ordine con testo o voce",
@@ -312,7 +312,7 @@ export const pageCopy: Record<
     shareNote: "Your guests see the menu and order directly, with no app and no commission.",
     directTitle: "Order direct, no commission",
     directParagraph:
-      "Your regular guests order straight from you — takeaway, delivery or at the table. You save the commission on every order. CHF 39 per month, fixed.",
+      "Your regular guests order straight from you — takeaway, delivery or at the table. You save the commission on every order. For delivery, you deliver yourself — Zelloo doesn't provide drivers. CHF 39 per month, fixed.",
     directPoints: [
       "A QR code for your restaurant — at the till, on the menu or in the packaging",
       "Order by text or voice",
@@ -372,7 +372,7 @@ export const pageCopy: Record<
     shareNote: "زبائنك بيشوفوا القائمة وبيطلبوا مباشرة، بلا تطبيق وبلا عمولة.",
     directTitle: "اطلب مباشرة، بدون عمولة",
     directParagraph:
-      "زبائنك المعتادين بيطلبوا مباشرة منك — استلام أو توصيل أو على الطاولة. بتوفّر العمولة على كل طلب. 39 فرنك بالشهر، ثابتة.",
+      "زبائنك المعتادين بيطلبوا مباشرة منك — استلام أو توصيل أو على الطاولة. بتوفّر العمولة على كل طلب. التوصيل بتعمله إنت بنفسك — زيلو ما بيوفّر سائقين. 39 فرنك بالشهر، ثابتة.",
     directPoints: [
       "رمز QR لمطعمك — عند الكاشير أو على القائمة أو على التغليف",
       "الطلب بالنص أو بالصوت",
@@ -432,7 +432,7 @@ export const pageCopy: Record<
     shareNote: "Misafirleriniz menüyü görür ve doğrudan sipariş verir, uygulama ve komisyon yok.",
     directTitle: "Doğrudan sipariş, komisyonsuz",
     directParagraph:
-      "Müdavimleriniz size doğrudan sipariş verir — paket servis, teslimat veya masada. Her siparişte komisyon ödemezsiniz. Ayda sabit CHF 39.",
+      "Müdavimleriniz size doğrudan sipariş verir — paket servis, teslimat veya masada. Her siparişte komisyon ödemezsiniz. Teslimatı kendiniz yaparsınız — Zelloo kurye sağlamaz. Ayda sabit CHF 39.",
     directPoints: [
       "Restoranınız için bir QR kod — kasada, menüde veya ambalajda",
       "Metin veya sesle sipariş",
@@ -511,7 +511,7 @@ export const reservationCopy: Record<
     confirm: "Bestätigen",
     decline: "Ablehnen",
     cta: "Reservierung ausprobieren",
-    note: "Im Demo wird nichts gespeichert und keine E-Mail gesendet.",
+    note: "Interaktive Vorschau — im echten Zelloo landet die Reservierung direkt in Ihrem Dashboard.",
   },
   fr: {
     heroBadge: "Nouveau : réservation de table",
@@ -532,7 +532,7 @@ export const reservationCopy: Record<
     confirm: "Confirmer",
     decline: "Refuser",
     cta: "Essayer la réservation",
-    note: "Dans la démo, rien n'est enregistré et aucun e-mail n'est envoyé.",
+    note: "Aperçu interactif — avec le vrai Zelloo, la réservation arrive directement dans votre tableau de bord.",
   },
   it: {
     heroBadge: "Novità: prenotazione tavolo",
@@ -553,7 +553,7 @@ export const reservationCopy: Record<
     confirm: "Conferma",
     decline: "Rifiuta",
     cta: "Prova la prenotazione",
-    note: "Nella demo non viene salvato nulla né inviata alcuna e-mail.",
+    note: "Anteprima interattiva — con il vero Zelloo la prenotazione arriva direttamente nella tua dashboard.",
   },
   en: {
     heroBadge: "New: table reservations",
@@ -574,7 +574,7 @@ export const reservationCopy: Record<
     confirm: "Confirm",
     decline: "Decline",
     cta: "Try a reservation",
-    note: "In the demo nothing is saved and no email is sent.",
+    note: "Interactive preview — in the real Zelloo, the reservation lands directly in your dashboard.",
   },
   ar: {
     heroBadge: "جديد: حجز الطاولات",
@@ -595,7 +595,7 @@ export const reservationCopy: Record<
     confirm: "تأكيد",
     decline: "رفض",
     cta: "جرّب الحجز",
-    note: "بالتجريبي ما بينحفظ شي وما بيتبعت إيميل.",
+    note: "معاينة تفاعلية — بزيلو الحقيقي الحجز بيوصل مباشرة للوحة تحكمك.",
   },
   tr: {
     heroBadge: "Yeni: masa rezervasyonu",
@@ -616,7 +616,7 @@ export const reservationCopy: Record<
     confirm: "Onayla",
     decline: "Reddet",
     cta: "Rezervasyonu dene",
-    note: "Demoda hiçbir şey kaydedilmez ve e-posta gönderilmez.",
+    note: "Etkileşimli önizleme — gerçek Zelloo'da rezervasyon doğrudan panonuza düşer.",
   },
 }
 

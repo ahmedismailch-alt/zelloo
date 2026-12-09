@@ -74,7 +74,7 @@ const COPY: Record<OrderLang, Copy> = {
     pickupTimeLabel: "Abholung um",
     cta: "Jetzt registrieren - 15 Tage gratis",
     again: "Nochmal ausprobieren",
-    note: "Demo: keine echte Bestellung, es wird nichts zubereitet.",
+    note: "Das ist eine interaktive Vorschau. Im echten Zelloo landet die Bestellung direkt im Dashboard Ihres Restaurants.",
   },
   fr: {
     title: "Voici comment la commande arrive au restaurant",
@@ -104,7 +104,7 @@ const COPY: Record<OrderLang, Copy> = {
     pickupTimeLabel: "Retrait à",
     cta: "S'inscrire maintenant - 15 jours gratuits",
     again: "Essayer encore",
-    note: "Démo : pas de vraie commande, rien n'est préparé.",
+    note: "Ceci est un aperçu interactif. Avec le vrai Zelloo, la commande arrive directement dans le tableau de bord de votre restaurant.",
   },
   it: {
     title: "Ecco come l'ordine arriva al ristorante",
@@ -134,7 +134,7 @@ const COPY: Record<OrderLang, Copy> = {
     pickupTimeLabel: "Ritiro alle",
     cta: "Registrati ora - 15 giorni gratis",
     again: "Riprova",
-    note: "Demo: nessun ordine reale, non viene preparato nulla.",
+    note: "Questa è un'anteprima interattiva. Con il vero Zelloo l'ordine arriva direttamente nella dashboard del tuo ristorante.",
   },
   en: {
     title: "This is how your order reaches the restaurant",
@@ -164,7 +164,7 @@ const COPY: Record<OrderLang, Copy> = {
     pickupTimeLabel: "Pickup at",
     cta: "Sign up now - 15 days free",
     again: "Try again",
-    note: "Demo: not a real order, nothing is being prepared.",
+    note: "This is an interactive preview. In the real Zelloo, the order lands directly in your restaurant's dashboard.",
   },
   ar: {
     title: "هيك بيوصل طلبك عند المطعم",
@@ -194,7 +194,7 @@ const COPY: Record<OrderLang, Copy> = {
     pickupTimeLabel: "الاستلام الساعة",
     cta: "سجّل الآن - 15 يوم مجاناً",
     again: "جرّب مرة ثانية",
-    note: "تجريبي: مو طلب حقيقي، ما في شي عم يتحضّر.",
+    note: "هاي معاينة تفاعلية. بزيلو الحقيقي الطلب بيوصل مباشرة للوحة تحكم مطعمك.",
   },
   tr: {
     title: "Siparişiniz restorana böyle ulaşır",
@@ -224,7 +224,7 @@ const COPY: Record<OrderLang, Copy> = {
     pickupTimeLabel: "Teslim saati",
     cta: "Hemen kaydolun - 15 gün ücretsiz",
     again: "Tekrar dene",
-    note: "Demo: gerçek sipariş değil, hiçbir şey hazırlanmıyor.",
+    note: "Bu etkileşimli bir önizlemedir. Gerçek Zelloo'da sipariş doğrudan restoranınızın panosuna düşer.",
   },
 };
 
@@ -268,6 +268,12 @@ export function DemoResult({
         <header className="flex flex-col gap-2">
           <h2 className="text-2xl font-black text-balance">{t.title}</h2>
           <p className="text-sm text-gray-600">{t.intro}</p>
+          <p
+            role="note"
+            className="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-900 text-pretty"
+          >
+            {t.note}
+          </p>
         </header>
 
         <section aria-labelledby="demo-restaurant-side" className="flex flex-col gap-2">
@@ -379,7 +385,6 @@ export function DemoResult({
           >
             {t.again}
           </button>
-          <p className="text-center text-xs text-gray-500">{t.note}</p>
         </div>
       </div>
     </div>

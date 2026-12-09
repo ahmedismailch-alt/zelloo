@@ -105,6 +105,7 @@ export function HeroContent() {
                 <div className="landing-pop-in bg-white p-4 rounded-xl shadow-md border border-[#c41e24]/20 ring-1 ring-[#c41e24]/10 [animation-delay:300ms]">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Neu</span>
+                    <span className="sr-only">, </span>
                     <span className="text-[11px] text-gray-400">vor 12 Sek.</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-3">
@@ -119,6 +120,7 @@ export function HeroContent() {
                 <div className="bg-white p-4 rounded-xl shadow-sm border border-black/5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">In Arbeit</span>
+                    <span className="sr-only">, </span>
                     <span className="text-[11px] text-gray-400">vor 3 Min.</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-3">
@@ -132,6 +134,7 @@ export function HeroContent() {
                 <div className="bg-white p-4 rounded-xl shadow-sm border border-black/5 opacity-60">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">Fertig</span>
+                    <span className="sr-only">, </span>
                     <span className="text-[11px] text-gray-400">vor 6 Min.</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-3">

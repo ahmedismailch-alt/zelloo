@@ -160,6 +160,7 @@ function DashboardScene() {
         <div className="bg-white rounded-2xl p-4 ring-2 ring-[#c41e24]/40" style={{ animation: "journey-bounce-in 0.5s ease-out" }}>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold bg-[#c41e24]/10 text-[#c41e24] px-2 py-0.5 rounded-full">Neu</span>
+            <span className="sr-only">, </span>
             <span className="text-[11px] text-gray-400">vor 2 Sek.</span>
           </div>
           <div className="font-black mt-2">Abholung · #1031</div>
