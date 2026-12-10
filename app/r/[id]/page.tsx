@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { OrderApp } from "../../../components/order/order-app";
 import {
@@ -35,6 +36,69 @@ import {
 export const dynamic = "force-dynamic";
 
 const DEMO_MAX_PARTY = 12;
+
+async function loadVenue(id: string, isDemo: boolean) {
+  const [
+    restaurant,
+    menu,
+    categoryAr,
+    popularItemNames,
+    { availability, settings },
+    reservationConfig,
+    venueType,
+    categoryImages,
+    branding,
+    googleReviewUrl,
+    location,
+    ratingSummary,
+    cuisine,
+  ] = await Promise.all([
+    getRestaurant(id),
+    getOrderableMenu(id),
+    getCategoryTranslations(id),
+    isDemo ? [] : getPopularItemNames(id).catch(() => []),
+    getOrderAvailability(id),
+    getReservationConfig(id).catch(() => null),
+    getVenueType(id),
+    getCategoryImages(id),
+    getBranding(id),
+    getGoogleReviewUrl(id),
+    getRestaurantLocation(id).catch(() => ({ city: null, address: null })),
+    isDemo ? null : loadRatingSummary(id),
+    getRestaurantCuisine(id).catch(() => null),
+  ]);
+
+  return {
+    restaurant,
+    menu,
+    categoryAr,
+    popularItemNames,
+    availability,
+    settings,
+    reservationConfig,
+    venueType,
+    categoryImages,
+    branding,
+    googleReviewUrl,
+    location,
+    ratingSummary,
+    cuisine,
+  };
+}
+
+// Only the public demo venues are cached; real restaurants always read live
+// data so menu, prices and availability changes show up immediately.
+const isDemoCached = unstable_cache(
+  async (id: string) => isDemoRestaurant(id),
+  ["is-demo-restaurant"],
+  { revalidate: 300 }
+);
+
+const loadDemoVenueCached = unstable_cache(
+  async (id: string) => loadVenue(id, true),
+  ["demo-venue"],
+  { revalidate: 120, tags: ["demo-venue"] }
+);
 
 const WEEKDAYS_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -121,15 +185,15 @@ export default async function RestaurantOrderPage({
     slug = param;
   }
 
-  const isDemoPromise = isDemoRestaurant(id);
+  const isDemo = await isDemoCached(id);
 
-  const [
+  const {
     restaurant,
     menu,
     categoryAr,
     popularItemNames,
-    { availability, settings },
-    isDemo,
+    availability,
+    settings,
     reservationConfig,
     venueType,
     categoryImages,
@@ -138,24 +202,7 @@ export default async function RestaurantOrderPage({
     location,
     ratingSummary,
     cuisine,
-  ] = await Promise.all([
-    getRestaurant(id),
-    getOrderableMenu(id),
-    getCategoryTranslations(id),
-    isDemoPromise.then((demo) =>
-      demo ? [] : getPopularItemNames(id).catch(() => [])
-    ),
-    getOrderAvailability(id),
-    isDemoPromise,
-    getReservationConfig(id).catch(() => null),
-    getVenueType(id),
-    getCategoryImages(id),
-    getBranding(id),
-    getGoogleReviewUrl(id),
-    getRestaurantLocation(id).catch(() => ({ city: null, address: null })),
-    isDemoPromise.then((demo) => (demo ? null : loadRatingSummary(id))),
-    getRestaurantCuisine(id).catch(() => null),
-  ]);
+  } = await (isDemo ? loadDemoVenueCached(id) : loadVenue(id, false));
 
   if (!restaurant) notFound();
 
