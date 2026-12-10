@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { conversionCopy, heroCopy, reservationCopy, useLang } from "./language-switcher"
+import { heroCopy, useLang } from "./language-switcher"
 
 function FoodThumbs({ sources }: { sources: string[] }) {
   return (
@@ -23,8 +23,6 @@ function FoodThumbs({ sources }: { sources: string[] }) {
 export function HeroContent() {
   const { lang } = useLang()
   const t = heroCopy[lang]
-  const r = reservationCopy[lang]
-  const c = conversionCopy[lang]
   const isRtl = lang === "ar"
 
   return (
@@ -36,18 +34,9 @@ export function HeroContent() {
             {t.headline[2]}
           </span>
         </h1>
-        <p className="text-gray-500 mt-4">{t.channels}</p>
+        <p className="mt-5 text-base leading-relaxed text-gray-700 text-pretty sm:text-lg">{t.channels}</p>
 
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-black px-3 py-1.5 text-sm font-semibold text-white">
-          <span className="size-2 rounded-full bg-white" aria-hidden="true" />
-          {r.heroBadge}
-        </p>
-
-        <p className="mt-4 rounded-2xl bg-green-50 px-4 py-2.5 text-base font-bold text-green-700 text-pretty">
-          {t.badge1}
-        </p>
-
-        <div className="flex flex-wrap gap-3 mt-5">
+        <div className="flex flex-wrap gap-3 mt-6">
           <a href="/dashboard" data-cta className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
             {t.cta}
           </a>
@@ -59,8 +48,6 @@ export function HeroContent() {
           </a>
         </div>
         <p className="text-sm text-gray-500 mt-3">{t.ctaNote}</p>
-
-        <p className="mt-6 border-t border-black/5 pt-4 text-sm text-gray-500 text-pretty">{c.trustLine}</p>
       </div>
 
       <div className="flex justify-center pt-2" dir="ltr" aria-hidden="true">
@@ -68,7 +55,7 @@ export function HeroContent() {
           <div className="absolute -inset-5 bg-[#c41e24]/5 rounded-[56px] -z-10" />
 
           {/* Floating live notification chip */}
-          <div className="landing-pop-in absolute -left-3 sm:-left-8 -top-3 z-20 bg-white rounded-xl shadow-xl border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5 [animation-delay:600ms]">
+          <div className="landing-pop-in absolute -left-3 sm:-left-8 -top-9 z-20 bg-white rounded-xl shadow-xl border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5 [animation-delay:600ms]">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="landing-ping absolute inline-flex h-full w-full rounded-full bg-[#c41e24] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c41e24]" />
