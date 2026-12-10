@@ -11,6 +11,7 @@ import {
   ORDER_LANGS,
   ORDER_STRINGS,
   detectLang,
+  isOrderLang,
   readSavedLang,
   type OrderLang,
 } from "../../lib/order-i18n";
@@ -173,6 +174,16 @@ export function OrderApp({
   }, [restaurantId]);
 
   useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("lang");
+    if (isOrderLang(fromUrl)) {
+      setLang(fromUrl);
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, fromUrl);
+      } catch {
+        // Storage can be blocked (private mode); the URL language still applies.
+      }
+      return;
+    }
     setLang(readSavedLang() ?? detectLang(navigator.languages ?? [navigator.language]));
   }, []);
 
