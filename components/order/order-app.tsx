@@ -11,7 +11,7 @@ import {
   ORDER_LANGS,
   ORDER_STRINGS,
   detectLang,
-  isOrderLang,
+  readSavedLang,
   type OrderLang,
 } from "../../lib/order-i18n";
 import { AiOrderBox, type ParsedItem } from "./ai-order-box";
@@ -173,13 +173,7 @@ export function OrderApp({
   }, [restaurantId]);
 
   useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    } catch {
-      // Storage can be blocked (private mode); fall back to the browser language.
-    }
-    setLang(isOrderLang(saved) ? saved : detectLang(navigator.languages ?? [navigator.language]));
+    setLang(readSavedLang() ?? detectLang(navigator.languages ?? [navigator.language]));
   }, []);
 
   function chooseLang(next: OrderLang) {

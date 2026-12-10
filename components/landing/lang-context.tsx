@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react"
+import { LANG_STORAGE_KEY, readSavedLang } from "../../lib/order-i18n"
 
 export type Lang = "de" | "fr" | "it" | "en" | "ar" | "tr"
 
@@ -22,7 +23,7 @@ export const LANGUAGES: { code: Lang; label: string; flag: string }[] = [
   { code: "tr", label: "Türkçe", flag: "🇹🇷" },
 ]
 
-const STORAGE_KEY = "zelloo-lang"
+const STORAGE_KEY = LANG_STORAGE_KEY
 const listeners = new Set<() => void>()
 
 function isLang(value: unknown): value is Lang {
@@ -39,12 +40,7 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): Lang {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    return isLang(saved) ? saved : "de"
-  } catch {
-    return "de"
-  }
+  return readSavedLang() ?? "de"
 }
 
 function getServerSnapshot(): Lang {

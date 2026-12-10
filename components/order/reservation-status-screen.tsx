@@ -3,20 +3,14 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { Logo } from "@/components/logo";
-import { LANG_STORAGE_KEY, detectLang, isOrderLang, type OrderLang } from "../../lib/order-i18n";
+import { detectLang, readSavedLang, type OrderLang } from "../../lib/order-i18n";
 import { RESERVATION_STRINGS } from "../../lib/reservation-i18n";
 import { ReservationStatusView } from "./reservation-status";
 
 const subscribeNoop = () => () => {};
 
 function readLang(): OrderLang {
-  let saved: string | null = null;
-  try {
-    saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-  } catch {
-    // Storage can be blocked; fall back to the browser language.
-  }
-  return isOrderLang(saved) ? saved : detectLang(navigator.languages ?? [navigator.language]);
+  return readSavedLang() ?? detectLang(navigator.languages ?? [navigator.language]);
 }
 
 export function ReservationStatusScreen({
