@@ -56,5 +56,5 @@ export default async function DemoPage({
 
   after(() => logActivity({ type: "demo_open", detail: type }));
   const demoId = await findDemoId(type);
-  redirect(demoId !== null ? `/r/${demoId}` : "/");
+  redirect(demoId !== null ? `/r/${demoId}?lang=${lang}` : "/");
 }
