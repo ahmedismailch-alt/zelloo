@@ -117,16 +117,17 @@ export function DemoChooser({ lang }: { lang: DemoLang }) {
 
         <div className="mt-8 flex flex-col gap-4">
           {options.map((option) => (
-            <a
+            <Link
               key={option.type}
               href={`/demo?type=${option.type}&lang=${lang}`}
+              prefetch
               className="group flex min-h-28 flex-col justify-center rounded-2xl border-2 border-black px-6 py-5 transition-colors hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white"
             >
               <span className="text-2xl font-black">{option.name}</span>
               <span className="mt-1 text-sm text-gray-500 group-hover:text-white/70 group-focus-visible:text-white/70">
                 {option.text}
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
