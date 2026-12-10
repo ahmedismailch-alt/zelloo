@@ -1,6 +1,8 @@
 import { after } from "next/server";
+import { unstable_cache } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSupabaseAdmin } from "../../lib/supabase-server";
+import { ensureRestaurantSlug } from "../../lib/restaurant-slug";
 import { logActivity } from "../../lib/activity-log";
 import { DemoChooser, isDemoLang } from "../../components/demo/demo-chooser";
 
@@ -40,6 +42,26 @@ async function findDemoId(type: "restaurant" | "cafe") {
   return match?.id ?? null;
 }
 
+// Resolves straight to the final /r/<slug> path so the visitor skips both the
+// database lookup and the numeric-id to slug redirect on every click.
+const ONE_HOUR = 60 * 60;
+
+const resolveDemoPath = unstable_cache(
+  async (type: "restaurant" | "cafe") => {
+    const demoId = await findDemoId(type);
+    if (demoId === null) throw new Error("No demo restaurant found");
+    const slug = await ensureRestaurantSlug(String(demoId)).catch(() => null);
+    return `/r/${slug ?? demoId}`;
+  },
+  ["demo-path"],
+  { revalidate: ONE_HOUR, tags: ["demo-path"] }
+);
+
+async function getDemoPath(type: "restaurant" | "cafe") {
+  // A thrown error is never cached, so a missing demo is retried on the next click.
+  return resolveDemoPath(type).catch(() => null);
+}
+
 export default async function DemoPage({
   searchParams,
 }: {
@@ -55,6 +77,6 @@ export default async function DemoPage({
   }
 
   after(() => logActivity({ type: "demo_open", detail: type }));
-  const demoId = await findDemoId(type);
-  redirect(demoId !== null ? `/r/${demoId}?lang=${lang}` : "/");
+  const demoPath = await getDemoPath(type);
+  redirect(demoPath ? `${demoPath}?lang=${lang}` : "/");
 }
