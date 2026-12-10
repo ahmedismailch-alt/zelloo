@@ -4,9 +4,13 @@ import { Logo } from "@/components/logo";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
+import { resetCopy } from "@/lib/i18n/auth-copy";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
+  const { lang } = useLang();
+  const t = resetCopy[lang];
 
   const [ready, setReady] = useState(false);
   const [password, setPassword] = useState("");
@@ -41,12 +45,12 @@ export default function ResetPasswordPage() {
     setMessage("");
 
     if (password.length < 6) {
-      setError("Das Passwort muss mindestens 6 Zeichen lang sein.");
+      setError(t.tooShort);
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Die Passwörter stimmen nicht überein.");
+      setError(t.mismatch);
       return;
     }
 
@@ -57,11 +61,11 @@ export default function ResetPasswordPage() {
     setLoading(false);
 
     if (error) {
-      setError("Etwas ist schiefgelaufen. Bitte fordern Sie einen neuen Link an.");
+      setError(t.error);
       return;
     }
 
-    setMessage("Passwort erfolgreich geändert. Sie werden weitergeleitet...");
+    setMessage(t.success);
 
     setTimeout(() => {
       router.push("/dashboard");
@@ -70,8 +74,14 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center p-6">
+    <main
+      className="min-h-screen bg-black text-white flex items-center justify-center p-6"
+      dir={lang === "ar" ? "rtl" : "ltr"}
+    >
       <div className="w-full max-w-md">
+        <div className="flex justify-end mb-4" dir="ltr">
+          <LanguageSwitcher tone="dark" />
+        </div>
         <div className="mb-8">
           <h1>
             <Logo size="lg" />
@@ -80,27 +90,26 @@ export default function ResetPasswordPage() {
         </div>
 
         <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-          <h2 className="text-2xl font-bold mb-2">Neues Passwort festlegen</h2>
+          <h2 className="text-2xl font-bold mb-2">{t.title}</h2>
 
           {!ready ? (
             <p className="text-gray-400">
-              Link wird überprüft. Falls nichts passiert, fordern Sie bitte
-              einen neuen Link über{" "}
+              {t.checkingBefore}
               <a href="/forgot-password" className="text-orange-500">
-                Passwort vergessen
-              </a>{" "}
-              an.
+                {t.checkingLink}
+              </a>
+              {t.checkingAfter}
             </p>
           ) : (
             <>
               <p className="text-gray-400 mb-6">
-                Legen Sie ein neues Passwort für Ihr Konto fest.
+                {t.intro}
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <input
                   type="password"
-                  placeholder="Neues Passwort"
+                  placeholder={t.newPassword}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -111,7 +120,7 @@ export default function ResetPasswordPage() {
 
                 <input
                   type="password"
-                  placeholder="Passwort bestätigen"
+                  placeholder={t.confirmPassword}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
@@ -125,7 +134,7 @@ export default function ResetPasswordPage() {
                   disabled={loading}
                   className="w-full bg-orange-500 text-black font-bold p-3 rounded-lg disabled:opacity-50"
                 >
-                  {loading ? "Wird gespeichert..." : "Passwort speichern"}
+                  {loading ? t.submitting : t.submit}
                 </button>
               </form>
             </>

@@ -287,3 +287,195 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     spam: "E-posta gelmedi mi? Lütfen spam klasörünü de kontrol edin.",
   },
 }
+
+export type ForgotCopy = {
+  title: string
+  intro: string
+  email: string
+  submit: string
+  submitting: string
+  sent: string
+  error: string
+  back: string
+}
+
+export type ResetCopy = {
+  title: string
+  checkingBefore: string
+  checkingLink: string
+  checkingAfter: string
+  intro: string
+  newPassword: string
+  confirmPassword: string
+  submit: string
+  submitting: string
+  tooShort: string
+  mismatch: string
+  error: string
+  success: string
+}
+
+export const forgotCopy: Record<Lang, ForgotCopy> = {
+  de: {
+    title: "Passwort vergessen?",
+    intro: "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
+    email: "E-Mail",
+    submit: "Link senden",
+    submitting: "Wird gesendet...",
+    sent: "Falls ein Konto mit dieser E-Mail existiert, wurde ein Link zum Zurücksetzen des Passworts gesendet.",
+    error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    back: "Zurück zur Anmeldung",
+  },
+  fr: {
+    title: "Mot de passe oublié ?",
+    intro: "Saisissez votre adresse e-mail. Nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+    email: "E-mail",
+    submit: "Envoyer le lien",
+    submitting: "Envoi en cours...",
+    sent: "Si un compte existe avec cette adresse e-mail, un lien de réinitialisation du mot de passe a été envoyé.",
+    error: "Une erreur s'est produite. Veuillez réessayer.",
+    back: "Retour à la connexion",
+  },
+  it: {
+    title: "Password dimenticata?",
+    intro: "Inserisci il tuo indirizzo e-mail. Ti invieremo un link per reimpostare la password.",
+    email: "E-mail",
+    submit: "Invia link",
+    submitting: "Invio in corso...",
+    sent: "Se esiste un account con questo indirizzo e-mail, è stato inviato un link per reimpostare la password.",
+    error: "Qualcosa è andato storto. Riprova.",
+    back: "Torna all'accesso",
+  },
+  en: {
+    title: "Forgot your password?",
+    intro: "Enter your email address. We will send you a link to reset your password.",
+    email: "Email",
+    submit: "Send link",
+    submitting: "Sending...",
+    sent: "If an account exists for this email, a link to reset the password has been sent.",
+    error: "Something went wrong. Please try again.",
+    back: "Back to sign in",
+  },
+  ar: {
+    title: "نسيت كلمة المرور؟",
+    intro: "أدخل عنوان بريدك الإلكتروني. سنرسل لك رابطًا لإعادة تعيين كلمة المرور.",
+    email: "البريد الإلكتروني",
+    submit: "إرسال الرابط",
+    submitting: "جارٍ الإرسال...",
+    sent: "إذا كان هناك حساب بهذا البريد الإلكتروني، فقد تم إرسال رابط لإعادة تعيين كلمة المرور.",
+    error: "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    back: "العودة إلى تسجيل الدخول",
+  },
+  tr: {
+    title: "Şifrenizi mi unuttunuz?",
+    intro: "E-posta adresinizi girin. Şifrenizi sıfırlamanız için size bir bağlantı göndereceğiz.",
+    email: "E-posta",
+    submit: "Bağlantı gönder",
+    submitting: "Gönderiliyor...",
+    sent: "Bu e-posta ile bir hesap varsa, şifre sıfırlama bağlantısı gönderildi.",
+    error: "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    back: "Girişe dön",
+  },
+}
+
+export const resetCopy: Record<Lang, ResetCopy> = {
+  de: {
+    title: "Neues Passwort festlegen",
+    checkingBefore: "Link wird überprüft. Falls nichts passiert, fordern Sie bitte einen neuen Link über ",
+    checkingLink: "Passwort vergessen",
+    checkingAfter: " an.",
+    intro: "Legen Sie ein neues Passwort für Ihr Konto fest.",
+    newPassword: "Neues Passwort",
+    confirmPassword: "Passwort bestätigen",
+    submit: "Passwort speichern",
+    submitting: "Wird gespeichert...",
+    tooShort: "Das Passwort muss mindestens 6 Zeichen lang sein.",
+    mismatch: "Die Passwörter stimmen nicht überein.",
+    error: "Etwas ist schiefgelaufen. Bitte fordern Sie einen neuen Link an.",
+    success: "Passwort erfolgreich geändert. Sie werden weitergeleitet...",
+  },
+  fr: {
+    title: "Définir un nouveau mot de passe",
+    checkingBefore: "Vérification du lien en cours. Si rien ne se passe, demandez un nouveau lien via ",
+    checkingLink: "Mot de passe oublié",
+    checkingAfter: ".",
+    intro: "Définissez un nouveau mot de passe pour votre compte.",
+    newPassword: "Nouveau mot de passe",
+    confirmPassword: "Confirmer le mot de passe",
+    submit: "Enregistrer le mot de passe",
+    submitting: "Enregistrement...",
+    tooShort: "Le mot de passe doit contenir au moins 6 caractères.",
+    mismatch: "Les mots de passe ne correspondent pas.",
+    error: "Une erreur s'est produite. Veuillez demander un nouveau lien.",
+    success: "Mot de passe modifié avec succès. Redirection en cours...",
+  },
+  it: {
+    title: "Imposta una nuova password",
+    checkingBefore: "Verifica del link in corso. Se non succede nulla, richiedi un nuovo link tramite ",
+    checkingLink: "Password dimenticata",
+    checkingAfter: ".",
+    intro: "Imposta una nuova password per il tuo account.",
+    newPassword: "Nuova password",
+    confirmPassword: "Conferma la password",
+    submit: "Salva password",
+    submitting: "Salvataggio...",
+    tooShort: "La password deve contenere almeno 6 caratteri.",
+    mismatch: "Le password non coincidono.",
+    error: "Qualcosa è andato storto. Richiedi un nuovo link.",
+    success: "Password modificata con successo. Reindirizzamento in corso...",
+  },
+  en: {
+    title: "Set a new password",
+    checkingBefore: "Checking your link. If nothing happens, please request a new link via ",
+    checkingLink: "Forgot password",
+    checkingAfter: ".",
+    intro: "Set a new password for your account.",
+    newPassword: "New password",
+    confirmPassword: "Confirm password",
+    submit: "Save password",
+    submitting: "Saving...",
+    tooShort: "The password must be at least 6 characters long.",
+    mismatch: "The passwords do not match.",
+    error: "Something went wrong. Please request a new link.",
+    success: "Password changed successfully. Redirecting...",
+  },
+  ar: {
+    title: "تعيين كلمة مرور جديدة",
+    checkingBefore: "جارٍ التحقق من الرابط. إذا لم يحدث شيء، يرجى طلب رابط جديد عبر ",
+    checkingLink: "نسيت كلمة المرور",
+    checkingAfter: ".",
+    intro: "عيّن كلمة مرور جديدة لحسابك.",
+    newPassword: "كلمة المرور الجديدة",
+    confirmPassword: "تأكيد كلمة المرور",
+    submit: "حفظ كلمة المرور",
+    submitting: "جارٍ الحفظ...",
+    tooShort: "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+    mismatch: "كلمتا المرور غير متطابقتين.",
+    error: "حدث خطأ ما. يرجى طلب رابط جديد.",
+    success: "تم تغيير كلمة المرور بنجاح. جارٍ التحويل...",
+  },
+  tr: {
+    title: "Yeni şifre belirleyin",
+    checkingBefore: "Bağlantı kontrol ediliyor. Hiçbir şey olmazsa lütfen ",
+    checkingLink: "Şifremi unuttum",
+    checkingAfter: " üzerinden yeni bir bağlantı isteyin.",
+    intro: "Hesabınız için yeni bir şifre belirleyin.",
+    newPassword: "Yeni şifre",
+    confirmPassword: "Şifreyi onaylayın",
+    submit: "Şifreyi kaydet",
+    submitting: "Kaydediliyor...",
+    tooShort: "Şifre en az 6 karakter uzunluğunda olmalıdır.",
+    mismatch: "Şifreler eşleşmiyor.",
+    error: "Bir şeyler ters gitti. Lütfen yeni bir bağlantı isteyin.",
+    success: "Şifre başarıyla değiştirildi. Yönlendiriliyorsunuz...",
+  },
+}
+
+export const legalNote: Record<Lang, string> = {
+  de: "",
+  fr: "Seule la version allemande de ce document fait foi juridiquement. Le texte ci-dessous est en allemand.",
+  it: "Giuridicamente fa fede solo la versione tedesca di questo documento. Il testo seguente è in tedesco.",
+  en: "Only the German version of this document is legally binding. The text below is in German.",
+  ar: "النسخة الألمانية فقط من هذه الوثيقة هي الملزمة قانونيًا. النص أدناه باللغة الألمانية.",
+  tr: "Bu belgenin yalnızca Almanca sürümü hukuken bağlayıcıdır. Aşağıdaki metin Almancadır.",
+}

@@ -7,6 +7,8 @@ import { phoneHref } from "@/lib/directory-listings";
 import { distanceKm, formatDistance } from "@/lib/geo";
 import { LocationBar, type UserLocation } from "@/components/eat/location-bar";
 import { RatingBadge } from "@/components/rating-badge";
+import { usePublicCopy } from "@/components/seo/use-public-copy";
+import { cuisineLabel } from "@/lib/i18n/public-copy";
 
 function formatChf(cents: number) {
   return `CHF ${(cents / 100).toFixed(2)}`;
@@ -29,6 +31,8 @@ export function EatSearch({
   members: EatMember[];
   listings: EatListing[];
 }) {
+  const { t, lang } = usePublicCopy();
+  const s = t.search;
   const [query, setQuery] = useState("");
   const [openOnly, setOpenOnly] = useState(false);
   const [deliveryOnly, setDeliveryOnly] = useState(false);
@@ -111,13 +115,13 @@ export function EatSearch({
     <div>
       <div className="sticky top-0 z-10 -mx-5 bg-white/95 px-5 pb-3 pt-2 backdrop-blur">
         <label htmlFor="eat-search" className="sr-only">
-          Ort, PLZ oder Restaurant
+          {s.label}
         </label>
         <div className="relative">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
-            className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-gray-400"
+            className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-gray-400"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
@@ -131,9 +135,9 @@ export function EatSearch({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Ort, PLZ oder Restaurant"
+            placeholder={s.placeholder}
             autoComplete="off"
-            className="min-h-14 w-full rounded-2xl border-2 border-black bg-white pl-12 pr-4 text-base font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c41e24]"
+            className="min-h-14 w-full rounded-2xl border-2 border-black bg-white ps-12 pe-4 text-base font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c41e24]"
           />
         </div>
 
@@ -146,7 +150,7 @@ export function EatSearch({
             onClick={() => setOpenOnly((value) => !value)}
             className={`${chipBase} ${openOnly ? chipOn : chipOff}`}
           >
-            Jetzt geöffnet
+            {s.openNow}
           </button>
           <button
             type="button"
@@ -154,7 +158,7 @@ export function EatSearch({
             onClick={() => setDeliveryOnly((value) => !value)}
             className={`${chipBase} ${deliveryOnly ? chipOn : chipOff}`}
           >
-            Lieferung
+            {s.delivery}
           </button>
           <button
             type="button"
@@ -162,7 +166,7 @@ export function EatSearch({
             onClick={() => setBestRated((value) => !value)}
             className={`${chipBase} ${bestRated ? chipOn : chipOff}`}
           >
-            Beste Bewertung
+            {s.bestRated}
           </button>
           {cuisines.map((name) => (
             <button
@@ -172,7 +176,7 @@ export function EatSearch({
               onClick={() => setCuisine((current) => (current === name ? null : name))}
               className={`${chipBase} ${cuisine === name ? chipOn : chipOff}`}
             >
-              {name}
+              {cuisineLabel(name, lang)}
             </button>
           ))}
         </div>
@@ -180,17 +184,15 @@ export function EatSearch({
 
       {nothingFound ? (
         <div className="mt-8 rounded-2xl border border-black/10 p-6 text-center">
-          <p className="font-bold">Kein Restaurant gefunden.</p>
-          <p className="mt-1 text-sm text-gray-600 text-pretty">
-            Versuchen Sie einen anderen Ort oder entfernen Sie einen Filter.
-          </p>
+          <p className="font-bold">{s.nothingTitle}</p>
+          <p className="mt-1 text-sm text-gray-600 text-pretty">{s.nothingText}</p>
         </div>
       ) : null}
 
       {visibleMembers.length > 0 ? (
         <section aria-labelledby="eat-members" className="mt-5">
           <h2 id="eat-members" className="text-lg font-black">
-            Direkt online bestellen
+            {s.membersTitle}
           </h2>
           <ul className="mt-3 flex flex-col gap-3">
             {visibleMembers.map((member) => (
@@ -205,11 +207,9 @@ export function EatSearch({
       {visibleListings.length > 0 ? (
         <section aria-labelledby="eat-listings" className="mt-8">
           <h2 id="eat-listings" className="text-lg font-black">
-            Weitere Restaurants
+            {s.listingsTitle}
           </h2>
-          <p className="mt-1 text-sm text-gray-600 text-pretty">
-            Noch nicht bei Zelloo. Hier erhalten Sie nur die Kontaktdaten und bestellen telefonisch.
-          </p>
+          <p className="mt-1 text-sm text-gray-600 text-pretty">{s.listingsNote}</p>
           <ul className="mt-3 flex flex-col gap-3">
             {visibleListings.map((listing) => (
               <li key={listing.id}>
@@ -224,6 +224,8 @@ export function EatSearch({
 }
 
 function MemberCard({ member, distance }: { member: EatMember; distance: number | null }) {
+  const { t, lang } = usePublicCopy();
+  const s = t.search;
   return (
     <Link
       href={member.href}
@@ -254,11 +256,15 @@ function MemberCard({ member, distance }: { member: EatMember; distance: number 
               member.openNow ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"
             }`}
           >
-            {member.openNow ? "Geöffnet" : "Geschlossen"}
+            {member.openNow ? s.open : s.closed}
           </span>
         </span>
         <span className="truncate text-sm text-gray-600">
-          {[member.cuisine, member.city, distance !== null ? formatDistance(distance) : null]
+          {[
+            member.cuisine ? cuisineLabel(member.cuisine, lang) : null,
+            member.city,
+            distance !== null ? formatDistance(distance) : null,
+          ]
             .filter(Boolean)
             .join(" · ")}
         </span>
@@ -266,23 +272,21 @@ function MemberCard({ member, distance }: { member: EatMember; distance: number 
           {member.ratingAverage !== null ? (
             <RatingBadge average={member.ratingAverage} count={member.ratingCount} />
           ) : (
-            <span className="font-bold text-gray-500">Neu</span>
+            <span className="font-bold text-gray-500">{s.isNew}</span>
           )}
-          {member.waitMinutes ? <span>ca. {member.waitMinutes} Min.</span> : null}
-          <span>Abholung</span>
+          {member.waitMinutes ? <span>{s.minutes(member.waitMinutes)}</span> : null}
+          <span>{s.pickup}</span>
           {member.offersDelivery ? (
             <span>
-              Lieferung
+              {s.delivery}
               {member.deliveryFeeCents > 0 ? ` ${formatChf(member.deliveryFeeCents)}` : ""}
-              {member.deliveryMinCents > 0
-                ? ` · ab ${formatChf(member.deliveryMinCents)}`
-                : ""}
-              {member.deliveryRadiusKm !== null ? ` · bis ${member.deliveryRadiusKm} km` : ""}
-              {member.deliveryMinutes ? ` · ca. ${member.deliveryMinutes} Min.` : ""}
+              {member.deliveryMinCents > 0 ? ` · ${s.from(formatChf(member.deliveryMinCents))}` : ""}
+              {member.deliveryRadiusKm !== null ? ` · ${s.upTo(member.deliveryRadiusKm)}` : ""}
+              {member.deliveryMinutes ? ` · ${s.minutes(member.deliveryMinutes)}` : ""}
             </span>
           ) : null}
         </span>
-        <span className="mt-1 text-sm font-bold text-[#c41e24]">Jetzt bestellen</span>
+        <span className="mt-1 text-sm font-bold text-[#c41e24]">{s.orderNow}</span>
       </span>
     </Link>
   );
@@ -305,12 +309,17 @@ function trackCall(id: string) {
 }
 
 function ListingCard({ listing, distance }: { listing: EatListing; distance: number | null }) {
+  const { t, lang } = usePublicCopy();
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-white p-4">
       <div className="min-w-0">
         <p className="truncate text-base font-bold">{listing.name}</p>
         <p className="truncate text-sm text-gray-600">
-          {[listing.cuisine, listing.city, distance !== null ? formatDistance(distance) : null]
+          {[
+            listing.cuisine ? cuisineLabel(listing.cuisine, lang) : null,
+            listing.city,
+            distance !== null ? formatDistance(distance) : null,
+          ]
             .filter(Boolean)
             .join(" · ")}
         </p>
@@ -326,7 +335,7 @@ function ListingCard({ listing, distance }: { listing: EatListing; distance: num
               onClick={() => trackCall(listing.id)}
               className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-black px-4 text-sm font-bold text-white"
             >
-              Anrufen
+              {t.search.call}
             </a>
           ) : null}
           {listing.website ? (
@@ -336,7 +345,7 @@ function ListingCard({ listing, distance }: { listing: EatListing; distance: num
               rel="noopener noreferrer"
               className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-black/15 px-4 text-sm font-bold"
             >
-              Webseite
+              {t.search.website}
             </a>
           ) : null}
         </div>

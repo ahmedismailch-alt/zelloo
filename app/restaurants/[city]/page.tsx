@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Logo } from "@/components/logo";
-import { RestaurantList } from "@/components/seo/restaurant-list";
+import { DirectoryHeader } from "@/components/seo/directory-header";
+import { CityContent } from "@/components/seo/city-content";
 import { listCuisines, loadSeoRestaurants } from "@/lib/seo-directory";
 import { SITE_URL } from "@/lib/restaurant-location";
 
@@ -58,52 +57,9 @@ export default async function CityPage({ params }: Props) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="max-w-[720px] mx-auto px-5 py-4 flex justify-between items-center">
-        <Link href="/" aria-label="ZELLOO.CH">
-          <Logo size="md" label="ZELLOO.CH" />
-        </Link>
-      </header>
-
+      <DirectoryHeader />
       <main className="max-w-[720px] mx-auto px-5 pt-8 pb-16">
-        <Link href="/restaurants" className="text-sm font-semibold text-gray-500 hover:text-black">
-          Alle Städte
-        </Link>
-        <h1 className="text-[32px] md:text-[44px] font-black leading-[1.05] mt-3 text-balance">
-          Restaurants in {cityName} online bestellen
-        </h1>
-        <p className="text-gray-600 text-base leading-relaxed mt-4 text-pretty">
-          Restaurants und Cafés in {cityName}, bei denen Sie direkt bestellen können – zur Abholung
-          oder mit Lieferung, ohne App und ohne Wartezeit. Ihre Bestellung geht ohne Plattform
-          dazwischen direkt an das Lokal.
-        </p>
-
-        <Link
-          href="/eat"
-          className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#c41e24] px-5 text-sm font-bold text-white"
-        >
-          Restaurants in meiner Nähe finden
-        </Link>
-
-        {cuisines.length > 0 ? (
-          <>
-            <h2 className="text-lg font-bold mt-8">Nach Küche in {cityName}</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {cuisines.map((cuisine) => (
-                <li key={cuisine.slug}>
-                  <Link
-                    href={`/restaurants/${city}/${cuisine.slug}`}
-                    className="inline-flex items-center min-h-11 px-4 rounded-full border border-black/10 text-sm font-semibold hover:bg-gray-50"
-                  >
-                    {cuisine.name}
-                    <span className="ml-2 text-gray-500 font-normal">{cuisine.count}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-
-        <RestaurantList restaurants={restaurants} />
+        <CityContent citySlug={city} cityName={cityName} cuisines={cuisines} restaurants={restaurants} />
       </main>
     </div>
   );
