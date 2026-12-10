@@ -10,10 +10,22 @@ export const LANG_LABELS: Record<OrderLang, string> = {
   tr: "TR",
 };
 
-export const LANG_STORAGE_KEY = "zelloo-order-lang";
+export const LANG_STORAGE_KEY = "zelloo-lang";
+const LEGACY_LANG_STORAGE_KEY = "zelloo-order-lang";
 
 export function isOrderLang(value: unknown): value is OrderLang {
   return typeof value === "string" && (ORDER_LANGS as readonly string[]).includes(value);
+}
+
+export function readSavedLang(): OrderLang | null {
+  try {
+    const shared = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (isOrderLang(shared)) return shared;
+    const legacy = window.localStorage.getItem(LEGACY_LANG_STORAGE_KEY);
+    return isOrderLang(legacy) ? legacy : null;
+  } catch {
+    return null;
+  }
 }
 
 export function detectLang(languages: readonly string[]): OrderLang {
