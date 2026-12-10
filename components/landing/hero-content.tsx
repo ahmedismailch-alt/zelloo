@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { conversionCopy, heroCopy, reservationCopy, useLang } from "./language-switcher"
+import { heroCopy, useLang } from "./language-switcher"
 
 function FoodThumbs({ sources }: { sources: string[] }) {
   return (
@@ -23,8 +23,6 @@ function FoodThumbs({ sources }: { sources: string[] }) {
 export function HeroContent() {
   const { lang } = useLang()
   const t = heroCopy[lang]
-  const r = reservationCopy[lang]
-  const c = conversionCopy[lang]
   const isRtl = lang === "ar"
 
   return (
@@ -36,18 +34,9 @@ export function HeroContent() {
             {t.headline[2]}
           </span>
         </h1>
-        <p className="text-gray-500 mt-4">{t.channels}</p>
+        <p className="mt-5 text-base leading-relaxed text-gray-700 text-pretty sm:text-lg">{t.channels}</p>
 
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-black px-3 py-1.5 text-sm font-semibold text-white">
-          <span className="size-2 rounded-full bg-white" aria-hidden="true" />
-          {r.heroBadge}
-        </p>
-
-        <p className="mt-4 rounded-2xl bg-green-50 px-4 py-2.5 text-base font-bold text-green-700 text-pretty">
-          {t.badge1}
-        </p>
-
-        <div className="flex flex-wrap gap-3 mt-5">
+        <div className="flex flex-wrap gap-3 mt-6">
           <a href="/dashboard" data-cta className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
             {t.cta}
           </a>
@@ -59,8 +48,6 @@ export function HeroContent() {
           </a>
         </div>
         <p className="text-sm text-gray-500 mt-3">{t.ctaNote}</p>
-
-        <p className="mt-6 border-t border-black/5 pt-4 text-sm text-gray-500 text-pretty">{c.trustLine}</p>
       </div>
 
       <div className="flex justify-center pt-2" dir="ltr" aria-hidden="true">
