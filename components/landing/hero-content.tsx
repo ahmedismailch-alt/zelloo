@@ -55,7 +55,7 @@ export function HeroContent() {
           <div className="absolute -inset-5 bg-[#c41e24]/5 rounded-[56px] -z-10" />
 
           {/* Floating live notification chip */}
-          <div className="landing-pop-in absolute -left-3 sm:-left-8 -top-3 z-20 bg-white rounded-xl shadow-xl border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5 [animation-delay:600ms]">
+          <div className="landing-pop-in absolute -left-3 sm:-left-8 -top-9 z-20 bg-white rounded-xl shadow-xl border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5 [animation-delay:600ms]">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="landing-ping absolute inline-flex h-full w-full rounded-full bg-[#c41e24] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c41e24]" />
