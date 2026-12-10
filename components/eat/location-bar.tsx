@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import type { LatLng } from "@/lib/geo";
+import { usePublicCopy } from "@/components/seo/use-public-copy";
 
 export type UserLocation = LatLng & { label: string };
 
@@ -25,6 +26,8 @@ export function LocationBar({
   location: UserLocation | null;
   onChange: (location: UserLocation | null) => void;
 }) {
+  const { t } = usePublicCopy();
+  const l = t.location;
   const [addressOpen, setAddressOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
@@ -44,7 +47,7 @@ export function LocationBar({
 
   function useGps() {
     if (!navigator.geolocation) {
-      setMessage("Ihr Browser unterstützt keine Standortabfrage. Bitte geben Sie Ihre Adresse ein.");
+      setMessage(l.noGeolocation);
       setAddressOpen(true);
       return;
     }
@@ -57,12 +60,12 @@ export function LocationBar({
         onChange({
           lat: position.coords.latitude,
           lng: position.coords.longitude,
-          label: "Mein Standort",
+          label: l.myLocation,
         });
       },
       () => {
         setLocating(false);
-        setMessage("Standort nicht freigegeben. Bitte geben Sie stattdessen Ihre Adresse ein.");
+        setMessage(l.denied);
         setAddressOpen(true);
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
@@ -81,7 +84,7 @@ export function LocationBar({
     return (
       <div className="mt-3 flex items-center gap-2">
         <p className="min-w-0 flex-1 truncate text-sm font-semibold">
-          <span className="text-gray-500">Nähe: </span>
+          <span className="text-gray-500">{l.near}</span>
           {location.label}
         </p>
         <button
@@ -89,7 +92,7 @@ export function LocationBar({
           onClick={() => onChange(null)}
           className="shrink-0 min-h-11 rounded-full border border-black/15 px-4 text-sm font-semibold"
         >
-          Zurücksetzen
+          {l.reset}
         </button>
       </div>
     );
@@ -99,7 +102,7 @@ export function LocationBar({
     <div className="mt-3">
       <div className="flex gap-2">
         <button type="button" onClick={useGps} disabled={locating} className={chipClass}>
-          {locating ? "Standort wird gesucht..." : "Meinen Standort verwenden"}
+          {locating ? l.locating : l.useGps}
         </button>
         <button
           type="button"
@@ -107,7 +110,7 @@ export function LocationBar({
           onClick={() => setAddressOpen((open) => !open)}
           className={chipClass}
         >
-          Adresse eingeben
+          {l.enterAddress}
         </button>
       </div>
 
@@ -120,7 +123,7 @@ export function LocationBar({
       {addressOpen ? (
         <div className="mt-2">
           <label htmlFor="eat-address" className="sr-only">
-            Ihre Adresse oder PLZ
+            {l.addressLabel}
           </label>
           <input
             id="eat-address"
@@ -128,7 +131,7 @@ export function LocationBar({
             autoFocus
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Strasse, PLZ oder Ort"
+            placeholder={l.addressPlaceholder}
             autoComplete="off"
             className="min-h-12 w-full rounded-xl border border-black/20 bg-white px-4 text-base focus:outline-none focus:ring-2 focus:ring-[#c41e24]"
           />
@@ -139,7 +142,7 @@ export function LocationBar({
                   <button
                     type="button"
                     onClick={() => pick(suggestion)}
-                    className="min-h-11 w-full px-4 py-2 text-left text-sm hover:bg-gray-50"
+                    className="min-h-11 w-full px-4 py-2 text-start text-sm hover:bg-gray-50"
                   >
                     {suggestion.label}
                   </button>
@@ -147,7 +150,7 @@ export function LocationBar({
               ))}
             </ul>
           ) : debounced.length >= 3 && !isLoading ? (
-            <p className="mt-2 text-sm text-gray-600">Keine Adresse gefunden.</p>
+            <p className="mt-2 text-sm text-gray-600">{l.noAddress}</p>
           ) : null}
         </div>
       ) : null}

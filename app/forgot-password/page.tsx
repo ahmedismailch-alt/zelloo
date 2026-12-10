@@ -4,8 +4,12 @@ import { Logo } from "@/components/logo";
 import { useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
+import { forgotCopy } from "@/lib/i18n/auth-copy";
 
 export default function ForgotPasswordPage() {
+  const { lang } = useLang();
+  const t = forgotCopy[lang];
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -28,18 +32,22 @@ export default function ForgotPasswordPage() {
     setLoading(false);
 
     if (error) {
-      setError("Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.");
+      setError(t.error);
       return;
     }
 
-    setMessage(
-      "Falls ein Konto mit dieser E-Mail existiert, wurde ein Link zum Zurücksetzen des Passworts gesendet."
-    );
+    setMessage(t.sent);
   }
 
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center p-6">
+    <main
+      className="min-h-screen bg-black text-white flex items-center justify-center p-6"
+      dir={lang === "ar" ? "rtl" : "ltr"}
+    >
       <div className="w-full max-w-md">
+        <div className="flex justify-end mb-4" dir="ltr">
+          <LanguageSwitcher tone="dark" />
+        </div>
         <div className="mb-8">
           <h1>
             <Logo size="lg" />
@@ -48,17 +56,16 @@ export default function ForgotPasswordPage() {
         </div>
 
         <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-          <h2 className="text-2xl font-bold mb-2">Passwort vergessen?</h2>
+          <h2 className="text-2xl font-bold mb-2">{t.title}</h2>
 
           <p className="text-gray-400 mb-6">
-            Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link zum
-            Zurücksetzen Ihres Passworts.
+            {t.intro}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="email"
-              placeholder="E-Mail"
+              placeholder={t.email}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -71,7 +78,7 @@ export default function ForgotPasswordPage() {
               disabled={loading}
               className="w-full bg-orange-500 text-black font-bold p-3 rounded-lg disabled:opacity-50"
             >
-              {loading ? "Wird gesendet..." : "Link senden"}
+              {loading ? t.submitting : t.submit}
             </button>
           </form>
 
@@ -83,7 +90,7 @@ export default function ForgotPasswordPage() {
 
           <div className="border-t border-zinc-800 mt-6 pt-6 text-center">
             <Link href="/login" className="text-orange-500 font-bold">
-              Zurück zur Anmeldung
+              {t.back}
             </Link>
           </div>
         </div>

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Logo } from "@/components/logo";
-import { RestaurantList } from "@/components/seo/restaurant-list";
+import { DirectoryHeader } from "@/components/seo/directory-header";
+import { CategoryContent } from "@/components/seo/category-content";
 import { cuisineFromSlug } from "@/lib/cuisines";
 import { loadSeoRestaurants } from "@/lib/seo-directory";
 import { SITE_URL } from "@/lib/restaurant-location";
@@ -65,28 +64,9 @@ export default async function CuisineCityPage({ params }: Props) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="max-w-[720px] mx-auto px-5 py-4 flex justify-between items-center">
-        <Link href="/" aria-label="ZELLOO.CH">
-          <Logo size="md" label="ZELLOO.CH" />
-        </Link>
-      </header>
-
+      <DirectoryHeader />
       <main className="max-w-[720px] mx-auto px-5 pt-8 pb-16">
-        <Link
-          href={`/restaurants/${city}`}
-          className="text-sm font-semibold text-gray-500 hover:text-black"
-        >
-          Alle Restaurants in {cityName}
-        </Link>
-        <h1 className="text-[32px] md:text-[44px] font-black leading-[1.05] mt-3 text-balance">
-          {cuisine} in {cityName} online bestellen
-        </h1>
-        <p className="text-gray-600 text-base leading-relaxed mt-4 text-pretty">
-          {cuisine} in {cityName} direkt beim Restaurant bestellen – zur Abholung oder mit
-          Lieferung, ohne App und ohne Plattform-Kommission.
-        </p>
-
-        <RestaurantList restaurants={restaurants} />
+        <CategoryContent citySlug={city} cityName={cityName} cuisine={cuisine} restaurants={restaurants} />
       </main>
     </div>
   );
