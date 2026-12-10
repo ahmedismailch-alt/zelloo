@@ -6,6 +6,7 @@ import { useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
 import { signupCopy } from "@/lib/i18n/auth-copy";
+import { captureTrafficSource } from "@/lib/traffic-source";
 
 const inputClass =
   "w-full p-3 rounded-lg bg-black border border-zinc-600 text-base placeholder:text-zinc-400 focus:border-white focus:outline-none";
@@ -37,6 +38,8 @@ export default function SignupPage() {
     const referralCode =
       refParam && /^[A-Z0-9]{6,12}$/.test(refParam) ? refParam : null;
 
+    const traffic = captureTrafficSource();
+
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
@@ -47,6 +50,8 @@ export default function SignupPage() {
           venue_type: venueType,
           city: city.trim().replace(/\s+/g, " ").slice(0, 60),
           ...(referralCode ? { referral_code: referralCode } : {}),
+          signup_source: traffic.source,
+          ...(traffic.campaign ? { signup_campaign: traffic.campaign } : {}),
         },
         emailRedirectTo: `${window.location.origin}/dashboard`,
       },
