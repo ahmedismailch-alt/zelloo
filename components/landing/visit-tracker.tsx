@@ -5,6 +5,19 @@ import { usePathname } from "next/navigation";
 import { captureTrafficSource } from "@/lib/traffic-source";
 
 const SESSION_KEY = "zelloo_visit_sent";
+const OWNER_KEY = "zelloo_no_track";
+
+// Opening /?notrack=1 once marks this device as the owner's; /?notrack=0 undoes it.
+function isOwnerDevice() {
+  try {
+    const flag = new URLSearchParams(window.location.search).get("notrack");
+    if (flag === "1") window.localStorage.setItem(OWNER_KEY, "1");
+    if (flag === "0") window.localStorage.removeItem(OWNER_KEY);
+    return window.localStorage.getItem(OWNER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 export function VisitTracker() {
   const pathname = usePathname();
@@ -13,6 +26,7 @@ export function VisitTracker() {
     // Remember the ad source from whichever page the visitor lands on first.
     const traffic = captureTrafficSource();
     if (pathname !== "/") return;
+    if (isOwnerDevice()) return;
 
     try {
       if (window.sessionStorage.getItem(SESSION_KEY)) return;
