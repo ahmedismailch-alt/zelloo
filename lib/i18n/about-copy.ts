@@ -39,7 +39,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     cardAutoLabel: "Auto",
     cardAutoTitle: "Automatisch angenommen",
     cardAutoText: "Bestellungen werden automatisch angenommen, gemäss den Öffnungszeiten, die Ihr Restaurant festlegt.",
-    ctaRegister: "Jetzt registrieren - 15 Tage gratis",
+    ctaRegister: "15 Tage gratis testen",
     ctaPricing: "Preise ansehen",
   },
   fr: {
@@ -59,7 +59,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     cardAutoLabel: "Auto",
     cardAutoTitle: "Acceptées automatiquement",
     cardAutoText: "Les commandes sont acceptées automatiquement, selon les horaires d'ouverture définis par votre restaurant.",
-    ctaRegister: "S'inscrire maintenant - 15 jours gratuits",
+    ctaRegister: "Essayer 15 jours gratuitement",
     ctaPricing: "Voir les tarifs",
   },
   it: {
@@ -79,7 +79,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     cardAutoLabel: "Auto",
     cardAutoTitle: "Accettati automaticamente",
     cardAutoText: "Gli ordini vengono accettati automaticamente, secondo gli orari di apertura stabiliti dal vostro ristorante.",
-    ctaRegister: "Registrati ora - 15 giorni gratis",
+    ctaRegister: "Prova 15 giorni gratis",
     ctaPricing: "Vedi i prezzi",
   },
   en: {
@@ -99,7 +99,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     cardAutoLabel: "Auto",
     cardAutoTitle: "Accepted automatically",
     cardAutoText: "Orders are accepted automatically, according to the opening hours your restaurant sets.",
-    ctaRegister: "Sign up now - 15 days free",
+    ctaRegister: "Try free for 15 days",
     ctaPricing: "View pricing",
   },
   ar: {
@@ -119,7 +119,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     cardAutoLabel: "تلقائي",
     cardAutoTitle: "قبول تلقائي",
     cardAutoText: "تُقبل الطلبات تلقائياً وفق ساعات العمل التي يحددها مطعمكم.",
-    ctaRegister: "سجّلوا الآن - 15 يوماً مجاناً",
+    ctaRegister: "جرّب 15 يوم مجاناً",
     ctaPricing: "عرض الأسعار",
   },
   tr: {
@@ -139,7 +139,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     cardAutoLabel: "Oto",
     cardAutoTitle: "Otomatik kabul",
     cardAutoText: "Siparişler, restoranınızın belirlediği çalışma saatlerine göre otomatik kabul edilir.",
-    ctaRegister: "Hemen kaydol - 15 gün ücretsiz",
+    ctaRegister: "15 gün ücretsiz deneyin",
     ctaPricing: "Fiyatları gör",
   },
 }
