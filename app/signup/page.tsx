@@ -2,7 +2,8 @@
 
 import { Logo } from "@/components/logo";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackPixel } from "@/lib/meta-pixel";
 import { supabase } from "../../lib/supabase";
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
 import { signupCopy } from "@/lib/i18n/auth-copy";
@@ -24,6 +25,10 @@ export default function SignupPage() {
   const [message, setMessage] = useState("");
   const [created, setCreated] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    trackPixel("InitiateCheckout", { value: 39, currency: "CHF" });
+  }, []);
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
@@ -63,6 +68,7 @@ export default function SignupPage() {
       return;
     }
 
+    trackPixel("CompleteRegistration", { value: 39, currency: "CHF" });
     setCreated(true);
     setLoading(false);
   }

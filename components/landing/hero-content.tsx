@@ -175,7 +175,7 @@ export function HeroContent() {
         <p className="mt-5 text-base leading-relaxed text-gray-700 text-pretty sm:text-lg">{t.channels}</p>
 
         <div className="flex flex-wrap gap-3 mt-6">
-          <a href="/dashboard" data-cta className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
+          <a href="/signup" data-cta className="bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg min-h-11 flex items-center">
             {t.cta}
           </a>
           <a

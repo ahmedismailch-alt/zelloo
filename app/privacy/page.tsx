@@ -86,6 +86,11 @@ export default function PrivacyPage() {
                 WhatsApp-Nachrichten bei Bestellungen über WhatsApp.
               </li>
               <li>
+                <span className="font-semibold">Meta (Facebook / Instagram)</span> – Meta-Pixel auf unserer Website
+                zur Messung von Werbung. Dabei werden Seitenaufrufe und die Registrierung (ohne Name, E-Mail oder
+                andere Formulareingaben) an Meta übermittelt.
+              </li>
+              <li>
                 <span className="font-semibold">OpenAI</span> – Texterkennung bei Sprachbestellungen (Audio wird
                 ausschliesslich zur Transkription verarbeitet, nicht dauerhaft bei uns gespeichert).
               </li>
