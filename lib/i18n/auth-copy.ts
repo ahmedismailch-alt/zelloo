@@ -40,6 +40,9 @@ export type SignupCopy = {
   doneBefore: string
   doneAfter: string
   spam: string
+  existsText: string
+  existsLogin: string
+  existsForgot: string
 }
 
 export const loginCopy: Record<Lang, LoginCopy> = {
@@ -145,6 +148,9 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     doneBefore: "Wir haben Ihnen eine E-Mail an",
     doneAfter: "geschickt. Klicken Sie auf den Link in der E-Mail, um zu starten.",
     spam: "Keine E-Mail erhalten? Bitte prüfen Sie auch den Spam-Ordner.",
+    existsText: "Diese E-Mail-Adresse ist bereits registriert. Bitte melden Sie sich an oder setzen Sie Ihr Passwort zurück.",
+    existsLogin: "Anmelden",
+    existsForgot: "Passwort vergessen",
   },
   fr: {
     title: "Inscrire un établissement",
@@ -173,6 +179,9 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     doneBefore: "Nous vous avons envoyé un e-mail à",
     doneAfter: ". Cliquez sur le lien dans l'e-mail pour commencer.",
     spam: "Pas reçu d'e-mail ? Vérifiez aussi votre dossier spam.",
+    existsText: "Cette adresse e-mail est déjà enregistrée. Connectez-vous ou réinitialisez votre mot de passe.",
+    existsLogin: "Se connecter",
+    existsForgot: "Mot de passe oublié",
   },
   it: {
     title: "Registra la tua attività",
@@ -201,6 +210,9 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     doneBefore: "Ti abbiamo inviato un'e-mail a",
     doneAfter: ". Clicca sul link nell'e-mail per iniziare.",
     spam: "Non hai ricevuto l'e-mail? Controlla anche la cartella spam.",
+    existsText: "Questo indirizzo e-mail è già registrato. Accedi oppure reimposta la password.",
+    existsLogin: "Accedi",
+    existsForgot: "Password dimenticata",
   },
   en: {
     title: "Register your business",
@@ -229,6 +241,9 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     doneBefore: "We've sent an email to",
     doneAfter: ". Click the link in the email to get started.",
     spam: "No email received? Please also check your spam folder.",
+    existsText: "This email address is already registered. Please log in or reset your password.",
+    existsLogin: "Log in",
+    existsForgot: "Forgot password",
   },
   ar: {
     title: "تسجيل المنشأة",
@@ -257,6 +272,9 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     doneBefore: "أرسلنا رسالة إلى",
     doneAfter: ". اضغطوا على الرابط في الرسالة للبدء.",
     spam: "لم تصلكم رسالة؟ يرجى التحقق من مجلد البريد المزعج أيضاً.",
+    existsText: "هذا البريد الإلكتروني مسجّل مسبقاً. يرجى تسجيل الدخول أو إعادة تعيين كلمة المرور.",
+    existsLogin: "تسجيل الدخول",
+    existsForgot: "نسيت كلمة المرور",
   },
   tr: {
     title: "İşletmeyi kaydet",
@@ -285,6 +303,9 @@ export const signupCopy: Record<Lang, SignupCopy> = {
     doneBefore: "Şu adrese bir e-posta gönderdik:",
     doneAfter: ". Başlamak için e-postadaki bağlantıya tıklayın.",
     spam: "E-posta gelmedi mi? Lütfen spam klasörünü de kontrol edin.",
+    existsText: "Bu e-posta adresi zaten kayıtlı. Lütfen giriş yapın veya şifrenizi sıfırlayın.",
+    existsLogin: "Giriş yap",
+    existsForgot: "Şifremi unuttum",
   },
 }
 
