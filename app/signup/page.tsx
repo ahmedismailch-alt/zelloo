@@ -24,6 +24,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [created, setCreated] = useState(false);
+  const [exists, setExists] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function SignupPage() {
 
     setLoading(true);
     setMessage("");
+    setExists(false);
 
     const refParam = new URLSearchParams(window.location.search)
       .get("ref")
@@ -45,7 +47,7 @@ export default function SignupPage() {
 
     const traffic = captureTrafficSource();
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
@@ -64,6 +66,13 @@ export default function SignupPage() {
 
     if (error) {
       setMessage(error.message);
+      setLoading(false);
+      return;
+    }
+
+    // Supabase returns a fake success with no identities when the email is already registered
+    if (data.user && data.user.identities?.length === 0) {
+      setExists(true);
       setLoading(false);
       return;
     }
@@ -259,6 +268,31 @@ export default function SignupPage() {
                 >
                   {message}
                 </p>
+              )}
+
+              {exists && (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4"
+                >
+                  <p className="text-sm text-gray-200 leading-relaxed">
+                    {t.existsText}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center justify-center min-h-11 px-4 rounded-lg bg-[#c41e24] text-white text-sm font-semibold"
+                    >
+                      {t.existsLogin}
+                    </Link>
+                    <Link
+                      href="/forgot-password"
+                      className="inline-flex items-center justify-center min-h-11 px-4 rounded-lg border border-zinc-600 text-sm text-gray-200"
+                    >
+                      {t.existsForgot}
+                    </Link>
+                  </div>
+                </div>
               )}
             </>
           )}
