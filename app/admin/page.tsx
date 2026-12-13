@@ -667,7 +667,17 @@ export default function AdminPage() {
                         </button>
 
                         {isExpanded && (
-                          <RestaurantAdminPanel restaurant={restaurant} />
+                          <RestaurantAdminPanel
+                            restaurant={restaurant}
+                            onDeleted={() => {
+                              setRestaurants((current) =>
+                                current.filter(
+                                  (entry) => String(entry.id) !== restaurantId
+                                )
+                              );
+                              setExpandedId(null);
+                            }}
+                          />
                         )}
                       </li>
                     );
@@ -704,7 +714,13 @@ async function authedFetch(path: string, options: RequestInit = {}) {
   return body;
 }
 
-function RestaurantAdminPanel({ restaurant }: { restaurant: RestaurantRow }) {
+function RestaurantAdminPanel({
+  restaurant,
+  onDeleted,
+}: {
+  restaurant: RestaurantRow;
+  onDeleted: () => void;
+}) {
   const restaurantId = String(restaurant.id);
 
   const [stats, setStats] = useState<RestaurantStats | null>(null);
@@ -726,6 +742,11 @@ function RestaurantAdminPanel({ restaurant }: { restaurant: RestaurantRow }) {
   const [cancelling, setCancelling] = useState(false);
   const [cancelFeedback, setCancelFeedback] = useState("");
   const [confirmingCancel, setConfirmingCancel] = useState(false);
+
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [deleteFeedback, setDeleteFeedback] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -862,6 +883,27 @@ function RestaurantAdminPanel({ restaurant }: { restaurant: RestaurantRow }) {
       );
     } finally {
       setCancelling(false);
+    }
+  }
+
+  const deleteNameMatches =
+    deleteConfirmText.trim().toLowerCase() ===
+    String(restaurant.name ?? "").trim().toLowerCase();
+
+  async function handleDeleteAccount() {
+    setDeleting(true);
+    setDeleteFeedback("");
+
+    try {
+      await authedFetch(`/api/admin/restaurants/${restaurantId}`, {
+        method: "DELETE",
+      });
+      onDeleted();
+    } catch (err) {
+      setDeleteFeedback(
+        err instanceof Error ? err.message : "Fehler beim Löschen."
+      );
+      setDeleting(false);
     }
   }
 
@@ -1038,6 +1080,59 @@ function RestaurantAdminPanel({ restaurant }: { restaurant: RestaurantRow }) {
           )}
         </div>
       )}
+
+      <div>
+        <p className="text-xs font-bold text-gray-400 mb-2">Konto</p>
+        {!confirmingDelete ? (
+          <button
+            type="button"
+            onClick={() => setConfirmingDelete(true)}
+            className="bg-red-700 text-white rounded-xl px-4 py-3 text-sm font-bold min-h-11"
+          >
+            Konto löschen
+          </button>
+        ) : (
+          <div className="bg-red-950 border border-red-800 rounded-xl p-3 flex flex-col gap-3">
+            <p className="text-red-200 text-xs leading-relaxed">
+              {"Das Konto, alle Bestellungen, die Speisekarte und das Login werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden. Zur Bestätigung den Namen eingeben: "}
+              <span className="font-bold">{restaurant.name}</span>
+            </p>
+            <input
+              type="text"
+              value={deleteConfirmText}
+              onChange={(event) => setDeleteConfirmText(event.target.value)}
+              placeholder={String(restaurant.name ?? "")}
+              aria-label="Restaurantname zur Bestätigung"
+              className="w-full bg-zinc-900 border border-red-900 rounded-xl p-3 text-base text-white placeholder:text-gray-500"
+            />
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={deleting || !deleteNameMatches}
+                onClick={() => void handleDeleteAccount()}
+                className="bg-red-700 text-white rounded-xl px-4 py-3 text-sm font-bold disabled:opacity-50 min-h-11"
+              >
+                {deleting ? "Wird gelöscht..." : "Endgültig löschen"}
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => {
+                  setConfirmingDelete(false);
+                  setDeleteConfirmText("");
+                  setDeleteFeedback("");
+                }}
+                className="border border-zinc-700 rounded-xl px-4 py-3 text-sm font-bold min-h-11"
+              >
+                Abbrechen
+              </button>
+            </div>
+          </div>
+        )}
+        {deleteFeedback && (
+          <p className="text-xs text-red-300 mt-2">{deleteFeedback}</p>
+        )}
+      </div>
     </div>
   );
 }
