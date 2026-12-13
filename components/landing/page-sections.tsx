@@ -273,7 +273,7 @@ export function PageSections() {
               ))}
             </ul>
             <a
-              href="/dashboard"
+              href="/signup"
               data-cta
               className="inline-flex items-center bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg mt-6 min-h-11"
             >
@@ -333,7 +333,7 @@ export function PageSections() {
             ))}
           </ul>
           <a
-            href="/dashboard"
+            href="/signup"
             data-cta
             className="inline-flex items-center bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg mt-8 min-h-11"
           >
@@ -357,7 +357,7 @@ export function PageSections() {
           <h2 className="text-3xl md:text-4xl font-black text-balance">{p.finalCtaTitle}</h2>
           <p className="text-gray-500 mt-2">{p.finalCtaSubtitle}</p>
           <a
-            href="/dashboard"
+            href="/signup"
             data-cta
             className="inline-block bg-[#c41e24] text-white font-bold px-8 py-3 rounded-lg mt-6 min-h-11"
           >

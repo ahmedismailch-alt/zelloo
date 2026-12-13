@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { LangProvider } from "@/components/landing/lang-context";
 import { VisitTracker } from "@/components/landing/visit-tracker";
+import { MetaPixel } from "@/components/landing/meta-pixel";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -104,6 +105,7 @@ export default function RootLayout({
         <VisitTracker />
         <LangProvider>{children}</LangProvider>
         <Analytics />
+        <MetaPixel />
       </body>
     </html>
   );

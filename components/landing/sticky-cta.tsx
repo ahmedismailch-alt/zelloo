@@ -32,7 +32,7 @@ export function StickyCta() {
       aria-hidden={!visible}
     >
       <a
-        href="/dashboard"
+        href="/signup"
         tabIndex={visible ? 0 : -1}
         className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#c41e24] px-4 py-3 text-center font-bold text-white"
       >

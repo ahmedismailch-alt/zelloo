@@ -63,7 +63,7 @@ export function AboutContent() {
 
         <div className="mt-14 flex flex-col sm:flex-row gap-3">
           <a
-            href="/dashboard"
+            href="/signup"
             className="bg-[#c41e24] text-white font-bold px-8 py-3 min-h-11 rounded-lg text-center"
           >
             {t.ctaRegister}
