@@ -14,6 +14,8 @@ export type PricingCopy = {
   features: [string, string, string, string]
   subscribe: string
   backToDashboard: string
+  trialCta: string
+  backToHome: string
   planMonthly: string
   planYearly: string
 }
@@ -38,6 +40,8 @@ export const pricingCopy: Record<Lang, PricingCopy> = {
     ],
     subscribe: "Jetzt abonnieren",
     backToDashboard: "Zurück zum Dashboard",
+    trialCta: "15 Tage gratis testen",
+    backToHome: "Zur Startseite",
     planMonthly: "Monatlich",
     planYearly: "Jährlich",
   },
@@ -60,6 +64,8 @@ export const pricingCopy: Record<Lang, PricingCopy> = {
     ],
     subscribe: "S'abonner maintenant",
     backToDashboard: "Retour au tableau de bord",
+    trialCta: "Essayer 15 jours gratuitement",
+    backToHome: "Retour à l'accueil",
     planMonthly: "Mensuel",
     planYearly: "Annuel",
   },
@@ -82,6 +88,8 @@ export const pricingCopy: Record<Lang, PricingCopy> = {
     ],
     subscribe: "Abbonati ora",
     backToDashboard: "Torna alla dashboard",
+    trialCta: "Prova 15 giorni gratis",
+    backToHome: "Torna alla home",
     planMonthly: "Mensile",
     planYearly: "Annuale",
   },
@@ -104,6 +112,8 @@ export const pricingCopy: Record<Lang, PricingCopy> = {
     ],
     subscribe: "Subscribe now",
     backToDashboard: "Back to dashboard",
+    trialCta: "Try free for 15 days",
+    backToHome: "Back to home",
     planMonthly: "Monthly",
     planYearly: "Yearly",
   },
@@ -126,6 +136,8 @@ export const pricingCopy: Record<Lang, PricingCopy> = {
     ],
     subscribe: "اشتركوا الآن",
     backToDashboard: "العودة إلى لوحة التحكم",
+    trialCta: "جرّبوا 15 يوماً مجاناً",
+    backToHome: "العودة إلى الرئيسية",
     planMonthly: "شهري",
     planYearly: "سنوي",
   },
@@ -148,6 +160,8 @@ export const pricingCopy: Record<Lang, PricingCopy> = {
     ],
     subscribe: "Hemen abone ol",
     backToDashboard: "Panele geri dön",
+    trialCta: "15 gün ücretsiz dene",
+    backToHome: "Ana sayfaya dön",
     planMonthly: "Aylık",
     planYearly: "Yıllık",
   },

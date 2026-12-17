@@ -18,6 +18,8 @@ type DemoCopy = {
   restaurantText: string;
   cafe: string;
   cafeText: string;
+  cta: string;
+  ctaNote: string;
   back: string;
 };
 
@@ -29,6 +31,8 @@ const COPY: Record<DemoLang, DemoCopy> = {
     restaurantText: "Bestellung am Tisch, Abholung und Lieferung",
     cafe: "Café",
     cafeText: "Schnell bestellen, Bestellnummer und Abholung",
+    cta: "15 Tage gratis testen",
+    ctaNote: "Ohne Kreditkarte · danach CHF 39/Monat · 0% Kommission",
     back: "Zurück",
   },
   fr: {
@@ -38,6 +42,8 @@ const COPY: Record<DemoLang, DemoCopy> = {
     restaurantText: "Commande à table, à emporter et livraison",
     cafe: "Café",
     cafeText: "Commande rapide, numéro de commande et retrait",
+    cta: "Essayer 15 jours gratuitement",
+    ctaNote: "Sans carte de crédit · ensuite CHF 39/mois · 0% de commission",
     back: "Retour",
   },
   it: {
@@ -47,6 +53,8 @@ const COPY: Record<DemoLang, DemoCopy> = {
     restaurantText: "Ordine al tavolo, ritiro e consegna",
     cafe: "Caffè",
     cafeText: "Ordine rapido, numero d'ordine e ritiro",
+    cta: "Prova 15 giorni gratis",
+    ctaNote: "Senza carta di credito · poi CHF 39/mese · 0% di commissione",
     back: "Indietro",
   },
   en: {
@@ -56,6 +64,8 @@ const COPY: Record<DemoLang, DemoCopy> = {
     restaurantText: "Table ordering, pickup and delivery",
     cafe: "Café",
     cafeText: "Quick ordering, order number and pickup",
+    cta: "Try free for 15 days",
+    ctaNote: "No credit card · then CHF 39/month · 0% commission",
     back: "Back",
   },
   ar: {
@@ -65,6 +75,8 @@ const COPY: Record<DemoLang, DemoCopy> = {
     restaurantText: "طلب على الطاولة، استلام وتوصيل",
     cafe: "كافيه",
     cafeText: "طلب سريع، رقم طلب واستلام",
+    cta: "جرّب 15 يوماً مجاناً",
+    ctaNote: "بدون بطاقة · بعدها CHF 39 شهرياً · 0% عمولة",
     back: "رجوع",
   },
   tr: {
@@ -74,6 +86,8 @@ const COPY: Record<DemoLang, DemoCopy> = {
     restaurantText: "Masada sipariş, gel-al ve teslimat",
     cafe: "Kafe",
     cafeText: "Hızlı sipariş, sipariş numarası ve gel-al",
+    cta: "15 gün ücretsiz dene",
+    ctaNote: "Kredi kartı yok · sonra aylık CHF 39 · %0 komisyon",
     back: "Geri",
   },
 };
@@ -128,6 +142,16 @@ export function DemoChooser({ lang }: { lang: DemoLang }) {
               </span>
             </a>
           ))}
+        </div>
+
+        <div className="mt-8 flex flex-col items-center gap-2 text-center">
+          <Link
+            href="/signup"
+            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#c41e24] px-4 py-3 font-bold text-white"
+          >
+            {t.cta}
+          </Link>
+          <p className="text-xs text-gray-500">{t.ctaNote}</p>
         </div>
       </div>
 

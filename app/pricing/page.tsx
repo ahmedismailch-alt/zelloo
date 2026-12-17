@@ -2,7 +2,6 @@
 
 import { Logo } from "@/components/logo";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { PLANS } from "../../lib/products";
@@ -18,12 +17,11 @@ function formatMoney(cents: number) {
 }
 
 export default function PricingPage() {
-  const router = useRouter();
   const { lang } = useLang();
   const t = pricingCopy[lang];
   const dir = lang === "ar" ? "rtl" : "ltr";
 
-  const [checking, setChecking] = useState(true);
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -34,14 +32,7 @@ export default function PricingPage() {
         data: { user },
       } = await supabase.auth.getUser();
 
-      if (cancelled) return;
-
-      if (!user) {
-        router.replace("/login");
-        return;
-      }
-
-      setChecking(false);
+      if (!cancelled) setLoggedIn(Boolean(user));
     }
 
     void checkAuth();
@@ -49,15 +40,7 @@ export default function PricingPage() {
     return () => {
       cancelled = true;
     };
-  }, [router]);
-
-  if (checking) {
-    return (
-      <main className="min-h-screen bg-black text-white flex items-center justify-center">
-        <p className="text-gray-400">{t.loading}</p>
-      </main>
-    );
-  }
+  }, []);
 
   const planName = (interval: "month" | "year") =>
     interval === "year" ? t.planYearly : t.planMonthly;
@@ -151,25 +134,39 @@ export default function PricingPage() {
                   ))}
                 </ul>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedPlanId(plan.id)}
-                  className={`w-full min-h-12 rounded-xl font-bold px-4 py-3 mt-6 ${
-                    isYearly
-                      ? "bg-orange-500 text-black"
-                      : "bg-white text-black"
-                  }`}
-                >
-                  {t.subscribe}
-                </button>
+                {loggedIn === false ? (
+                  <Link
+                    href="/signup"
+                    className={`flex items-center justify-center w-full min-h-12 rounded-xl font-bold px-4 py-3 mt-6 ${
+                      isYearly
+                        ? "bg-orange-500 text-black"
+                        : "bg-white text-black"
+                    }`}
+                  >
+                    {t.trialCta}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={loggedIn === null}
+                    onClick={() => setSelectedPlanId(plan.id)}
+                    className={`w-full min-h-12 rounded-xl font-bold px-4 py-3 mt-6 disabled:opacity-60 ${
+                      isYearly
+                        ? "bg-orange-500 text-black"
+                        : "bg-white text-black"
+                    }`}
+                  >
+                    {loggedIn === null ? t.loading : t.subscribe}
+                  </button>
+                )}
               </div>
             );
           })}
         </div>
 
         <p className="text-center text-sm text-gray-500 mt-8">
-          <Link href="/dashboard" className="underline">
-            {t.backToDashboard}
+          <Link href={loggedIn ? "/dashboard" : "/"} className="underline">
+            {loggedIn ? t.backToDashboard : t.backToHome}
           </Link>
         </p>
       </div>

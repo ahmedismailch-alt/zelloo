@@ -15,7 +15,7 @@ import { LANG_STORAGE_KEY, readSavedLang } from "../../lib/order-i18n"
 export type Lang = "de" | "fr" | "it" | "en" | "ar" | "tr"
 
 export const LANGUAGES: { code: Lang; label: string; flag: string }[] = [
-  { code: "de", label: "Deutsch", flag: "🇩🇪" },
+  { code: "de", label: "Deutsch", flag: "🇨🇭" },
   { code: "fr", label: "Français", flag: "🇫🇷" },
   { code: "it", label: "Italiano", flag: "🇮🇹" },
   { code: "en", label: "English", flag: "🇬🇧" },
