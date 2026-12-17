@@ -124,7 +124,7 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   de: {
     title: "Betrieb registrieren",
     intro: "Erstellen Sie Ihr Zelloo-Konto.",
-    trial: "15 Tage gratis · Ohne Kreditkarte · Jederzeit kündbar",
+    trial: "15 Tage gratis · Ohne Kreditkarte · Danach CHF 39/Monat · Jederzeit kündbar",
     name: "Name des Betriebs",
     typeLabel: "Art des Betriebs",
     restaurant: "Restaurant",
@@ -155,7 +155,7 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   fr: {
     title: "Inscrire un établissement",
     intro: "Créez votre compte Zelloo.",
-    trial: "15 jours gratuits · Sans carte de crédit · Annulable à tout moment",
+    trial: "15 jours gratuits · Sans carte de crédit · Ensuite CHF 39/mois · Annulable à tout moment",
     name: "Nom de l'établissement",
     typeLabel: "Type d'établissement",
     restaurant: "Restaurant",
@@ -186,7 +186,7 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   it: {
     title: "Registra la tua attività",
     intro: "Crea il tuo account Zelloo.",
-    trial: "15 giorni gratis · Senza carta di credito · Disdici quando vuoi",
+    trial: "15 giorni gratis · Senza carta di credito · Poi CHF 39/mese · Disdici quando vuoi",
     name: "Nome dell'attività",
     typeLabel: "Tipo di attività",
     restaurant: "Ristorante",
@@ -217,7 +217,7 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   en: {
     title: "Register your business",
     intro: "Create your Zelloo account.",
-    trial: "15 days free · No credit card · Cancel anytime",
+    trial: "15 days free · No credit card · Then CHF 39/month · Cancel anytime",
     name: "Business name",
     typeLabel: "Type of business",
     restaurant: "Restaurant",
@@ -248,7 +248,7 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   ar: {
     title: "تسجيل المنشأة",
     intro: "أنشئوا حسابكم في Zelloo.",
-    trial: "15 يوماً مجاناً · بدون بطاقة ائتمان · إلغاء في أي وقت",
+    trial: "15 يوماً مجاناً · بدون بطاقة ائتمان · بعدها CHF 39 شهرياً · إلغاء في أي وقت",
     name: "اسم المنشأة",
     typeLabel: "نوع المنشأة",
     restaurant: "مطعم",
@@ -279,7 +279,7 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   tr: {
     title: "İşletmeyi kaydet",
     intro: "Zelloo hesabınızı oluşturun.",
-    trial: "15 gün ücretsiz · Kredi kartı yok · İstediğiniz zaman iptal",
+    trial: "15 gün ücretsiz · Kredi kartı yok · Sonra aylık CHF 39 · İstediğiniz zaman iptal",
     name: "İşletme adı",
     typeLabel: "İşletme türü",
     restaurant: "Restoran",

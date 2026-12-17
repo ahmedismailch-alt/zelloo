@@ -3,9 +3,9 @@
 export const COMPANY = {
   legalName: "",
   ownerName: "",
-  street: "",
-  postalCodeCity: "",
-  canton: "",
+  street: "Kirchplatz 9",
+  postalCodeCity: "8853 Lachen",
+  canton: "Schwyz (SZ)",
   uid: "",
   vatNumber: "",
   email: "info@zelloo.ch",

@@ -294,6 +294,15 @@ export default function SignupPage() {
                   </div>
                 </div>
               )}
+
+              <p className="mt-6 text-center text-sm text-gray-400">
+                <a
+                  href="mailto:info@zelloo.ch"
+                  className="underline underline-offset-4"
+                >
+                  info@zelloo.ch
+                </a>
+              </p>
             </>
           )}
 
