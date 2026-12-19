@@ -17,9 +17,7 @@ export default function SignupPage() {
   const t = signupCopy[lang];
 
   const [restaurantName, setRestaurantName] = useState("");
-  const [restaurantUrl, setRestaurantUrl] = useState("");
-  const [venueType, setVenueType] = useState("restaurant");
-  const [city, setCity] = useState("");
+  const [accepted, setAccepted] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -53,9 +51,9 @@ export default function SignupPage() {
       options: {
         data: {
           restaurant_name: restaurantName.trim(),
-          restaurant_url: restaurantUrl.trim(),
-          venue_type: venueType,
-          city: city.trim().replace(/\s+/g, " ").slice(0, 60),
+          restaurant_url: "",
+          venue_type: "restaurant",
+          city: "",
           ...(referralCode ? { referral_code: referralCode } : {}),
           signup_source: traffic.source,
           ...(traffic.campaign ? { signup_campaign: traffic.campaign } : {}),
@@ -131,6 +129,10 @@ export default function SignupPage() {
                 {t.intro}
               </p>
 
+              <p className="text-sm font-semibold text-white mb-1">
+                {t.quick}
+              </p>
+
               <p className="text-sm font-medium text-green-400 mb-6">
                 {t.trial}
               </p>
@@ -151,55 +153,6 @@ export default function SignupPage() {
                   required
                   className={inputClass}
                 />
-
-                <label className="block">
-                  <span className="block text-sm text-gray-400 mb-2">
-                    {t.typeLabel}
-                  </span>
-                  <select
-                    value={venueType}
-                    onChange={(e) => setVenueType(e.target.value)}
-                    className={inputClass}
-                  >
-                    <option value="restaurant">{t.restaurant}</option>
-                    <option value="cafe">{t.cafe}</option>
-                    <option value="shisha_bar">{t.shisha}</option>
-                  </select>
-                </label>
-
-                <div>
-                  <input
-                    type="text"
-                    placeholder={t.cityPlaceholder}
-                    aria-label={t.cityLabel}
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    required
-                    maxLength={60}
-                    autoComplete="address-level2"
-                    className={inputClass}
-                  />
-                  <p className="text-xs text-gray-400 mt-2">
-                    {t.cityHint}
-                  </p>
-                </div>
-
-                <div>
-                  <input
-                    type="url"
-                    placeholder={t.urlLabel}
-                    aria-label={t.urlLabel}
-                    value={restaurantUrl}
-                    onChange={(e) =>
-                      setRestaurantUrl(e.target.value)
-                    }
-                    className={inputClass}
-                  />
-
-                  <p className="text-xs text-gray-400 mt-2">
-                    {t.urlHint}
-                  </p>
-                </div>
 
                 <input
                   type="email"
@@ -233,23 +186,36 @@ export default function SignupPage() {
                   </p>
                 </div>
 
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  {t.legalBefore}{" "}
-                  <Link
-                    href="/terms"
-                    className="underline text-gray-200"
+                <div className="flex items-start gap-3">
+                  <input
+                    id="accept-terms"
+                    type="checkbox"
+                    checked={accepted}
+                    onChange={(e) => setAccepted(e.target.checked)}
+                    required
+                    className="mt-0.5 size-5 shrink-0 accent-[#c41e24]"
+                  />
+                  <label
+                    htmlFor="accept-terms"
+                    className="text-xs text-gray-400 leading-relaxed"
                   >
-                    {t.terms}
-                  </Link>{" "}
-                  {t.legalMiddle}{" "}
-                  <Link
-                    href="/privacy"
-                    className="underline text-gray-200"
-                  >
-                    {t.privacy}
-                  </Link>
-                  .
-                </p>
+                    {t.legalBefore}{" "}
+                    <Link
+                      href="/terms"
+                      className="underline text-gray-200"
+                    >
+                      {t.terms}
+                    </Link>{" "}
+                    {t.legalMiddle}{" "}
+                    <Link
+                      href="/privacy"
+                      className="underline text-gray-200"
+                    >
+                      {t.privacy}
+                    </Link>
+                    .
+                  </label>
+                </div>
 
                 <button
                   type="submit"
@@ -294,6 +260,17 @@ export default function SignupPage() {
                   </div>
                 </div>
               )}
+
+              <div className="mt-6 border-t border-zinc-800 pt-5">
+                <p className="text-sm font-semibold text-white mb-3">
+                  {t.nextTitle}
+                </p>
+                <ol className="space-y-2 list-decimal ps-5 text-sm text-gray-300">
+                  {t.next.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
 
               <p className="mt-6 text-center text-sm text-gray-400">
                 <a

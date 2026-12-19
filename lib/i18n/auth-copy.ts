@@ -17,6 +17,9 @@ export type SignupCopy = {
   title: string
   intro: string
   trial: string
+  quick: string
+  nextTitle: string
+  next: string[]
   name: string
   typeLabel: string
   restaurant: string
@@ -124,7 +127,14 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   de: {
     title: "Betrieb registrieren",
     intro: "Erstellen Sie Ihr Zelloo-Konto.",
-    trial: "15 Tage gratis · Ohne Kreditkarte · Danach CHF 39/Monat · Jederzeit kündbar",
+    trial: "15 Tage gratis · Ohne Kreditkarte · Danach CHF 39/Monat (ohne MWST) · Jederzeit kündbar",
+    quick: "In ca. 10 Minuten startklar",
+    nextTitle: "Nach der Registrierung",
+    next: [
+      "E-Mail bestätigen und anmelden",
+      "Speisekarte als Foto oder PDF hochladen, die KI liest sie aus",
+      "QR-Codes ausdrucken und die ersten Bestellungen erhalten",
+    ],
     name: "Name des Betriebs",
     typeLabel: "Art des Betriebs",
     restaurant: "Restaurant",
@@ -155,7 +165,14 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   fr: {
     title: "Inscrire un établissement",
     intro: "Créez votre compte Zelloo.",
-    trial: "15 jours gratuits · Sans carte de crédit · Ensuite CHF 39/mois · Annulable à tout moment",
+    trial: "15 jours gratuits · Sans carte de crédit · Ensuite CHF 39/mois (sans TVA) · Annulable à tout moment",
+    quick: "Prêt en environ 10 minutes",
+    nextTitle: "Après l'inscription",
+    next: [
+      "Confirmer l'e-mail et se connecter",
+      "Téléverser la carte en photo ou PDF, l'IA la lit",
+      "Imprimer les codes QR et recevoir les premières commandes",
+    ],
     name: "Nom de l'établissement",
     typeLabel: "Type d'établissement",
     restaurant: "Restaurant",
@@ -186,7 +203,14 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   it: {
     title: "Registra la tua attività",
     intro: "Crea il tuo account Zelloo.",
-    trial: "15 giorni gratis · Senza carta di credito · Poi CHF 39/mese · Disdici quando vuoi",
+    trial: "15 giorni gratis · Senza carta di credito · Poi CHF 39/mese (senza IVA) · Disdici quando vuoi",
+    quick: "Pronto in circa 10 minuti",
+    nextTitle: "Dopo la registrazione",
+    next: [
+      "Conferma l'e-mail e accedi",
+      "Carica il menu come foto o PDF, l'IA lo legge",
+      "Stampa i codici QR e ricevi i primi ordini",
+    ],
     name: "Nome dell'attività",
     typeLabel: "Tipo di attività",
     restaurant: "Ristorante",
@@ -217,7 +241,14 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   en: {
     title: "Register your business",
     intro: "Create your Zelloo account.",
-    trial: "15 days free · No credit card · Then CHF 39/month · Cancel anytime",
+    trial: "15 days free · No credit card · Then CHF 39/month (excl. VAT) · Cancel anytime",
+    quick: "Ready in about 10 minutes",
+    nextTitle: "After you register",
+    next: [
+      "Confirm your email and sign in",
+      "Upload your menu as a photo or PDF, the AI reads it",
+      "Print the QR codes and receive your first orders",
+    ],
     name: "Business name",
     typeLabel: "Type of business",
     restaurant: "Restaurant",
@@ -248,7 +279,14 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   ar: {
     title: "تسجيل المنشأة",
     intro: "أنشئوا حسابكم في Zelloo.",
-    trial: "15 يوماً مجاناً · بدون بطاقة ائتمان · بعدها CHF 39 شهرياً · إلغاء في أي وقت",
+    trial: "15 يوماً مجاناً · بدون بطاقة ائتمان · بعدها CHF 39 شهرياً (بدون MWST) · إلغاء في أي وقت",
+    quick: "جاهز خلال حوالي 10 دقائق",
+    nextTitle: "بعد التسجيل",
+    next: [
+      "أكّدوا البريد الإلكتروني وسجّلوا الدخول",
+      "ارفعوا قائمة الطعام كصورة أو PDF والذكاء الاصطناعي يقرأها",
+      "اطبعوا أكواد QR واستقبلوا أول الطلبات",
+    ],
     name: "اسم المنشأة",
     typeLabel: "نوع المنشأة",
     restaurant: "مطعم",
@@ -279,7 +317,14 @@ export const signupCopy: Record<Lang, SignupCopy> = {
   tr: {
     title: "İşletmeyi kaydet",
     intro: "Zelloo hesabınızı oluşturun.",
-    trial: "15 gün ücretsiz · Kredi kartı yok · Sonra aylık CHF 39 · İstediğiniz zaman iptal",
+    trial: "15 gün ücretsiz · Kredi kartı yok · Sonra aylık CHF 39 (KDV hariç) · İstediğiniz zaman iptal",
+    quick: "Yaklaşık 10 dakikada hazır",
+    nextTitle: "Kayıttan sonra",
+    next: [
+      "E-postayı onaylayın ve giriş yapın",
+      "Menüyü fotoğraf veya PDF olarak yükleyin, yapay zeka okur",
+      "QR kodlarını yazdırın ve ilk siparişlerinizi alın",
+    ],
     name: "İşletme adı",
     typeLabel: "İşletme türü",
     restaurant: "Restoran",

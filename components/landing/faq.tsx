@@ -26,7 +26,7 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       },
       {
         q: "Gibt es Gebühren pro Bestellung?",
-        a: "Nein. Ein fixer Monatspreis, keine Kommission pro Bestellung.",
+        a: "Nein. Ein fixer Monatspreis von CHF 39, ohne MWST (nicht MWST-pflichtig), keine Kommission pro Bestellung. Gäste bezahlen bei Abholung oder Lieferung direkt bei Ihnen; Zelloo wickelt keine Gästezahlungen ab. TWINT und Karte gelten nur für die Zahlung des Abos.",
       },
       {
         q: "Brauche ich spezielle Geräte?",
@@ -67,7 +67,7 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       },
       {
         q: "Y a-t-il des frais par commande ?",
-        a: "Non. Un prix mensuel fixe, sans commission par commande.",
+        a: "Non. Un prix mensuel fixe de CHF 39, sans TVA (non assujetti à la TVA), sans commission par commande. Les clients paient directement chez vous au retrait ou à la livraison ; Zelloo ne traite aucun paiement de clients. TWINT et carte ne servent qu'au paiement de l'abonnement.",
       },
       {
         q: "Ai-je besoin d'appareils spéciaux ?",
@@ -108,7 +108,7 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       },
       {
         q: "Ci sono costi per ogni ordine?",
-        a: "No. Un prezzo mensile fisso, nessuna commissione per ordine.",
+        a: "No. Un prezzo mensile fisso di CHF 39, senza IVA (non soggetto a IVA), nessuna commissione per ordine. Gli ospiti pagano direttamente da te al ritiro o alla consegna; Zelloo non gestisce i pagamenti degli ospiti. TWINT e carta valgono solo per il pagamento dell'abbonamento.",
       },
       {
         q: "Servono dispositivi speciali?",
@@ -149,7 +149,7 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       },
       {
         q: "Are there fees per order?",
-        a: "No. One fixed monthly price, no commission per order.",
+        a: "No. One fixed monthly price of CHF 39, without VAT (not VAT-registered), no commission per order. Guests pay you directly on pickup or delivery; Zelloo does not process guest payments. TWINT and card apply only to paying the subscription.",
       },
       {
         q: "Do I need special equipment?",
@@ -190,7 +190,7 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       },
       {
         q: "في رسوم على كل طلب؟",
-        a: "لا. سعر شهري ثابت، بدون عمولة على كل طلب.",
+        a: "لا. سعر شهري ثابت 39 فرنك، بدون MWST (غير خاضع للضريبة)، وبدون عمولة على كل طلب. الضيف يدفع عندك مباشرة عند الاستلام أو التوصيل، وZelloo لا تتعامل مع مدفوعات الضيوف. TWINT والبطاقة فقط لدفع الاشتراك.",
       },
       {
         q: "بحتاج أجهزة خاصة؟",
@@ -231,7 +231,7 @@ const faqCopy: Record<Lang, { title: string; items: Entry[] }> = {
       },
       {
         q: "Sipariş başına ücret var mı?",
-        a: "Hayır. Sabit aylık ücret, sipariş başına komisyon yok.",
+        a: "Hayır. Aylık sabit CHF 39, KDV hariç (KDV mükellefi değil), sipariş başına komisyon yok. Misafirler teslim alırken veya teslimatta doğrudan size öder; Zelloo misafir ödemelerini işlemez. TWINT ve kart yalnızca abonelik ödemesi içindir.",
       },
       {
         q: "Özel cihaz gerekir mi?",

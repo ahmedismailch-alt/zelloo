@@ -23,7 +23,7 @@ export function trialReminderEmail({ restaurantName, kind, daysLeft }: TrialEmai
       ? `Ihre 15 Tage gratis bei Zelloo für ${name} laufen bald ab. Damit Ihre Gäste weiterhin bestellen können, wählen Sie jetzt Ihr Abo.`
       : `Die Testphase für ${name} ist abgelaufen. Mit einem Abo können Ihre Gäste sofort wieder bestellen. Ihr Menü und Ihre Einstellungen bleiben erhalten.`;
 
-  const points = ["0% Kommission auf jede Bestellung", "CHF 39 pro Monat, monatlich kündbar", "Bezahlung per Karte oder TWINT"];
+  const points = ["0% Kommission auf jede Bestellung", "CHF 39 pro Monat, monatlich kündbar", "Abo-Zahlung per Karte oder TWINT"];
 
   const subject = `${headline} – Zelloo`;
 
