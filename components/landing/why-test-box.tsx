@@ -11,7 +11,7 @@ const whyCopy: Record<Lang, { title: string; reasons: [Reason, Reason, Reason] }
       { lead: "Kein Risiko:", text: "15 Tage kostenlos testen, ohne Kreditkarte und ohne Vertragsbindung." },
       {
         lead: "Schweizer Standards:",
-        text: "Preise in CHF, TWINT & Karte sowie automatische MWST-Übersicht (8.1 % und 2.6 %).",
+        text: "Preise in CHF, Abo-Zahlung per TWINT oder Karte sowie automatische MWST-Übersicht (8.1 % und 2.6 %).",
       },
       {
         lead: "Sofort einsatzbereit:",
@@ -25,7 +25,7 @@ const whyCopy: Record<Lang, { title: string; reasons: [Reason, Reason, Reason] }
       { lead: "Aucun risque :", text: "15 jours d'essai gratuit, sans carte de crédit et sans engagement." },
       {
         lead: "Standards suisses :",
-        text: "Prix en CHF, TWINT et carte, ainsi qu'un aperçu automatique de la TVA (8.1 % et 2.6 %).",
+        text: "Prix en CHF, abonnement payable par TWINT ou carte, ainsi qu'un aperçu automatique de la TVA (8.1 % et 2.6 %).",
       },
       {
         lead: "Prêt tout de suite :",
@@ -39,7 +39,7 @@ const whyCopy: Record<Lang, { title: string; reasons: [Reason, Reason, Reason] }
       { lead: "Nessun rischio:", text: "15 giorni di prova gratuita, senza carta di credito e senza vincoli." },
       {
         lead: "Standard svizzeri:",
-        text: "Prezzi in CHF, TWINT e carta, con riepilogo automatico dell'IVA (8.1 % e 2.6 %).",
+        text: "Prezzi in CHF, abbonamento pagabile con TWINT o carta, con riepilogo automatico dell'IVA (8.1 % e 2.6 %).",
       },
       {
         lead: "Subito operativo:",
@@ -53,7 +53,7 @@ const whyCopy: Record<Lang, { title: string; reasons: [Reason, Reason, Reason] }
       { lead: "No risk:", text: "Try it free for 15 days, no credit card and no contract." },
       {
         lead: "Swiss standards:",
-        text: "Prices in CHF, TWINT & card, plus an automatic VAT overview (8.1% and 2.6%).",
+        text: "Prices in CHF, subscription payable by TWINT or card, plus an automatic VAT overview (8.1% and 2.6%).",
       },
       {
         lead: "Ready right away:",
@@ -67,7 +67,7 @@ const whyCopy: Record<Lang, { title: string; reasons: [Reason, Reason, Reason] }
       { lead: "بدون مخاطرة:", text: "15 يوماً تجريبياً مجانياً، بدون بطاقة ائتمان وبدون عقد." },
       {
         lead: "معايير سويسرية:",
-        text: "الأسعار بالفرنك السويسري، TWINT والبطاقة، مع ملخص ضريبة القيمة المضافة تلقائياً (8.1% و2.6%).",
+        text: "الأسعار بالفرنك السويسري، والاشتراك يُدفع بـ TWINT أو البطاقة، مع ملخص ضريبة القيمة المضافة تلقائياً (8.1% و2.6%).",
       },
       {
         lead: "جاهز فوراً:",
@@ -81,7 +81,7 @@ const whyCopy: Record<Lang, { title: string; reasons: [Reason, Reason, Reason] }
       { lead: "Risk yok:", text: "15 gün ücretsiz deneme, kredi kartı ve sözleşme gerekmez." },
       {
         lead: "İsviçre standartları:",
-        text: "CHF fiyatları, TWINT ve kart ödemesi, ayrıca otomatik KDV özeti (%8.1 ve %2.6).",
+        text: "CHF fiyatları, abonelik TWINT veya kartla ödenir, ayrıca otomatik KDV özeti (%8.1 ve %2.6).",
       },
       {
         lead: "Hemen kullanıma hazır:",
