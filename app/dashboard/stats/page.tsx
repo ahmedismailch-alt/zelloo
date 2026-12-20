@@ -10,6 +10,7 @@ import { DashboardShell } from "../../../components/dashboard/dashboard-shell";
 import { DayClosing } from "../../../components/dashboard/day-closing";
 import { CsvExport } from "../../../components/dashboard/csv-export";
 import { RatingsCard } from "../../../components/dashboard/ratings-card";
+import { TableFeedbackCard } from "../../../components/dashboard/table-feedback-card";
 import {
   computeStats,
   formatChf,
@@ -189,6 +190,7 @@ export default function StatsPage() {
         />
         <CsvExport restaurantId={restaurant.id} />
         <RatingsCard restaurantId={restaurant.id} />
+        <TableFeedbackCard restaurantId={restaurant.id} />
 
         <div className="print:hidden">
         <div className="grid grid-cols-4 gap-2 mt-5" role="group" aria-label="Zeitraum">

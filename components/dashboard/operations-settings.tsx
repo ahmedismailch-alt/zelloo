@@ -12,6 +12,13 @@ import {
   WAIT_MINUTES_OPTIONS,
   type OpeningHours,
 } from "../../lib/restaurant-settings";
+import { DEFAULT_TABLE_ACTIONS, type TableActionSettings } from "../../lib/table-actions";
+
+const TABLE_ACTION_TOGGLES: { key: keyof TableActionSettings; label: string }[] = [
+  { key: "service", label: "Service rufen" },
+  { key: "bill", label: "Rechnung" },
+  { key: "feedback", label: "Zufriedenheit" },
+];
 
 function centsToInput(cents: unknown) {
   const value = Number(cents);
@@ -34,6 +41,8 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
   const [reservationsAvailable, setReservationsAvailable] = useState(false);
   const [tipsAvailable, setTipsAvailable] = useState(false);
   const [tipsEnabled, setTipsEnabled] = useState(false);
+  const [tableActionsAvailable, setTableActionsAvailable] = useState(false);
+  const [tableActions, setTableActions] = useState<TableActionSettings>(DEFAULT_TABLE_ACTIONS);
   const [waitAvailable, setWaitAvailable] = useState(false);
   const [waitMinutes, setWaitMinutes] = useState("");
   const [areaAvailable, setAreaAvailable] = useState(false);
@@ -86,6 +95,20 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
       if (!cancelled && !tipsError && tipsData) {
         setTipsAvailable(true);
         setTipsEnabled(tipsData.tips_enabled === true);
+      }
+
+      const { data: actionData, error: actionError } = await supabase
+        .from("restaurants")
+        .select("table_service_enabled, table_bill_enabled, table_feedback_enabled")
+        .eq("id", restaurantId)
+        .maybeSingle();
+      if (!cancelled && !actionError && actionData) {
+        setTableActionsAvailable(true);
+        setTableActions({
+          service: actionData.table_service_enabled !== false,
+          bill: actionData.table_bill_enabled !== false,
+          feedback: actionData.table_feedback_enabled !== false,
+        });
       }
 
       const { data: areaData, error: areaError } = await supabase
@@ -160,6 +183,17 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
       const result = await supabase
         .from("restaurants")
         .update({ tips_enabled: tipsEnabled })
+        .eq("id", restaurantId);
+      reservationSaveError = result.error;
+    }
+    if (!updateError && !reservationSaveError && tableActionsAvailable) {
+      const result = await supabase
+        .from("restaurants")
+        .update({
+          table_service_enabled: tableActions.service,
+          table_bill_enabled: tableActions.bill,
+          table_feedback_enabled: tableActions.feedback,
+        })
         .eq("id", restaurantId);
       reservationSaveError = result.error;
     }
@@ -263,6 +297,43 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
               />
             </button>
           </div>
+        </section>
+      )}
+
+      {tableActionsAvailable && (
+        <section className="flex flex-col gap-3" aria-labelledby="table-actions-title">
+          <div>
+            <h2 id="table-actions-title" className="text-base font-bold">
+              Am Tisch
+            </h2>
+            <p className="text-xs text-gray-500">
+              Diese Buttons sehen Gäste, die den QR-Code am Tisch scannen.
+            </p>
+          </div>
+          {TABLE_ACTION_TOGGLES.map(({ key, label }) => (
+            <div key={key} className="flex items-center justify-between gap-3">
+              <span className="text-sm font-medium">{label}</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={tableActions[key]}
+                aria-label={`${label} aktivieren`}
+                onClick={() => {
+                  setTableActions((current) => ({ ...current, [key]: !current[key] }));
+                  setSaved(false);
+                }}
+                className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+                  tableActions[key] ? "bg-orange-500" : "bg-gray-300"
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 size-6 rounded-full bg-white transition-all ${
+                    tableActions[key] ? "left-[1.4rem]" : "left-0.5"
+                  }`}
+                />
+              </button>
+            </div>
+          ))}
         </section>
       )}
 

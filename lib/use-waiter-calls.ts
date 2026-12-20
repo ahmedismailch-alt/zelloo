@@ -3,7 +3,13 @@
 import useSWR from "swr";
 import { supabase } from "@/lib/supabase";
 
-export type WaiterCall = { id: string; table: string; createdAt: string };
+export type WaiterCall = {
+  id: string;
+  table: string;
+  createdAt: string;
+  kind?: "service" | "bill";
+  detail?: string | null;
+};
 
 const POLL_MS = 8000;
 

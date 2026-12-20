@@ -263,6 +263,7 @@ export default async function RestaurantOrderPage({
       popularItemNames={popularItemNames}
       waitMinutes={settings.waitMinutes}
       tipsEnabled={settings.tipsEnabled}
+      tableActions={settings.tableActions}
       rating={
         ratingAverage !== null && ratingSummary
           ? { average: ratingAverage, count: ratingSummary.count }
