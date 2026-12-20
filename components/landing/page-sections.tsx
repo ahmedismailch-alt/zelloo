@@ -7,6 +7,7 @@ import { ComparisonTable } from "./comparison-table"
 import { Faq } from "./faq"
 import { FeaturesGrid } from "./features-grid"
 import { conversionCopy, googleCopy, heroCopy, mwstCopy, pageCopy, reservationCopy, useLang } from "./language-switcher"
+import { CookieSettingsButton } from "./legal-footer"
 import { navCopy } from "./site-nav"
 import { SavingsCalculator } from "./savings-calculator"
 import { SetupChecklist } from "./setup-checklist"
@@ -399,6 +400,7 @@ export function PageSections() {
               <a href="/impressum" className="hover:text-black">
                 Impressum
               </a>
+              <CookieSettingsButton className="hover:text-black" />
             </nav>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm text-gray-500 border-t border-black/5 pt-5">

@@ -14,11 +14,23 @@ const legalCopy: Record<Lang, { imprint: string; privacy: string; terms: string;
 
 const linkClass = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
 
+export function CookieSettingsButton({ className = linkClass }: { className?: string }) {
+  const { lang } = useLang()
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
+  const hasPixel = Boolean(pixelId && /^\d{8,20}$/.test(pixelId))
+
+  if (!hasPixel) return null
+
+  return (
+    <button type="button" onClick={resetConsent} className={className}>
+      {legalCopy[lang].cookies}
+    </button>
+  )
+}
+
 export function LegalFooter() {
   const { lang } = useLang()
   const t = legalCopy[lang]
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
-  const hasPixel = Boolean(pixelId && /^\d{8,20}$/.test(pixelId))
 
   return (
     <footer
@@ -35,11 +47,8 @@ export function LegalFooter() {
         <a href="/terms" className={linkClass}>
           {t.terms}
         </a>
-        {hasPixel && (
-          <button type="button" onClick={resetConsent} className={linkClass}>
-            {t.cookies}
-          </button>
-        )}
+        <CookieSettingsButton />
+
         <a href="mailto:info@zelloo.ch" className={linkClass}>
           info@zelloo.ch
         </a>
