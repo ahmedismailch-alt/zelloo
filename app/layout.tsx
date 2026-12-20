@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { LangProvider } from "@/components/landing/lang-context";
 import { VisitTracker } from "@/components/landing/visit-tracker";
 import { MetaPixel } from "@/components/landing/meta-pixel";
+import { CookieBanner } from "@/components/landing/cookie-banner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -103,7 +104,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <VisitTracker />
-        <LangProvider>{children}</LangProvider>
+        <LangProvider>
+          {children}
+          <CookieBanner />
+        </LangProvider>
         <Analytics />
         <MetaPixel />
       </body>

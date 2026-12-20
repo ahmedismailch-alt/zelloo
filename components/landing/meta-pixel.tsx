@@ -1,7 +1,17 @@
+"use client"
+
+import { useSyncExternalStore } from "react"
 import Script from "next/script"
+import {
+  getConsentSnapshot,
+  getServerConsentSnapshot,
+  subscribeConsent,
+} from "@/lib/cookie-consent"
 
 export function MetaPixel() {
+  const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getServerConsentSnapshot)
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
+  if (consent !== "granted") return null
   if (!pixelId || !/^\d{8,20}$/.test(pixelId)) return null
 
   return (

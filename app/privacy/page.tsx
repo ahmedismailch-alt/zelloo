@@ -96,7 +96,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <span className="font-semibold">Meta (Facebook / Instagram)</span> – Meta-Pixel auf unserer Website
-                zur Messung von Werbung. Dabei werden Seitenaufrufe und die Registrierung (ohne Name, E-Mail oder
+                zur Messung von Werbung. Das Pixel wird nur geladen, wenn Sie im Hinweis am unteren Bildschirmrand
+                auf «Akzeptieren» tippen. Dabei werden Seitenaufrufe und die Registrierung (ohne Name, E-Mail oder
                 andere Formulareingaben) an Meta übermittelt.
               </li>
               <li>
