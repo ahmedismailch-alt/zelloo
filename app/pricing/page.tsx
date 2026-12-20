@@ -6,6 +6,7 @@ import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { PLANS } from "../../lib/products";
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
+import { LegalFooter } from "@/components/landing/legal-footer";
 import { pricingCopy } from "@/lib/i18n/pricing-copy";
 import StripeCheckout from "./stripe-checkout";
 
@@ -170,6 +171,7 @@ export default function PricingPage() {
           </Link>
         </p>
       </div>
+      <LegalFooter />
     </main>
   );
 }

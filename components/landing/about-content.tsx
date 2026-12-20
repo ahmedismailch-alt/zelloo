@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Logo } from "@/components/logo"
 import { aboutCopy } from "@/lib/i18n/about-copy"
 import { LanguageSwitcher, useLang } from "./lang-context"
+import { LegalFooter } from "./legal-footer"
 
 export function AboutContent() {
   const { lang } = useLang()
@@ -76,6 +77,7 @@ export function AboutContent() {
           </a>
         </div>
       </main>
+      <LegalFooter />
     </div>
   )
 }

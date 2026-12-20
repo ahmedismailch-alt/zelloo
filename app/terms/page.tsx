@@ -1,6 +1,11 @@
 import { Logo } from "@/components/logo";
 import Link from "next/link"
 
+export const metadata = {
+  title: "AGB · Zelloo",
+  description: "Allgemeine Geschäftsbedingungen für die Nutzung von Zelloo.",
+}
+
 export default function TermsPage() {
   return (
     <div className="bg-white min-h-screen">
@@ -52,8 +57,9 @@ export default function TermsPage() {
               <Link href="/pricing" className="underline font-medium">
                 zelloo.ch/pricing
               </Link>{" "}
-              einsehbar. Abonnements werden monatlich über unseren Zahlungsdienstleister Stripe abgerechnet. Zelloo
-              erhebt keine Kommission auf einzelne Bestellungen.
+              einsehbar: CHF 39 pro Monat oder CHF 390 pro Jahr. Die Zahlung erfolgt per Karte oder TWINT über
+              unseren Zahlungsdienstleister Stripe. Alle Preise sind in CHF und ohne MWST, da Zelloo derzeit nicht
+              MWST-pflichtig ist. Zelloo erhebt keine Kommission auf einzelne Bestellungen.
             </p>
           </section>
 

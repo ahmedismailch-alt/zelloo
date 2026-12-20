@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/logo"
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context"
+import { LegalFooter } from "@/components/landing/legal-footer"
 import { startCopy } from "@/lib/i18n/start-copy"
 import { trackPixel } from "@/lib/meta-pixel"
 
@@ -85,6 +86,7 @@ export function StartContent() {
           <p className="mt-4 text-sm text-zinc-400">{t.contact}</p>
         </section>
       </main>
+      <LegalFooter />
     </div>
   )
 }
