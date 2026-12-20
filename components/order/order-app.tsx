@@ -35,7 +35,8 @@ import {
 import { RESERVATION_STRINGS } from "../../lib/reservation-i18n";
 import { ReservationSheet } from "./reservation-sheet";
 import { RestaurantInfo, type RestaurantInfoData } from "./restaurant-info";
-import { WaiterCallButton } from "./waiter-call-button";
+import { TableActions } from "./table-actions";
+import { DEFAULT_TABLE_ACTIONS, type TableActionSettings } from "../../lib/table-actions";
 
 const MAX_QUANTITY = 20;
 
@@ -84,6 +85,7 @@ type Props = {
   popularItemNames?: string[];
   waitMinutes?: number | null;
   tipsEnabled?: boolean;
+  tableActions?: TableActionSettings;
   rating?: { average: number; count: number } | null;
   openingHours?: OpeningHours | null;
   reservation?: { maxParty: number; openingHours: OpeningHours | null } | null;
@@ -111,6 +113,7 @@ export function OrderApp({
   popularItemNames = [],
   waitMinutes = null,
   tipsEnabled = false,
+  tableActions = DEFAULT_TABLE_ACTIONS,
   rating = null,
   openingHours = null,
   reservation = null,
@@ -521,6 +524,17 @@ export function OrderApp({
           </div>
         )}
 
+        {table && (
+          <TableActions
+            restaurantId={restaurantId}
+            table={table}
+            lang={lang}
+            actions={tableActions}
+            googleReviewUrl={googleReviewUrl}
+            googleLabel={t.rateGoogle}
+          />
+        )}
+
         {acceptingOrders && savedOrder.length > 0 && Object.keys(cart).length === 0 && (
           <button
             type="button"
@@ -614,9 +628,6 @@ export function OrderApp({
             phone={restaurantPhone}
             info={info}
           />
-        )}
-        {table && venueType === "restaurant" && (
-          <WaiterCallButton restaurantId={restaurantId} table={table} t={t} />
         )}
       </div>
 

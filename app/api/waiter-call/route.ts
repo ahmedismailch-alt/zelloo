@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parseCallDetail, parseCallKind } from "../../../lib/table-actions";
 import {
   getRestaurant,
   getSupabaseAdmin,
@@ -54,22 +55,45 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    const kind = parseCallKind(body?.kind);
+    const detail = parseCallDetail(kind, body?.detail);
+
     const supabase = getSupabaseAdmin();
     const now = Date.now();
     const openSince = new Date(now - OPEN_CALL_TTL_MS).toISOString();
 
-    const { data: openCalls, error: openError } = await supabase
+    // The kind column may not exist until its SQL migration has been run.
+    let hasKindColumn = true;
+    let openResult = await supabase
       .from("waiter_calls")
-      .select("id, table_number, created_at, resolved_at")
+      .select("id, table_number, created_at, resolved_at, kind")
       .eq("restaurant_id", restaurantId)
       .gte("created_at", openSince)
       .order("created_at", { ascending: false })
       .limit(50);
 
-    if (openError) throw openError;
+    if (openResult.error) {
+      hasKindColumn = false;
+      openResult = (await supabase
+        .from("waiter_calls")
+        .select("id, table_number, created_at, resolved_at")
+        .eq("restaurant_id", restaurantId)
+        .gte("created_at", openSince)
+        .order("created_at", { ascending: false })
+        .limit(50)) as typeof openResult;
+    }
+    if (openResult.error) throw openResult.error;
 
-    const calls = openCalls || [];
-    const latestForTable = calls.find((call) => call.table_number === table);
+    const calls = (openResult.data || []) as {
+      table_number: string;
+      created_at: string;
+      resolved_at: string | null;
+      kind?: string | null;
+    }[];
+    const callKind = (call: { kind?: string | null }) => call.kind ?? "service";
+    const latestForTable = calls.find(
+      (call) => call.table_number === table && (!hasKindColumn || callKind(call) === kind)
+    );
     if (latestForTable) {
       const age = now - new Date(latestForTable.created_at).getTime();
       if (age < REPEAT_COOLDOWN_MS || !latestForTable.resolved_at) {
@@ -81,9 +105,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const { error: insertError } = await supabase
-      .from("waiter_calls")
-      .insert({ restaurant_id: restaurantId, table_number: table });
+    const { error: insertError } = await supabase.from("waiter_calls").insert(
+      hasKindColumn
+        ? { restaurant_id: restaurantId, table_number: table, kind, detail }
+        : { restaurant_id: restaurantId, table_number: table }
+    );
 
     if (insertError) throw insertError;
 
@@ -105,14 +131,29 @@ export async function GET(request: Request) {
   }
 
   const since = new Date(Date.now() - OPEN_CALL_TTL_MS).toISOString();
-  const { data, error } = await getSupabaseAdmin()
-    .from("waiter_calls")
-    .select("id, table_number, created_at")
-    .eq("restaurant_id", restaurantId)
-    .is("resolved_at", null)
-    .gte("created_at", since)
-    .order("created_at", { ascending: true })
-    .limit(MAX_OPEN_CALLS);
+  const loadCalls = (columns: string) =>
+    getSupabaseAdmin()
+      .from("waiter_calls")
+      .select(columns)
+      .eq("restaurant_id", restaurantId)
+      .is("resolved_at", null)
+      .gte("created_at", since)
+      .order("created_at", { ascending: true })
+      .limit(MAX_OPEN_CALLS);
+
+  // The kind and detail columns may not exist until their SQL migration has been run.
+  let result = await loadCalls("id, table_number, created_at, kind, detail");
+  if (result.error) result = await loadCalls("id, table_number, created_at");
+  const { error } = result;
+  const data = result.data as unknown as
+    | {
+        id: string;
+        table_number: string;
+        created_at: string;
+        kind?: string | null;
+        detail?: string | null;
+      }[]
+    | null;
 
   // The table may not exist until its SQL migration has been run.
   if (error) {
@@ -129,6 +170,8 @@ export async function GET(request: Request) {
         id: call.id as string,
         table: call.table_number as string,
         createdAt: call.created_at as string,
+        kind: call.kind === "bill" ? "bill" : "service",
+        detail: typeof call.detail === "string" ? call.detail : null,
       })),
     },
     { headers: { "Cache-Control": "no-store" } }

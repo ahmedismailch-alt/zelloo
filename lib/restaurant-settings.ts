@@ -1,3 +1,5 @@
+import { DEFAULT_TABLE_ACTIONS, type TableActionSettings } from "./table-actions";
+
 export type OpeningDay = { closed: boolean; open: string; close: string };
 
 // Index 0 = Monday ... 6 = Sunday.
@@ -17,6 +19,7 @@ export type RestaurantSettings = {
   location: { lat: number; lng: number } | null;
   waitMinutes: number | null;
   tipsEnabled: boolean;
+  tableActions: TableActionSettings;
 };
 
 export const MAX_TIP_CENTS = 20000;
@@ -70,6 +73,7 @@ export const DEFAULT_SETTINGS: RestaurantSettings = {
   location: null,
   waitMinutes: null,
   tipsEnabled: false,
+  tableActions: DEFAULT_TABLE_ACTIONS,
 };
 
 export const WAIT_MINUTES_OPTIONS = [5, 10, 15, 20, 30, 45, 60];

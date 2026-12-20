@@ -1,3 +1,4 @@
+import { describeCall } from "../../lib/table-actions";
 import type { WaiterCall } from "../../lib/use-waiter-calls";
 
 type Props = {
@@ -27,7 +28,7 @@ export function WaiterCallBanner({ calls, now, onResolve }: Props) {
           >
             <div className="min-w-0">
               <p className="text-lg font-black animate-pulse break-words">
-                Tisch {call.table} ruft den Kellner
+                Tisch {call.table} · {describeCall(call.kind, call.detail)}
               </p>
               <p className="text-sm font-semibold">
                 {minutes === 0 ? "Gerade eben" : `Seit ${minutes} Min.`}
