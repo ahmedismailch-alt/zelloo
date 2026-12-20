@@ -20,7 +20,7 @@ export type StartCopy = {
 
 export const startCopy: Record<Lang, StartCopy> = {
   de: {
-    headline: "Bestellungen direkt an Ihre Gäste. 0% Kommission.",
+    headline: "Bestellungen Ihrer Gäste. Direkt bei Ihnen. 0% Kommission.",
     sub: "Gäste scannen den QR-Code, bestellen in ihrer Sprache, rufen den Service oder reservieren einen Tisch. Alles läuft direkt bei Ihnen ein.",
     priceLine: "CHF 39/Monat fix · 15 Tage gratis · ohne Kreditkarte",
     priceNote: "CHF 39/Monat, ohne MWST (nicht MWST-pflichtig). Jederzeit kündbar.",
@@ -36,7 +36,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     featuresTitle: "Was Sie bekommen",
     features: [
       { title: "QR-Bestellung am Tisch", text: "Für Tisch, Abholung und Lieferung durch Ihren Betrieb." },
-      { title: "5 Sprachen für Ihre Gäste", text: "Deutsch, Französisch, Italienisch, Englisch und Arabisch." },
+      { title: "6 Sprachen für Ihre Gäste", text: "Deutsch, Französisch, Italienisch, Englisch, Arabisch und Türkisch." },
       { title: "Speisekarte per KI", text: "Foto oder PDF hochladen, Preise und Gerichte werden erkannt." },
       { title: "Laute Bestellglocke", text: "Neue Bestellungen im Dashboard, auch bei stummgeschaltetem Gerät." },
       { title: "Service rufen & Rechnung anfordern", text: "Ihre Gäste rufen den Service oder fordern die Rechnung direkt vom Tisch an, ohne zu warten oder zu winken. Bezahlt wird wie gewohnt direkt bei Ihnen." },
@@ -50,7 +50,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     contact: "Fragen? info@zelloo.ch",
   },
   fr: {
-    headline: "Les commandes directement de vos clients. 0% de commission.",
+    headline: "Les commandes de vos clients. Directement chez vous. 0% de commission.",
     sub: "Vos clients scannent le code QR, commandent dans leur langue, appellent le service ou réservent une table. Tout arrive directement chez vous.",
     priceLine: "CHF 39/mois fixe · 15 jours gratuits · sans carte de crédit",
     priceNote: "CHF 39/mois, sans TVA (non assujetti à la TVA). Résiliable à tout moment.",
@@ -66,7 +66,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     featuresTitle: "Ce que vous obtenez",
     features: [
       { title: "Commande par QR à table", text: "Sur place, à emporter et livraison assurée par votre établissement." },
-      { title: "5 langues pour vos clients", text: "Allemand, français, italien, anglais et arabe." },
+      { title: "6 langues pour vos clients", text: "Allemand, français, italien, anglais, arabe et turc." },
       { title: "Carte créée par l'IA", text: "Photo ou PDF, les plats et les prix sont reconnus." },
       { title: "Sonnerie de commande", text: "Nouvelles commandes dans le tableau de bord, même en mode silencieux." },
       { title: "Appeler le service & demander l'addition", text: "Vos clients appellent le service ou demandent l'addition directement depuis la table, sans attendre ni faire signe. Le paiement se fait comme d'habitude directement chez vous." },
@@ -80,7 +80,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     contact: "Des questions ? info@zelloo.ch",
   },
   it: {
-    headline: "Ordini direttamente dai tuoi ospiti. 0% di commissione.",
+    headline: "Gli ordini dei tuoi ospiti. Direttamente da te. 0% di commissione.",
     sub: "Gli ospiti scansionano il codice QR, ordinano nella loro lingua, chiamano il servizio o prenotano un tavolo. Tutto arriva direttamente da te.",
     priceLine: "CHF 39/mese fisso · 15 giorni gratis · senza carta di credito",
     priceNote: "CHF 39/mese, senza IVA (non soggetto a IVA). Disdici quando vuoi.",
@@ -96,7 +96,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     featuresTitle: "Cosa ottieni",
     features: [
       { title: "Ordine al tavolo con QR", text: "Per tavolo, ritiro e consegna gestita dal tuo locale." },
-      { title: "5 lingue per i tuoi ospiti", text: "Tedesco, francese, italiano, inglese e arabo." },
+      { title: "6 lingue per i tuoi ospiti", text: "Tedesco, francese, italiano, inglese, arabo e turco." },
       { title: "Menu creato dall'IA", text: "Foto o PDF, piatti e prezzi vengono riconosciuti." },
       { title: "Campanello ordini", text: "Nuovi ordini nella dashboard, anche con il dispositivo in silenzioso." },
       { title: "Chiama il servizio & richiedi il conto", text: "I tuoi ospiti chiamano il servizio o chiedono il conto direttamente dal tavolo, senza aspettare o fare cenni. Si paga come sempre direttamente da te." },
@@ -110,7 +110,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     contact: "Domande? info@zelloo.ch",
   },
   en: {
-    headline: "Orders straight from your guests. 0% commission.",
+    headline: "Your guests' orders. Straight to you. 0% commission.",
     sub: "Guests scan the QR code, order in their own language, call service or book a table. Everything arrives directly with you.",
     priceLine: "CHF 39/month flat · 15 days free · no credit card",
     priceNote: "CHF 39/month, excl. VAT (not VAT-registered). Cancel anytime.",
@@ -126,7 +126,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     featuresTitle: "What you get",
     features: [
       { title: "QR ordering at the table", text: "For dine-in, pickup and delivery handled by your venue." },
-      { title: "5 languages for your guests", text: "German, French, Italian, English and Arabic." },
+      { title: "6 languages for your guests", text: "German, French, Italian, English, Arabic and Turkish." },
       { title: "AI-built menu", text: "Upload a photo or PDF, dishes and prices are recognised." },
       { title: "Loud order bell", text: "New orders in your dashboard, even when the device is on silent." },
       { title: "Call service & request the bill", text: "Your guests call for service or ask for the bill right from the table, without waiting or waving. They pay you directly as usual." },
@@ -140,7 +140,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     contact: "Questions? info@zelloo.ch",
   },
   ar: {
-    headline: "طلبات مباشرة من ضيوفكم. 0% عمولة.",
+    headline: "طلبات ضيوفكم. تصل مباشرة إليكم. 0% عمولة.",
     sub: "الضيف يمسح رمز QR ويطلب بلغته أو ينادي الخدمة أو يحجز طاولة، وكل شيء يوصلكم مباشرة.",
     priceLine: "CHF 39 شهرياً ثابتة · 15 يوماً مجاناً · بدون بطاقة ائتمان",
     priceNote: "CHF 39 شهرياً، بدون MWST (غير خاضع لضريبة MWST). إلغاء في أي وقت.",
@@ -156,7 +156,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     featuresTitle: "شو بتحصلون عليه",
     features: [
       { title: "الطلب عبر QR على الطاولة", text: "للطاولة والاستلام والتوصيل الذي تتولاه منشأتكم." },
-      { title: "5 لغات لضيوفكم", text: "الألمانية والفرنسية والإيطالية والإنجليزية والعربية." },
+      { title: "6 لغات لضيوفكم", text: "الألمانية والفرنسية والإيطالية والإنجليزية والعربية والتركية." },
       { title: "قائمة طعام بالذكاء الاصطناعي", text: "صورة أو PDF ويتم التعرف على الأطباق والأسعار." },
       { title: "جرس طلبات عالٍ", text: "الطلبات الجديدة في لوحة التحكم حتى لو كان الجهاز على الصامت." },
       { title: "نداء الخدمة وطلب الفاتورة", text: "ضيوفكم ينادون الخدمة أو يطلبون الفاتورة مباشرة من الطاولة، بدون انتظار أو إشارة بالأيدي. الدفع يتم كالعادة مباشرة عندكم." },
@@ -170,7 +170,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     contact: "أسئلة؟ info@zelloo.ch",
   },
   tr: {
-    headline: "Siparişler doğrudan misafirlerinizden. %0 komisyon.",
+    headline: "Misafirlerinizin siparişleri. Doğrudan size. %0 komisyon.",
     sub: "Misafirler QR kodu tarar, kendi dillerinde sipariş verir, servis çağırır veya masa rezerve eder. Her şey doğrudan size ulaşır.",
     priceLine: "Aylık sabit CHF 39 · 15 gün ücretsiz · kredi kartı yok",
     priceNote: "Aylık CHF 39, KDV hariç (KDV mükellefi değil). İstediğiniz zaman iptal.",
@@ -186,7 +186,7 @@ export const startCopy: Record<Lang, StartCopy> = {
     featuresTitle: "Neler elde edersiniz",
     features: [
       { title: "Masada QR ile sipariş", text: "Masa, gel-al ve işletmenizin yaptığı teslimat için." },
-      { title: "Misafirleriniz için 5 dil", text: "Almanca, Fransızca, İtalyanca, İngilizce ve Arapça." },
+      { title: "Misafirleriniz için 6 dil", text: "Almanca, Fransızca, İtalyanca, İngilizce, Arapça ve Türkçe." },
       { title: "Yapay zekayla menü", text: "Fotoğraf veya PDF yükleyin, yemekler ve fiyatlar tanınır." },
       { title: "Yüksek sesli sipariş zili", text: "Yeni siparişler panelde, cihaz sessizde olsa bile." },
       { title: "Servis çağır ve hesap iste", text: "Misafirleriniz beklemeden veya el sallamadan, doğrudan masadan servis çağırır veya hesap ister. Ödeme her zamanki gibi doğrudan size yapılır." },

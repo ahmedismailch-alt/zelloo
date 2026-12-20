@@ -330,8 +330,8 @@ export default function SettingsPage() {
     setPasswordError(null);
     setPasswordSaved(false);
 
-    if (newPassword.length < 6) {
-      setPasswordError("Das Passwort muss mindestens 6 Zeichen lang sein.");
+    if (newPassword.length < 8) {
+      setPasswordError("Das Passwort muss mindestens 8 Zeichen lang sein.");
       return;
     }
 
@@ -622,7 +622,7 @@ export default function SettingsPage() {
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Mindestens 6 Zeichen"
+                placeholder="Mindestens 8 Zeichen"
                 autoComplete="new-password"
                 className="min-h-12 rounded-xl border border-gray-300 px-4 text-base"
               />

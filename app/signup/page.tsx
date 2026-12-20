@@ -177,7 +177,7 @@ export default function SignupPage() {
                       setPassword(e.target.value)
                     }
                     required
-                    minLength={6}
+                    minLength={8}
                     autoComplete="new-password"
                     className={inputClass}
                   />

@@ -89,6 +89,7 @@ type Props = {
   rating?: { average: number; count: number } | null;
   openingHours?: OpeningHours | null;
   reservation?: { maxParty: number; openingHours: OpeningHours | null } | null;
+  openReservationOnLoad?: boolean;
   info?: RestaurantInfoData | null;
 };
 
@@ -117,6 +118,7 @@ export function OrderApp({
   rating = null,
   openingHours = null,
   reservation = null,
+  openReservationOnLoad = false,
   info = null,
 }: Props) {
   const themed = Boolean(themeBg && themeText);
@@ -140,7 +142,7 @@ export function OrderApp({
             : {}),
         } as CSSProperties)
       : undefined;
-  const [reservationOpen, setReservationOpen] = useState(false);
+  const [reservationOpen, setReservationOpen] = useState(openReservationOnLoad);
   const [cart, setCart] = useState<Record<string, CartLine>>({});
   const [lang, setLang] = useState<OrderLang>("de");
   const [shareCopied, setShareCopied] = useState(false);

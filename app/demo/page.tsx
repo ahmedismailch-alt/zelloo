@@ -65,7 +65,7 @@ async function getDemoPath(type: "restaurant" | "cafe") {
 export default async function DemoPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string | string[]; lang?: string | string[] }>;
+  searchParams: Promise<{ type?: string | string[]; lang?: string | string[]; reserve?: string | string[] }>;
 }) {
   const params = await searchParams;
   const type = params.type;
@@ -78,5 +78,6 @@ export default async function DemoPage({
 
   after(() => logActivity({ type: "demo_open", detail: type }));
   const demoPath = await getDemoPath(type);
-  redirect(demoPath ? `${demoPath}?lang=${lang}` : "/");
+  const reserve = params.reserve === "1" ? "&reserve=1" : "";
+  redirect(demoPath ? `${demoPath}?lang=${lang}${reserve}` : "/");
 }

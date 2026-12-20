@@ -2,7 +2,7 @@
 // Empty values are simply not shown on the Impressum page.
 export const COMPANY = {
   legalName: "",
-  ownerName: "",
+  ownerName: "Ahmed Ismail",
   street: "Kirchplatz 9",
   postalCodeCity: "8853 Lachen",
   canton: "Schwyz (SZ)",

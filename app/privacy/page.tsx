@@ -1,6 +1,11 @@
 import { Logo } from "@/components/logo";
 import Link from "next/link"
 
+export const metadata = {
+  title: "Datenschutz · Zelloo",
+  description: "Datenschutzerklärung von Zelloo nach dem Schweizer Datenschutzgesetz (nDSG).",
+}
+
 export default function PrivacyPage() {
   return (
     <div className="bg-white min-h-screen">
@@ -18,7 +23,11 @@ export default function PrivacyPage() {
             <p>
               Verantwortlich für die Datenbearbeitung auf zelloo.ch ist der Betreiber von Zelloo (nachfolgend
               &quot;Zelloo&quot;, &quot;wir&quot;). Bei Fragen zum Datenschutz können Sie uns über die
-              Kontaktmöglichkeiten im Dashboard oder auf dieser Seite erreichen.
+              Kontaktmöglichkeiten im Dashboard oder per E-Mail an{" "}
+              <a href="mailto:info@zelloo.ch" className="underline font-medium">
+                info@zelloo.ch
+              </a>{" "}
+              erreichen.
             </p>
           </section>
 
@@ -87,7 +96,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <span className="font-semibold">Meta (Facebook / Instagram)</span> – Meta-Pixel auf unserer Website
-                zur Messung von Werbung. Dabei werden Seitenaufrufe und die Registrierung (ohne Name, E-Mail oder
+                zur Messung von Werbung. Das Pixel wird nur geladen, wenn Sie im Hinweis am unteren Bildschirmrand
+                auf «Akzeptieren» tippen. Dabei werden Seitenaufrufe und die Registrierung (ohne Name, E-Mail oder
                 andere Formulareingaben) an Meta übermittelt.
               </li>
               <li>

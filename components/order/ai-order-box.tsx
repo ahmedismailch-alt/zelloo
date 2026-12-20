@@ -313,7 +313,7 @@ export function AiOrderBox({ restaurantId, t, lang, showArabic, onItems }: Props
             <path d="M12 20h9" />
             <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
           </svg>
-          <span className="truncate font-black" dir="auto">
+          <span className="min-w-0 text-balance text-left font-black leading-tight" dir="auto">
             {t.aiTitle}
           </span>
         </button>

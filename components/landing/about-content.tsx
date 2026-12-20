@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Logo } from "@/components/logo"
 import { aboutCopy } from "@/lib/i18n/about-copy"
 import { LanguageSwitcher, useLang } from "./lang-context"
+import { LegalFooter } from "./legal-footer"
 
 export function AboutContent() {
   const { lang } = useLang()
@@ -18,7 +19,7 @@ export function AboutContent() {
         <div className="flex items-center gap-2" dir="ltr">
           <LanguageSwitcher />
           <a
-            href="/dashboard"
+            href="/login"
             className="inline-flex min-h-11 items-center text-sm font-semibold border border-black/10 px-4 rounded-full hover:bg-gray-50"
           >
             {t.dashboard}
@@ -76,6 +77,7 @@ export function AboutContent() {
           </a>
         </div>
       </main>
+      <LegalFooter />
     </div>
   )
 }

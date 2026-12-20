@@ -280,6 +280,7 @@ export default async function RestaurantOrderPage({
               todayIndex: zurichWeekdayIndex(),
             }
       }
+      openReservationOnLoad={query.reserve === "1"}
       reservation={
         isDemo
           ? { maxParty: DEMO_MAX_PARTY, openingHours: settings.openingHours }

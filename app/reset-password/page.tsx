@@ -44,7 +44,7 @@ export default function ResetPasswordPage() {
     setError("");
     setMessage("");
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       setError(t.tooShort);
       return;
     }
@@ -113,7 +113,7 @@ export default function ResetPasswordPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  minLength={6}
+                  minLength={8}
                   autoComplete="new-password"
                   className="w-full p-3 rounded-lg bg-black border border-zinc-700"
                 />
@@ -124,7 +124,7 @@ export default function ResetPasswordPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
-                  minLength={6}
+                  minLength={8}
                   autoComplete="new-password"
                   className="w-full p-3 rounded-lg bg-black border border-zinc-700"
                 />
