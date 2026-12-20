@@ -13,6 +13,19 @@ export function readConsent(): ConsentState {
   }
 }
 
+export function resetConsent() {
+  const wasGranted = getConsentSnapshot() === "granted"
+  try {
+    window.localStorage.removeItem(CONSENT_KEY)
+  } catch {
+    // Storage can be blocked (private mode); nothing persisted to remove.
+  }
+  memoryOverride = null
+  listeners.forEach((callback) => callback())
+  // A loaded pixel script cannot be unloaded; a reload is the only reliable way to stop it.
+  if (wasGranted) window.location.reload()
+}
+
 export function writeConsent(value: "granted" | "denied") {
   try {
     window.localStorage.setItem(CONSENT_KEY, value)
@@ -22,6 +35,7 @@ export function writeConsent(value: "granted" | "denied") {
   memoryOverride = value
   listeners.forEach((callback) => callback())
 }
+
 
 export function getConsentSnapshot(): ConsentState {
   return memoryOverride ?? readConsent()

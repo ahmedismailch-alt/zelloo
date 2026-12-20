@@ -1,14 +1,15 @@
 "use client"
 
+import { resetConsent } from "@/lib/cookie-consent"
 import { useLang, type Lang } from "./lang-context"
 
-const legalCopy: Record<Lang, { imprint: string; privacy: string; terms: string }> = {
-  de: { imprint: "Impressum", privacy: "Datenschutz", terms: "AGB" },
-  fr: { imprint: "Mentions légales", privacy: "Confidentialité", terms: "CGV" },
-  it: { imprint: "Impressum", privacy: "Privacy", terms: "CGC" },
-  en: { imprint: "Imprint", privacy: "Privacy", terms: "Terms" },
-  ar: { imprint: "بيانات الشركة", privacy: "الخصوصية", terms: "الشروط" },
-  tr: { imprint: "Künye", privacy: "Gizlilik", terms: "Şartlar" },
+const legalCopy: Record<Lang, { imprint: string; privacy: string; terms: string; cookies: string }> = {
+  de: { imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", cookies: "Cookie-Einstellungen" },
+  fr: { imprint: "Mentions légales", privacy: "Confidentialité", terms: "CGV", cookies: "Paramètres des cookies" },
+  it: { imprint: "Impressum", privacy: "Privacy", terms: "CGC", cookies: "Impostazioni cookie" },
+  en: { imprint: "Imprint", privacy: "Privacy", terms: "Terms", cookies: "Cookie settings" },
+  ar: { imprint: "بيانات الشركة", privacy: "الخصوصية", terms: "الشروط", cookies: "إعدادات الكوكيز" },
+  tr: { imprint: "Künye", privacy: "Gizlilik", terms: "Şartlar", cookies: "Çerez ayarları" },
 }
 
 const linkClass = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
@@ -16,6 +17,8 @@ const linkClass = "inline-flex min-h-11 items-center underline underline-offset-
 export function LegalFooter() {
   const { lang } = useLang()
   const t = legalCopy[lang]
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
+  const hasPixel = Boolean(pixelId && /^\d{8,20}$/.test(pixelId))
 
   return (
     <footer
@@ -32,6 +35,11 @@ export function LegalFooter() {
         <a href="/terms" className={linkClass}>
           {t.terms}
         </a>
+        {hasPixel && (
+          <button type="button" onClick={resetConsent} className={linkClass}>
+            {t.cookies}
+          </button>
+        )}
         <a href="mailto:info@zelloo.ch" className={linkClass}>
           info@zelloo.ch
         </a>
