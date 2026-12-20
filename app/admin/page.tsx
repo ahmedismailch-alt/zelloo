@@ -839,8 +839,8 @@ function RestaurantAdminPanel({
   }
 
   async function handleSetPassword() {
-    if (newPassword.length < 6) {
-      setPasswordFeedback("Mindestens 6 Zeichen.");
+    if (newPassword.length < 8) {
+      setPasswordFeedback("Mindestens 8 Zeichen.");
       return;
     }
 
@@ -1020,13 +1020,13 @@ function RestaurantAdminPanel({
             type="password"
             value={newPassword}
             onChange={(event) => setNewPassword(event.target.value)}
-            placeholder="Neues Passwort (min. 6 Zeichen)"
+            placeholder="Neues Passwort (min. 8 Zeichen)"
             className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-sm text-white placeholder:text-gray-500"
           />
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
-              disabled={settingPassword || newPassword.length < 6}
+              disabled={settingPassword || newPassword.length < 8}
               onClick={() => void handleSetPassword()}
               className="border border-zinc-700 rounded-xl px-4 py-2 text-sm font-bold disabled:opacity-50"
             >

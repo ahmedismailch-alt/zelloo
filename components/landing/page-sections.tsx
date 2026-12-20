@@ -107,7 +107,7 @@ export function PageSections() {
               ))}
             </ul>
             <a
-              href={`/demo?lang=${lang}`}
+              href={`/demo?type=restaurant&lang=${lang}&reserve=1`}
               className="inline-flex items-center border border-black text-black font-bold px-8 py-3 rounded-lg mt-6 min-h-11"
             >
               {rv.cta}

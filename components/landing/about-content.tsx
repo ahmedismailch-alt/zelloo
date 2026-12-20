@@ -18,7 +18,7 @@ export function AboutContent() {
         <div className="flex items-center gap-2" dir="ltr">
           <LanguageSwitcher />
           <a
-            href="/dashboard"
+            href="/login"
             className="inline-flex min-h-11 items-center text-sm font-semibold border border-black/10 px-4 rounded-full hover:bg-gray-50"
           >
             {t.dashboard}

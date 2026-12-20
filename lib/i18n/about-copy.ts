@@ -23,7 +23,7 @@ export type AboutCopy = {
 
 export const aboutCopy: Record<Lang, AboutCopy> = {
   de: {
-    dashboard: "Zum Dashboard",
+    dashboard: "Login",
     badge: "Über uns",
     title: "Warum es Zelloo gibt.",
     p1: "Zelloo ist kein Produkt eines grossen Konzerns. Es ist aus einer einfachen Beobachtung entstanden: Kleine Restaurants und Cafés in der Schweiz verlieren jeden Tag Bestellungen – weil das Telefon besetzt ist, weil niemand Zeit hat, Nachrichten auf Instagram oder WhatsApp zu beantworten, oder weil ein Gast einfach nicht warten will und woanders bestellt.",
@@ -43,7 +43,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     ctaPricing: "Preise ansehen",
   },
   fr: {
-    dashboard: "Vers le tableau de bord",
+    dashboard: "Connexion",
     badge: "À propos",
     title: "Pourquoi Zelloo existe.",
     p1: "Zelloo n'est pas le produit d'un grand groupe. Il est né d'un constat simple : les petits restaurants et cafés en Suisse perdent des commandes chaque jour – parce que le téléphone est occupé, parce que personne n'a le temps de répondre aux messages sur Instagram ou WhatsApp, ou parce qu'un client ne veut tout simplement pas attendre et commande ailleurs.",
@@ -63,7 +63,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     ctaPricing: "Voir les tarifs",
   },
   it: {
-    dashboard: "Vai alla dashboard",
+    dashboard: "Accedi",
     badge: "Chi siamo",
     title: "Perché esiste Zelloo.",
     p1: "Zelloo non è il prodotto di una grande azienda. Nasce da un'osservazione semplice: i piccoli ristoranti e caffè in Svizzera perdono ordini ogni giorno – perché il telefono è occupato, perché nessuno ha tempo di rispondere ai messaggi su Instagram o WhatsApp, o perché un cliente semplicemente non vuole aspettare e ordina altrove.",
@@ -83,7 +83,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     ctaPricing: "Vedi i prezzi",
   },
   en: {
-    dashboard: "Go to dashboard",
+    dashboard: "Log in",
     badge: "About us",
     title: "Why Zelloo exists.",
     p1: "Zelloo is not a product of a large corporation. It grew out of a simple observation: small restaurants and cafés in Switzerland lose orders every day – because the phone is busy, because nobody has time to answer messages on Instagram or WhatsApp, or because a guest simply doesn't want to wait and orders somewhere else.",
@@ -103,7 +103,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     ctaPricing: "View pricing",
   },
   ar: {
-    dashboard: "إلى لوحة التحكم",
+    dashboard: "تسجيل الدخول",
     badge: "من نحن",
     title: "لماذا وُجد Zelloo.",
     p1: "Zelloo ليس منتجاً لشركة كبيرة. لقد وُلد من ملاحظة بسيطة: المطاعم والمقاهي الصغيرة في سويسرا تخسر طلبات كل يوم – لأن الهاتف مشغول، أو لأن لا أحد لديه وقت للرد على رسائل إنستغرام أو واتساب، أو لأن الزبون ببساطة لا يريد الانتظار فيطلب من مكان آخر.",
@@ -123,7 +123,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
     ctaPricing: "عرض الأسعار",
   },
   tr: {
-    dashboard: "Panele git",
+    dashboard: "Giriş yap",
     badge: "Hakkımızda",
     title: "Zelloo neden var.",
     p1: "Zelloo büyük bir şirketin ürünü değil. Basit bir gözlemden doğdu: İsviçre'deki küçük restoranlar ve kafeler her gün sipariş kaybediyor – çünkü telefon meşgul, kimsenin Instagram veya WhatsApp mesajlarına bakacak vakti yok ya da bir müşteri sadece beklemek istemiyor ve başka yerden sipariş veriyor.",

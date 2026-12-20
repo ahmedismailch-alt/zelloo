@@ -137,7 +137,7 @@ export const pageCopy: Record<
     features: [
       { title: "Sprachbestellung", desc: "Gäste bestellen einfach per Sprache — kein Tippen nötig." },
       { title: "QR-Code am Tisch", desc: "Jeder Tisch hat seinen eigenen Code für direkte Bestellungen." },
-      { title: "5 Sprachen", desc: "DE, FR, IT, EN und AR — für jeden Gast verständlich." },
+      { title: "6 Sprachen", desc: "DE, FR, IT, EN, AR und TR — für jeden Gast verständlich." },
       { title: "Lauter Bestellton", desc: "Funktioniert auch bei stummgeschaltetem Handy — keine Bestellung geht verloren." },
       { title: "Abo per TWINT oder Karte", desc: "Das Zelloo-Abo bezahlen Sie sicher über Stripe. Ihre Gäste zahlen wie gewohnt bei Ihnen." },
       { title: "Live-Statistiken", desc: "Umsatz, Bestellzeiten und Top-Gerichte auf einen Blick." },
@@ -197,7 +197,7 @@ export const pageCopy: Record<
     features: [
       { title: "Commande vocale", desc: "Les clients commandent simplement à la voix — pas besoin de taper." },
       { title: "Code QR sur table", desc: "Chaque table a son propre code pour des commandes directes." },
-      { title: "5 langues", desc: "DE, FR, IT, EN et AR — compréhensible par tous les clients." },
+      { title: "6 langues", desc: "DE, FR, IT, EN, AR et TR — compréhensible par tous les clients." },
       { title: "Son de commande fort", desc: "Fonctionne même en mode silencieux — aucune commande n'est perdue." },
       { title: "Abo par TWINT ou carte", desc: "Vous payez l'abonnement Zelloo en toute sécurité via Stripe. Vos clients paient chez vous, comme d'habitude." },
       { title: "Statistiques en direct", desc: "Chiffre d'affaires, horaires et plats les plus vendus en un coup d'œil." },
@@ -257,7 +257,7 @@ export const pageCopy: Record<
     features: [
       { title: "Ordine vocale", desc: "I clienti ordinano semplicemente parlando — non serve digitare." },
       { title: "QR code al tavolo", desc: "Ogni tavolo ha il proprio codice per ordini diretti." },
-      { title: "5 lingue", desc: "DE, FR, IT, EN e AR — comprensibile per ogni cliente." },
+      { title: "6 lingue", desc: "DE, FR, IT, EN, AR e TR — comprensibile per ogni cliente." },
       { title: "Suono forte per ordini", desc: "Funziona anche con il telefono silenzioso — nessun ordine va perso." },
       { title: "Abbonamento con TWINT o carta", desc: "Paghi l'abbonamento Zelloo in sicurezza tramite Stripe. I tuoi ospiti pagano da te, come sempre." },
       { title: "Statistiche live", desc: "Fatturato, orari e piatti più venduti a colpo d'occhio." },
@@ -317,7 +317,7 @@ export const pageCopy: Record<
     features: [
       { title: "Voice ordering", desc: "Guests simply order by voice — no typing needed." },
       { title: "QR code per table", desc: "Every table has its own code for direct orders." },
-      { title: "5 languages", desc: "DE, FR, IT, EN and AR — understandable for every guest." },
+      { title: "6 languages", desc: "DE, FR, IT, EN, AR and TR — understandable for every guest." },
       { title: "Loud order alert", desc: "Works even on silent mode — no order ever gets missed." },
       { title: "Subscription via TWINT or card", desc: "You pay the Zelloo subscription securely via Stripe. Your guests pay you directly, as usual." },
       { title: "Live statistics", desc: "Revenue, order times, and top dishes at a glance." },
@@ -377,7 +377,7 @@ export const pageCopy: Record<
     features: [
       { title: "الطلب بالصوت", desc: "الزبون بيطلب بصوته بس — بلا كتابة." },
       { title: "QR لكل طاولة", desc: "كل طاولة إلها كود خاص للطلب المباشر." },
-      { title: "5 لغات", desc: "ألماني، فرنسي، إيطالي، إنجليزي، وعربي — مفهوم لكل زبون." },
+      { title: "6 لغات", desc: "ألماني، فرنسي، إيطالي، إنجليزي، عربي وتركي — مفهوم لكل زبون." },
       { title: "صوت طلب عالي", desc: "بيشتغل حتى بوضع الصامت — ما في ولا طلب بيضيع." },
       { title: "الاشتراك بـ TWINT أو بطاقة", desc: "تدفع اشتراك Zelloo بأمان عبر Stripe. وضيوفك يدفعون عندك مباشرة كالعادة." },
       { title: "إحصائيات حية", desc: "الإيرادات، أوقات الطلب، وأكتر الأطباق طلباً بنظرة واحدة." },
@@ -437,7 +437,7 @@ export const pageCopy: Record<
     features: [
       { title: "Sesli sipariş", desc: "Müşteriler sadece sesle sipariş verir — yazmaya gerek yok." },
       { title: "Masa başına QR kodu", desc: "Her masanın doğrudan sipariş için kendi kodu vardır." },
-      { title: "5 dil", desc: "DE, FR, IT, EN ve AR — her müşteri için anlaşılır." },
+      { title: "6 dil", desc: "DE, FR, IT, EN, AR ve TR — her müşteri için anlaşılır." },
       { title: "Yüksek sesli sipariş uyarısı", desc: "Sessiz modda da çalışır — hiçbir sipariş kaçmaz." },
       { title: "TWINT veya kartla abonelik", desc: "Zelloo aboneliğini Stripe üzerinden güvenle ödersiniz. Misafirleriniz her zamanki gibi size öder." },
       { title: "Canlı istatistikler", desc: "Ciro, sipariş saatleri ve en çok satan yemekler tek bakışta." },
@@ -874,7 +874,7 @@ export const conversionCopy: Record<
   }
 > = {
   de: {
-    trustLine: "Für die Schweiz entwickelt · Preise in CHF und MWST · Gästeseite in 5 Sprachen",
+    trustLine: "Für die Schweiz entwickelt · Preise in CHF und MWST · Gästeseite in 6 Sprachen",
     compareTitle: "Provision oder fixer Preis?",
     compareExample: "Beispiel: 100 Bestellungen à CHF 30 pro Monat",
     platformName: "Lieferplattform",
@@ -887,7 +887,7 @@ export const conversionCopy: Record<
     pricingDetails: "Alle Preisdetails ansehen",
   },
   fr: {
-    trustLine: "Conçu pour la Suisse · Prix en CHF et TVA · Page client en 5 langues",
+    trustLine: "Conçu pour la Suisse · Prix en CHF et TVA · Page client en 6 langues",
     compareTitle: "Commission ou prix fixe ?",
     compareExample: "Exemple : 100 commandes à CHF 30 par mois",
     platformName: "Plateforme de livraison",
@@ -900,7 +900,7 @@ export const conversionCopy: Record<
     pricingDetails: "Voir tous les détails des prix",
   },
   it: {
-    trustLine: "Pensato per la Svizzera · Prezzi in CHF e IVA · Pagina clienti in 5 lingue",
+    trustLine: "Pensato per la Svizzera · Prezzi in CHF e IVA · Pagina clienti in 6 lingue",
     compareTitle: "Commissione o prezzo fisso?",
     compareExample: "Esempio: 100 ordini da CHF 30 al mese",
     platformName: "Piattaforma di consegna",
@@ -913,7 +913,7 @@ export const conversionCopy: Record<
     pricingDetails: "Vedi tutti i dettagli dei prezzi",
   },
   en: {
-    trustLine: "Built for Switzerland · Prices in CHF and VAT · Guest page in 5 languages",
+    trustLine: "Built for Switzerland · Prices in CHF and VAT · Guest page in 6 languages",
     compareTitle: "Commission or fixed price?",
     compareExample: "Example: 100 orders at CHF 30 per month",
     platformName: "Delivery platform",
@@ -926,7 +926,7 @@ export const conversionCopy: Record<
     pricingDetails: "See full pricing details",
   },
   ar: {
-    trustLine: "مصمم لسويسرا · أسعار بالفرنك السويسري مع ضريبة MWST · صفحة الضيوف بـ 5 لغات",
+    trustLine: "مصمم لسويسرا · أسعار بالفرنك السويسري مع ضريبة MWST · صفحة الضيوف بـ 6 لغات",
     compareTitle: "عمولة أم سعر ثابت؟",
     compareExample: "مثال: 100 طلب بقيمة 30 فرنك للطلب شهرياً",
     platformName: "منصة التوصيل",
@@ -939,7 +939,7 @@ export const conversionCopy: Record<
     pricingDetails: "عرض تفاصيل الأسعار كاملة",
   },
   tr: {
-    trustLine: "İsviçre için geliştirildi · CHF fiyatlar ve KDV · 5 dilde misafir sayfası",
+    trustLine: "İsviçre için geliştirildi · CHF fiyatlar ve KDV · 6 dilde misafir sayfası",
     compareTitle: "Komisyon mu, sabit fiyat mı?",
     compareExample: "Örnek: ayda CHF 30'luk 100 sipariş",
     platformName: "Teslimat platformu",
