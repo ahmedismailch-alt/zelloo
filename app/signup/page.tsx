@@ -3,7 +3,8 @@
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { trackPixel } from "@/lib/meta-pixel";
+import { trackPixel, trackPixelCustom } from "@/lib/meta-pixel";
+import { trackFunnel } from "@/lib/funnel";
 import { supabase } from "../../lib/supabase";
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context";
 import { signupCopy } from "@/lib/i18n/auth-copy";
@@ -27,6 +28,8 @@ export default function SignupPage() {
 
   useEffect(() => {
     trackPixel("InitiateCheckout", { value: 39, currency: "CHF" });
+    trackPixelCustom("SignupStart");
+    trackFunnel("signup_start");
   }, []);
 
   async function handleSignup(e: React.FormEvent) {

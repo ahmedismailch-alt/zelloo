@@ -105,6 +105,12 @@ export default function PrivacyPage() {
                 ausschliesslich zur Transkription verarbeitet, nicht dauerhaft bei uns gespeichert).
               </li>
             </ul>
+            <p className="mt-3">
+              <span className="font-semibold">Anonyme Messung auf unserer Website:</span> Wir zählen anonym, wie oft
+              Besucher auf die Demo klicken oder die Anmeldung starten. Dabei werden keine Cookies gesetzt und keine
+              Personen identifiziert; gespeichert werden nur das Ereignis, die Herkunft (z. B. Werbekampagne) und der
+              Zeitpunkt.
+            </p>
           </section>
 
           <section>

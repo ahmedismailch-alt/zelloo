@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { trackFunnel } from "@/lib/funnel"
 import { heroCopy, useLang } from "./language-switcher"
 
 type MockupCopy = {
@@ -180,6 +181,7 @@ export function HeroContent() {
           </a>
           <a
             href={`/demo?lang=${lang}`}
+            onClick={() => trackFunnel("demo_click")}
             className="border border-black text-black font-bold px-8 py-3 rounded-lg min-h-11 flex items-center"
           >
             {t.demo}
