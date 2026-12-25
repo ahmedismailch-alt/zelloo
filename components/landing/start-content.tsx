@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Logo } from "@/components/logo"
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context"
 import { LegalFooter } from "@/components/landing/legal-footer"
+import { SocialProof } from "@/components/landing/social-proof"
 import { startCopy } from "@/lib/i18n/start-copy"
 import { trackPixel } from "@/lib/meta-pixel"
 
@@ -56,6 +57,8 @@ export function StartContent() {
             ))}
           </ol>
         </section>
+
+        <SocialProof />
 
         <section className="mt-12">
           <h2 className="text-xl font-bold">{t.featuresTitle}</h2>

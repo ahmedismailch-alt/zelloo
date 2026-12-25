@@ -6,6 +6,8 @@ import { captureTrafficSource } from "@/lib/traffic-source";
 
 const SESSION_KEY = "zelloo_visit_sent";
 const OWNER_KEY = "zelloo_no_track";
+// A session is counted once, on whichever of these pages the visitor lands on first.
+const TRACKED_PATHS = ["/", "/start"];
 
 // Opening /?notrack=1 once marks this device as the owner's; /?notrack=0 undoes it.
 function isOwnerDevice() {
@@ -25,7 +27,7 @@ export function VisitTracker() {
   useEffect(() => {
     // Remember the ad source from whichever page the visitor lands on first.
     const traffic = captureTrafficSource();
-    if (pathname !== "/") return;
+    if (!TRACKED_PATHS.includes(pathname)) return;
     if (isOwnerDevice()) return;
 
     try {
@@ -39,7 +41,7 @@ export function VisitTracker() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        path: "/",
+        path: pathname,
         source: traffic.source,
         campaign: traffic.campaign,
       }),
