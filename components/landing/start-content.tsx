@@ -16,6 +16,7 @@ import { StartVideo } from "@/components/landing/start-video"
 import { useCookieBannerVisible } from "@/components/landing/use-cookie-banner-visible"
 import { startCopy } from "@/lib/i18n/start-copy"
 import { trackPixel } from "@/lib/meta-pixel"
+import { trackFunnel } from "@/lib/funnel"
 
 export function StartContent() {
   const { lang } = useLang()
@@ -51,7 +52,10 @@ export function StartContent() {
             </Link>
             <Link
               href="/demo"
-              onClick={() => trackPixel("ViewContent", { content_name: "demo_click" })}
+              onClick={() => {
+                trackPixel("ViewContent", { content_name: "demo_click" })
+                trackFunnel("demo_click")
+              }}
               className="flex min-h-12 items-center justify-center rounded-lg border border-zinc-300 px-6 text-base font-semibold text-zinc-900"
             >
               {t.ctaDemo}

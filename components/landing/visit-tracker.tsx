@@ -3,23 +3,11 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { captureTrafficSource } from "@/lib/traffic-source";
+import { isOwnerDevice } from "@/lib/owner-device";
 
 const SESSION_KEY = "zelloo_visit_sent";
-const OWNER_KEY = "zelloo_no_track";
 // A session is counted once, on whichever of these pages the visitor lands on first.
 const TRACKED_PATHS = ["/", "/start"];
-
-// Opening /?notrack=1 once marks this device as the owner's; /?notrack=0 undoes it.
-function isOwnerDevice() {
-  try {
-    const flag = new URLSearchParams(window.location.search).get("notrack");
-    if (flag === "1") window.localStorage.setItem(OWNER_KEY, "1");
-    if (flag === "0") window.localStorage.removeItem(OWNER_KEY);
-    return window.localStorage.getItem(OWNER_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 export function VisitTracker() {
   const pathname = usePathname();

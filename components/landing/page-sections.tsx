@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { trackFunnel } from "@/lib/funnel"
 import { Logo } from "@/components/logo";
 import { AnimatedJourney } from "@/components/landing/animated-journey"
 import { ComparisonTable } from "./comparison-table"
@@ -109,6 +110,7 @@ export function PageSections() {
             </ul>
             <a
               href={`/demo?type=restaurant&lang=${lang}&reserve=1`}
+              onClick={() => trackFunnel("demo_click")}
               className="inline-flex items-center border border-black text-black font-bold px-8 py-3 rounded-lg mt-6 min-h-11"
             >
               {rv.cta}
