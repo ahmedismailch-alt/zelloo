@@ -33,6 +33,7 @@ export const STAND_LANGS: { id: StandLang; label: string }[] = [
 type StandCopy = {
   headline: string;
   sub: string;
+  rateOn: string;
   scan: string;
   note: string;
 };
@@ -41,25 +42,29 @@ type StandCopy = {
 export const STAND_COPY: Record<StandLang, StandCopy> = {
   de: {
     headline: "Wie war Ihr Besuch?",
-    sub: "Teilen Sie Ihre Erfahrung auf Google.",
+    sub: "Teilen Sie Ihre Erfahrung mit uns.",
+    rateOn: "Bewerten Sie uns auf",
     scan: "QR-Code mit der Handykamera scannen",
     note: "Ihre ehrliche Meinung hilft uns weiter.",
   },
   fr: {
     headline: "Comment était votre visite ?",
-    sub: "Partagez votre expérience sur Google.",
+    sub: "Partagez votre expérience avec nous.",
+    rateOn: "Évaluez-nous sur",
     scan: "Scannez le code QR avec votre téléphone",
     note: "Votre avis honnête nous aide à progresser.",
   },
   it: {
     headline: "Com'è andata la vostra visita?",
-    sub: "Condividete la vostra esperienza su Google.",
+    sub: "Condividete la vostra esperienza con noi.",
+    rateOn: "Recensiteci su",
     scan: "Inquadrate il codice QR con il telefono",
     note: "La vostra opinione sincera ci aiuta a migliorare.",
   },
   en: {
     headline: "How was your visit?",
-    sub: "Share your experience on Google.",
+    sub: "Share your experience with us.",
+    rateOn: "Review us on",
     scan: "Scan the QR code with your phone camera",
     note: "Your honest opinion helps us improve.",
   },
@@ -221,12 +226,15 @@ export function drawReviewStand(
   const subH = measure(ctx, copy.sub, textWidth, subSize, 500, font, 1.25);
   const scanH = measure(ctx, copy.scan, textWidth, scanSize, 700, font, 1.25);
   const noteH = measure(ctx, copy.note, textWidth, noteSize, 500, font, 1.25);
+  const rateSize = 40 * u;
+  const rateH = measure(ctx, copy.rateOn, textWidth, rateSize, 700, font, 1.2);
   const footerH = opts.poweredBy ? 56 * u : 0;
 
   const top = frameInset + 70 * u;
   const bottom = h - frameInset - 40 * u - footerH;
-  const markSize = 70 * u;
-  const fixed = nameH + headH + subH + scanH + noteH + markSize + gap * 7 + 4 * u;
+  const markSize = 92 * u;
+  const fixed =
+    nameH + headH + subH + scanH + noteH + rateH + markSize + gap * 7.3 + 4 * u;
   const available = bottom - top - fixed;
   const boxSize = Math.max(w * 0.34, Math.min(w * 0.6, available));
 
@@ -240,6 +248,7 @@ export function drawReviewStand(
   y += paragraph(ctx, copy.headline, cx, y, textWidth, headSize, 800, INK, font, 1.08) + gap * 0.6;
   y += paragraph(ctx, copy.sub, cx, y, textWidth, subSize, 500, SOFT, font, 1.25) + gap;
 
+  y += paragraph(ctx, copy.rateOn, cx, y, textWidth, rateSize, 700, INK, font, 1.2) + gap * 0.3;
   drawGoogleMark(ctx, cx, y, markSize, INK);
   y += markSize + gap;
 
