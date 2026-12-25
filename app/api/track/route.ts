@@ -21,7 +21,8 @@ export async function POST(request: Request) {
   }
 
   const input = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
-  if (input.path !== "/") {
+  const path = input.path;
+  if (path !== "/" && path !== "/start") {
     return NextResponse.json({ error: "Ungültige Anfrage." }, { status: 400 });
   }
 
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     const { error } = await getSupabaseAdmin()
       .from("page_views")
       .insert({
-        path: "/",
+        path,
         source: cleanTag(input.source) ?? "direct",
         campaign: cleanTag(input.campaign),
       });

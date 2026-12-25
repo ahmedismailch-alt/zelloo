@@ -8,7 +8,13 @@ const WINDOW_DAYS = 30;
 const MAX_VIEWS = 20000;
 const MAX_USER_PAGES = 10;
 
-type SourceRow = { source: string; visits: number; signups: number; paying: number };
+type SourceRow = {
+  source: string;
+  visits: number;
+  startVisits: number;
+  signups: number;
+  paying: number;
+};
 
 function zurichDay(value: string | number | Date) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(
@@ -27,7 +33,7 @@ export async function GET(request: Request) {
 
     const { data: views, error } = await supabase
       .from("page_views")
-      .select("source, created_at")
+      .select("source, path, created_at")
       .gte("created_at", since)
       .order("created_at", { ascending: false })
       .limit(MAX_VIEWS);
@@ -44,7 +50,7 @@ export async function GET(request: Request) {
     const row = (source: string) => {
       let entry = bySource.get(source);
       if (!entry) {
-        entry = { source, visits: 0, signups: 0, paying: 0 };
+        entry = { source, visits: 0, startVisits: 0, signups: 0, paying: 0 };
         bySource.set(source, entry);
       }
       return entry;
@@ -53,11 +59,23 @@ export async function GET(request: Request) {
     const today = zurichDay(now);
     let visitsToday = 0;
     let visitsWeek = 0;
+    let startVisitsToday = 0;
+    let startVisitsWeek = 0;
+    let startVisitsMonth = 0;
     for (const view of views || []) {
       const time = new Date(view.created_at).getTime();
-      if (zurichDay(time) === today) visitsToday += 1;
-      if (now - time < 7 * DAY_MS) visitsWeek += 1;
-      row(view.source || "direct").visits += 1;
+      const isToday = zurichDay(time) === today;
+      const isWeek = now - time < 7 * DAY_MS;
+      if (isToday) visitsToday += 1;
+      if (isWeek) visitsWeek += 1;
+      const entry = row(view.source || "direct");
+      entry.visits += 1;
+      if (view.path === "/start") {
+        entry.startVisits += 1;
+        startVisitsMonth += 1;
+        if (isToday) startVisitsToday += 1;
+        if (isWeek) startVisitsWeek += 1;
+      }
     }
 
     // The ad source is stored in each owner's auth metadata at signup, so no restaurants column is needed.
@@ -116,6 +134,9 @@ export async function GET(request: Request) {
         visitsToday,
         visitsWeek,
         visitsMonth: totalVisits,
+        startVisitsToday,
+        startVisitsWeek,
+        startVisitsMonth,
         signupsToday,
         signupsWeek,
         signupsMonth: totalSignups,

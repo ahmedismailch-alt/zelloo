@@ -6,6 +6,7 @@ import { supabase } from "../../lib/supabase";
 type SourceRow = {
   source: string;
   visits: number;
+  startVisits: number;
   signups: number;
   paying: number;
 };
@@ -15,6 +16,9 @@ type Traffic = {
     visitsToday: number;
     visitsWeek: number;
     visitsMonth: number;
+    startVisitsToday: number;
+    startVisitsWeek: number;
+    startVisitsMonth: number;
     signupsToday: number;
     signupsWeek: number;
     signupsMonth: number;
@@ -81,8 +85,9 @@ export function TrafficPanel() {
           Besucher und Werbung
         </h2>
         <p className="text-xs text-gray-400 mt-1">
-          Besuche der Startseite, Anmeldungen und zahlende Kunden pro
-          Werbequelle (letzte 30 Tage). Ohne Cookies, ohne IP-Adresse.
+          Besuche der Startseite und der Werbeseite (/start), Anmeldungen und
+          zahlende Kunden pro Werbequelle (letzte 30 Tage). Ohne Cookies,
+          ohne IP-Adresse. Früher erfasste Besuche zählen als Startseite.
         </p>
       </div>
 
@@ -109,6 +114,9 @@ export function TrafficPanel() {
             <Stat label="Besuche heute" value={traffic.stats.visitsToday} />
             <Stat label="Besuche 7 Tage" value={traffic.stats.visitsWeek} />
             <Stat label="Besuche 30 Tage" value={traffic.stats.visitsMonth} />
+            <Stat label="Werbeseite heute" value={traffic.stats.startVisitsToday} />
+            <Stat label="Werbeseite 7 Tage" value={traffic.stats.startVisitsWeek} />
+            <Stat label="Werbeseite 30 Tage" value={traffic.stats.startVisitsMonth} />
             <Stat label="Anmeldungen heute" value={traffic.stats.signupsToday} />
             <Stat label="Anmeldungen 7 Tage" value={traffic.stats.signupsWeek} />
             <Stat label="Anmeldungen 30 Tage" value={traffic.stats.signupsMonth} />
@@ -149,8 +157,9 @@ export function TrafficPanel() {
                       {rate(s.signups, s.visits)} Anmeldequote
                     </p>
                   </div>
-                  <dl className="grid grid-cols-3 gap-2 text-center">
+                  <dl className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
                     <Cell label="Besuche" value={s.visits} />
+                    <Cell label="davon /start" value={s.startVisits} />
                     <Cell label="Anmeldungen" value={s.signups} />
                     <Cell label="Zahlend" value={s.paying} highlight={s.paying > 0} />
                   </dl>
