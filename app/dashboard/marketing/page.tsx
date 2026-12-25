@@ -5,15 +5,17 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { supabase } from "@/lib/supabase";
-import { readBrandColor, readLogoUrl } from "@/lib/branding";
+import { readBrandColor, readGoogleReviewUrl, readLogoUrl } from "@/lib/branding";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { MarketingKit } from "@/components/dashboard/marketing-kit";
+import { ReviewStandKit } from "@/components/dashboard/review-stand-kit";
 
 type Restaurant = {
   id: number | string;
   name: string;
   logoUrl: string | null;
   brandColor: string | null;
+  googleReviewUrl: string | null;
 };
 
 export default function MarketingPage() {
@@ -59,12 +61,22 @@ export default function MarketingPage() {
           logoUrl = readLogoUrl(branding?.logo_url);
           brandColor = readBrandColor(branding?.brand_color);
         }
+        let googleReviewUrl: string | null = null;
+        if (data) {
+          // Separate read: a missing google_review_url column must not break the page.
+          const { data: google } = await supabase
+            .from("restaurants")
+            .select("google_review_url")
+            .eq("id", data.id)
+            .maybeSingle();
+          googleReviewUrl = readGoogleReviewUrl(google?.google_review_url);
+        }
         if (cancelled) return;
 
         setOrigin(window.location.origin);
         setRestaurant(
           data
-            ? { id: data.id, name: data.name, logoUrl, brandColor }
+            ? { id: data.id, name: data.name, logoUrl, brandColor, googleReviewUrl }
             : null
         );
       } catch (error) {
@@ -138,6 +150,11 @@ export default function MarketingPage() {
             restaurantLink={restaurantLink}
             logoUrl={restaurant.logoUrl}
             brandColor={restaurant.brandColor}
+          />
+
+          <ReviewStandKit
+            restaurantName={restaurant.name}
+            googleReviewUrl={restaurant.googleReviewUrl}
           />
         </div>
       </main>
