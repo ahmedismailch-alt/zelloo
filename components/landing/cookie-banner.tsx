@@ -1,14 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { useSyncExternalStore } from "react"
-import {
-  getConsentSnapshot,
-  getServerConsentSnapshot,
-  subscribeConsent,
-  writeConsent,
-} from "@/lib/cookie-consent"
+import { writeConsent } from "@/lib/cookie-consent"
 import { useLang, type Lang } from "./lang-context"
+import { useCookieBannerVisible } from "./use-cookie-banner-visible"
 
 const copy: Record<Lang, { text: string; privacy: string; accept: string; decline: string }> = {
   de: {
@@ -50,12 +45,10 @@ const copy: Record<Lang, { text: string; privacy: string; accept: string; declin
 }
 
 export function CookieBanner() {
-  const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getServerConsentSnapshot)
+  const visible = useCookieBannerVisible()
   const { lang } = useLang()
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
 
-  if (consent !== "unset") return null
-  if (!pixelId || !/^\d{8,20}$/.test(pixelId)) return null
+  if (!visible) return null
 
   const t = copy[lang]
 

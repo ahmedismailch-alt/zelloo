@@ -5,11 +5,21 @@ import { Logo } from "@/components/logo"
 import { LanguageSwitcher, useLang } from "@/components/landing/lang-context"
 import { LegalFooter } from "@/components/landing/legal-footer"
 import { SocialProof } from "@/components/landing/social-proof"
+import { StartFaq } from "@/components/landing/start-faq"
+import { StartScreenshots } from "@/components/landing/start-screenshots"
+import {
+  START_FINAL_CTA_ID,
+  START_HERO_CTA_ID,
+  StartStickyCta,
+} from "@/components/landing/start-sticky-cta"
+import { StartVideo } from "@/components/landing/start-video"
+import { useCookieBannerVisible } from "@/components/landing/use-cookie-banner-visible"
 import { startCopy } from "@/lib/i18n/start-copy"
 import { trackPixel } from "@/lib/meta-pixel"
 
 export function StartContent() {
   const { lang } = useLang()
+  const bannerVisible = useCookieBannerVisible()
   const t = startCopy[lang]
 
   return (
@@ -33,6 +43,7 @@ export function StartContent() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
+              id={START_HERO_CTA_ID}
               href="/signup"
               className="flex min-h-12 items-center justify-center rounded-lg bg-[#c41e24] px-6 text-base font-semibold text-white"
             >
@@ -58,6 +69,8 @@ export function StartContent() {
           </ol>
         </section>
 
+        <StartVideo />
+        <StartScreenshots />
         <SocialProof />
 
         <section className="mt-12">
@@ -77,10 +90,13 @@ export function StartContent() {
           <p>{t.deliveryNote}</p>
         </section>
 
+        <StartFaq />
+
         <section className="mt-12 rounded-2xl bg-zinc-900 p-6 text-white">
           <h2 className="text-balance text-2xl font-bold">{t.finalTitle}</h2>
           <p className="mt-2 text-sm text-zinc-300">{t.priceLine}</p>
           <Link
+            id={START_FINAL_CTA_ID}
             href="/signup"
             className="mt-5 flex min-h-12 items-center justify-center rounded-lg bg-[#c41e24] px-6 text-base font-semibold text-white"
           >
@@ -89,7 +105,10 @@ export function StartContent() {
           <p className="mt-4 text-sm text-zinc-400">{t.contact}</p>
         </section>
       </main>
-      <LegalFooter />
+      <div className={bannerVisible ? "pb-48 md:pb-0" : "pb-24 md:pb-0"}>
+        <LegalFooter />
+      </div>
+      <StartStickyCta label={t.ctaPrimary} />
     </div>
   )
 }
