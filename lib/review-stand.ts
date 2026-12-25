@@ -1,5 +1,19 @@
 export type StandSize = "A6" | "A5";
 export type StandLang = "de" | "fr" | "it" | "en";
+export type StandTheme = "light" | "dark";
+
+export const STAND_THEMES: { id: StandTheme; label: string }[] = [
+  { id: "light", label: "Hell" },
+  { id: "dark", label: "Dunkel" },
+];
+
+const PALETTES: Record<
+  StandTheme,
+  { background: string; ink: string; soft: string; muted: string }
+> = {
+  light: { background: "#ffffff", ink: "#000000", soft: "#404040", muted: "#3a3a3a" },
+  dark: { background: "#000000", ink: "#ffffff", soft: "#d9d9d9", muted: "#d0d0d0" },
+};
 
 export const STAND_SIZES: Record<
   StandSize,
@@ -57,13 +71,10 @@ export type StandDrawOptions = {
   icon: HTMLImageElement | null;
   poweredBy: boolean;
   fontFamily: string;
+  theme: StandTheme;
 };
 
 type Ctx = CanvasRenderingContext2D;
-
-const INK = "#000000";
-const SOFT = "#404040";
-const MUTED = "#3a3a3a";
 
 function roundRectPath(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
@@ -126,7 +137,14 @@ function measure(
   return wrap(ctx, text, maxWidth).length * size * lineHeight;
 }
 
-function drawGrayIcon(ctx: Ctx, icon: HTMLImageElement, x: number, y: number, h: number) {
+function drawGrayIcon(
+  ctx: Ctx,
+  icon: HTMLImageElement,
+  x: number,
+  y: number,
+  h: number,
+  invert: boolean
+) {
   const w = (icon.naturalWidth / icon.naturalHeight) * h;
   const scratch = document.createElement("canvas");
   scratch.width = Math.max(1, Math.round(w));
@@ -137,7 +155,8 @@ function drawGrayIcon(ctx: Ctx, icon: HTMLImageElement, x: number, y: number, h:
   const image = sctx.getImageData(0, 0, scratch.width, scratch.height);
   const data = image.data;
   for (let i = 0; i < data.length; i += 4) {
-    const gray = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+    const luminance = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+    const gray = invert ? 255 - luminance : luminance;
     data[i] = gray;
     data[i + 1] = gray;
     data[i + 2] = gray;
@@ -163,8 +182,10 @@ export function drawReviewStand(
   const copy = STAND_COPY[lang];
   const cx = w / 2;
   const textWidth = w * 0.78;
+  const { background, ink: INK, soft: SOFT, muted: MUTED } = PALETTES[opts.theme];
+  const isDark = opts.theme === "dark";
 
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = background;
   ctx.fillRect(0, 0, w, h);
 
   const frameInset = 36 * u;
@@ -205,13 +226,16 @@ export function drawReviewStand(
 
   const boxX = cx - boxSize / 2;
   const radius = boxSize * 0.06;
+  // The QR needs a white quiet zone with dark modules in both themes, or cameras cannot read it.
   ctx.fillStyle = "#ffffff";
   roundRectPath(ctx, boxX, y, boxSize, boxSize, radius);
   ctx.fill();
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 9 * u;
-  roundRectPath(ctx, boxX + 4.5 * u, y + 4.5 * u, boxSize - 9 * u, boxSize - 9 * u, radius);
-  ctx.stroke();
+  if (!isDark) {
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 9 * u;
+    roundRectPath(ctx, boxX + 4.5 * u, y + 4.5 * u, boxSize - 9 * u, boxSize - 9 * u, radius);
+    ctx.stroke();
+  }
   if (opts.qr) {
     const pad = boxSize * 0.08;
     ctx.imageSmoothingEnabled = false;
@@ -233,7 +257,7 @@ export function drawReviewStand(
     const totalW = iconW + spacing + labelW;
     const startX = cx - totalW / 2;
     const baseY = h - frameInset - 40 * u;
-    if (opts.icon) drawGrayIcon(ctx, opts.icon, startX, baseY - iconH + 4 * u, iconH);
+    if (opts.icon) drawGrayIcon(ctx, opts.icon, startX, baseY - iconH + 4 * u, iconH, isDark);
     ctx.fillStyle = MUTED;
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";

@@ -7,8 +7,10 @@ import {
   drawReviewStand,
   STAND_LANGS,
   STAND_SIZES,
+  STAND_THEMES,
   type StandLang,
   type StandSize,
+  type StandTheme,
 } from "@/lib/review-stand";
 
 type Props = {
@@ -38,6 +40,7 @@ function loadIcon(): Promise<HTMLImageElement | null> {
 export function ReviewStandKit({ restaurantName, googleReviewUrl }: Props) {
   const [size, setSize] = useState<StandSize>("A6");
   const [lang, setLang] = useState<StandLang>("de");
+  const [theme, setTheme] = useState<StandTheme>("light");
   const [poweredBy, setPoweredBy] = useState(true);
   const [icon, setIcon] = useState<HTMLImageElement | null>(null);
   const [printSrc, setPrintSrc] = useState<string | null>(null);
@@ -68,16 +71,17 @@ export function ReviewStandKit({ restaurantName, googleReviewUrl }: Props) {
       qr,
       icon,
       poweredBy,
+      theme,
       fontFamily: getComputedStyle(document.body).fontFamily || "sans-serif",
     });
-  }, [size, lang, restaurantName, icon, poweredBy]);
+  }, [size, lang, theme, restaurantName, icon, poweredBy]);
 
   useEffect(() => {
     if (!googleReviewUrl) return;
     void render();
   }, [render, googleReviewUrl]);
 
-  const filenameBase = `zelloo-google-stand-${size.toLowerCase()}-${lang}`;
+  const filenameBase = `zelloo-google-stand-${size.toLowerCase()}-${lang}-${theme}`;
 
   function download() {
     const canvas = previewRef.current;
@@ -196,6 +200,27 @@ export function ReviewStandKit({ restaurantName, googleReviewUrl }: Props) {
               })}
             </div>
 
+            <div className="mt-2 grid grid-cols-2 gap-2" role="group" aria-label="Farbe">
+              {STAND_THEMES.map((option) => {
+                const active = option.id === theme;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setTheme(option.id)}
+                    className={`min-h-11 rounded-xl border px-3 text-sm font-bold transition-colors ${
+                      active
+                        ? "border-orange-500 bg-orange-50 text-black"
+                        : "border-gray-200 bg-white text-gray-700"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="mx-auto mt-4 max-w-72 overflow-hidden rounded-xl border bg-gray-100">
               <canvas
                 ref={previewRef}
@@ -251,6 +276,12 @@ export function ReviewStandKit({ restaurantName, googleReviewUrl }: Props) {
               eine ehrliche Meinung, ohne Sterne-Vorgabe und ohne Gegenleistung, so wie es die
               Google-Richtlinien verlangen.
             </p>
+            {theme === "dark" && (
+              <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                Die dunkle Variante braucht viel Tinte. Für den Druck im Lokal empfehlen wir die
+                helle Variante; die dunkle eignet sich für die Druckerei.
+              </p>
+            )}
           </>
         )}
 
