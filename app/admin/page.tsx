@@ -9,6 +9,7 @@ import { OrderBell } from "../../lib/order-bell";
 import { DirectoryListingsPanel } from "../../components/admin/directory-listings-panel";
 import { ActivityPanel } from "../../components/admin/activity-panel";
 import { TrafficPanel } from "../../components/admin/traffic-panel";
+import { SetupRemindersPanel } from "../../components/admin/setup-reminders-panel";
 import {
   IncompleteSetupPanel,
   type SetupProgress,
@@ -527,6 +528,7 @@ export default function AdminPage() {
             )}
 
             <TrafficPanel />
+            <SetupRemindersPanel />
       <ActivityPanel />
 
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">

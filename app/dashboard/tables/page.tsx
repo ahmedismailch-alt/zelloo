@@ -54,6 +54,13 @@ export default function TablesPage() {
         if (cancelled) return;
 
         if (data) {
+          // Setup step "QR codes viewed"; ignored when the column is missing.
+          void supabase
+            .from("restaurants")
+            .update({ setup_qr_opened_at: new Date().toISOString() })
+            .eq("id", data.id)
+            .is("setup_qr_opened_at", null);
+
           const { data: venue } = await supabase
             .from("restaurants")
             .select("venue_type")

@@ -54,6 +54,7 @@ export default function SignupPage() {
           restaurant_url: "",
           venue_type: "restaurant",
           city: "",
+          language: lang,
           ...(referralCode ? { referral_code: referralCode } : {}),
           signup_source: traffic.source,
           ...(traffic.campaign ? { signup_campaign: traffic.campaign } : {}),
