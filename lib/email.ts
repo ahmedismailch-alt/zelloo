@@ -5,9 +5,10 @@ type SendEmailInput = {
   subject: string;
   html: string;
   text: string;
+  headers?: Record<string, string>;
 };
 
-export async function sendEmail({ to, subject, html, text }: SendEmailInput) {
+export async function sendEmail({ to, subject, html, text, headers }: SendEmailInput) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("Zelloo email error: RESEND_API_KEY is not set.");
@@ -27,6 +28,7 @@ export async function sendEmail({ to, subject, html, text }: SendEmailInput) {
       subject,
       html,
       text,
+      ...(headers ? { headers } : {}),
     }),
   });
 

@@ -171,6 +171,15 @@ export function OperationsSettings({ restaurantId }: { restaurantId: number | st
       })
       .eq("id", restaurantId);
 
+    if (!updateError) {
+      // Marks the hours step as done even for places that are always open (hours stay null).
+      // Ignored on purpose when the setup column does not exist yet.
+      await supabase
+        .from("restaurants")
+        .update({ setup_hours_choice: useHours ? "custom" : "always" })
+        .eq("id", restaurantId);
+    }
+
     let reservationSaveError = null;
     if (!updateError && waitAvailable) {
       const result = await supabase

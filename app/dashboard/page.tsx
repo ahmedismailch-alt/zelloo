@@ -16,6 +16,10 @@ import { useWaiterCalls } from "../../lib/use-waiter-calls";
 import { WaiterCallBanner } from "../../components/dashboard/waiter-call-banner";
 import { ConnectionBanner } from "../../components/dashboard/connection-banner";
 import { StartGuide } from "../../components/dashboard/start-guide";
+import {
+  OnboardingChecklist,
+  type OnboardingStatus,
+} from "../../components/dashboard/onboarding-checklist";
 import { TEST_ORDER_NAME, isTestOrder } from "../../lib/test-order";
 import type { Access } from "../../lib/subscription";
 import {
@@ -267,12 +271,7 @@ export default function DashboardPage() {
   const [baristaMode, setBaristaMode] = useState(false);
   const [adminMessages, setAdminMessages] = useState<AdminMessage[]>([]);
   const [dismissingMessageId, setDismissingMessageId] = useState<string | null>(null);
-  const [onboarding, setOnboarding] = useState<{
-    menuItemsCount: number;
-    totalOrders: number;
-    hasLocation: boolean | null;
-    googleConfirmed: boolean | null;
-  } | null>(null);
+  const [onboarding, setOnboarding] = useState<OnboardingStatus | null>(null);
 
   const welcomeRequestedRef = useRef(false);
   const knownIdsRef = useRef<Set<string> | null>(null);
@@ -623,7 +622,7 @@ export default function DashboardPage() {
 
     async function loadOnboardingStatus() {
       try {
-        const [menuItemsResult, ordersResult, cityResult, confirmResult] =
+        const [menuItemsResult, ordersResult, cityResult, confirmResult, setupResult] =
           await Promise.all([
           supabase
             .from("menu_items")
@@ -645,9 +644,21 @@ export default function DashboardPage() {
             .select("google_listing_confirmed_at")
             .eq("id", restaurantId)
             .maybeSingle(),
+          supabase
+            .from("restaurants")
+            .select("opening_hours, setup_hours_choice, setup_qr_opened_at")
+            .eq("id", restaurantId)
+            .maybeSingle(),
         ]);
 
         if (cancelled) return;
+
+        // Missing setup columns must not nag the owner: hide those steps instead.
+        const setupRow = setupResult.error ? null : setupResult.data;
+        const qrOpened = setupRow ? Boolean(setupRow.setup_qr_opened_at) : null;
+        const hoursDone = setupRow
+          ? Boolean(setupRow.opening_hours) || Boolean(setupRow.setup_hours_choice)
+          : null;
 
         // A missing google_listing_confirmed_at column must not nag the owner.
         const googleConfirmed =
@@ -667,6 +678,8 @@ export default function DashboardPage() {
           totalOrders: ordersResult.count ?? 0,
           hasLocation,
           googleConfirmed,
+          qrOpened,
+          hoursDone,
         });
       } catch (error) {
         console.error(error);
@@ -1455,89 +1468,7 @@ export default function DashboardPage() {
           />
         )}
 
-        {onboarding &&
-          (onboarding.menuItemsCount === 0 ||
-            onboarding.totalOrders === 0 ||
-            onboarding.hasLocation === false ||
-            onboarding.googleConfirmed === false) && (
-            <div className="mb-6 bg-white border rounded-2xl p-4">
-              <div className="mb-3">
-                <p className="text-sm font-black">Erste Schritte</p>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  So werden Sie gefunden und die ersten Bestellungen kommen an.
-                </p>
-              </div>
-
-              <ul className="flex flex-col gap-2">
-                {[
-                  {
-                    done: onboarding.menuItemsCount > 0,
-                    label: "Menü hinzufügen",
-                    href: "/menu",
-                    cta: "Zur Speisekarte",
-                  },
-                  ...(onboarding.hasLocation === null
-                    ? []
-                    : [
-                        {
-                          done: onboarding.hasLocation,
-                          label: "Ort und Adresse eintragen (für Google)",
-                          href: "/dashboard/settings#google",
-                          cta: "Eintragen",
-                        },
-                      ]),
-                  ...(onboarding.googleConfirmed === null
-                    ? []
-                    : [
-                        {
-                          done: onboarding.googleConfirmed,
-                          label: "Bestell-Link bei Google eintragen",
-                          href: "/dashboard/settings#google",
-                          cta: "Anleitung",
-                        },
-                      ]),
-                  {
-                    done: onboarding.totalOrders > 0,
-                    label: "Erste Bestellung erhalten",
-                  },
-                ].map((step) => (
-                  <li
-                    key={step.label}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`shrink-0 h-5 w-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
-                          step.done
-                            ? "bg-green-600 text-white"
-                            : "bg-gray-200 text-gray-500"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {step.done ? "✓" : ""}
-                      </span>
-                      <span
-                        className={`text-sm font-semibold truncate ${
-                          step.done ? "text-gray-400" : "text-black"
-                        }`}
-                      >
-                        {step.label}
-                      </span>
-                    </div>
-
-                    {!step.done && step.href && (
-                      <Link
-                        href={step.href}
-                        className="shrink-0 text-xs font-bold text-orange-600 underline"
-                      >
-                        {step.cta}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        {onboarding && <OnboardingChecklist status={onboarding} />}
 
         <div className="flex justify-between items-start gap-4 mb-4 md:mb-6">
           <div className="min-w-0">
