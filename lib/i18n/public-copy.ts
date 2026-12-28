@@ -55,6 +55,22 @@ export type PublicCopy = {
     orderNow: string
     call: string
     website: string
+    discover: string
+    showAll: string
+    partners: (count: number) => string
+    freeDelivery: string
+    noFee: string
+    pickupMode: string
+    deliveryMode: string
+    modeLabel: string
+    categoriesTitle: string
+    done: string
+    reset: string
+    popular: string
+    others: string
+    showPartners: (count: number) => string
+    filters: string
+    allCuisines: string
   }
   location: {
     near: string
@@ -144,6 +160,22 @@ export const publicCopy: Record<Lang, PublicCopy> = {
       orderNow: "Jetzt bestellen",
       call: "Anrufen",
       website: "Webseite",
+      discover: "Entdecke, was dir schmeckt",
+      showAll: "Alle anzeigen",
+      partners: (count) => `Bei ${count} Partnern bestellen`,
+      freeDelivery: "Kostenlose Lieferung",
+      noFee: "Keine Liefergebühr",
+      pickupMode: "Abholung",
+      deliveryMode: "Lieferung",
+      modeLabel: "Bestellart",
+      categoriesTitle: "Kategorien auswählen",
+      done: "Fertig",
+      reset: "Zurücksetzen",
+      popular: "Beliebte Kategorien",
+      others: "Alle anderen Kategorien (A–Z)",
+      showPartners: (count) => `${count} Partner anzeigen`,
+      filters: "Filter",
+      allCuisines: "Alle",
     },
     location: {
       near: "Nähe: ",
@@ -233,6 +265,22 @@ export const publicCopy: Record<Lang, PublicCopy> = {
       orderNow: "Commander maintenant",
       call: "Appeler",
       website: "Site web",
+      discover: "Découvrez ce qui vous plaît",
+      showAll: "Tout afficher",
+      partners: (count) => `Commander chez ${count} partenaires`,
+      freeDelivery: "Livraison gratuite",
+      noFee: "Pas de frais de livraison",
+      pickupMode: "À emporter",
+      deliveryMode: "Livraison",
+      modeLabel: "Mode de commande",
+      categoriesTitle: "Choisir des catégories",
+      done: "Terminé",
+      reset: "Réinitialiser",
+      popular: "Catégories populaires",
+      others: "Toutes les autres catégories (A–Z)",
+      showPartners: (count) => `Afficher ${count} partenaires`,
+      filters: "Filtres",
+      allCuisines: "Tout",
     },
     location: {
       near: "Proche : ",
@@ -321,6 +369,22 @@ export const publicCopy: Record<Lang, PublicCopy> = {
       orderNow: "Ordina ora",
       call: "Chiama",
       website: "Sito web",
+      discover: "Scopri cosa ti piace",
+      showAll: "Mostra tutti",
+      partners: (count) => `Ordina da ${count} partner`,
+      freeDelivery: "Consegna gratuita",
+      noFee: "Nessun costo di consegna",
+      pickupMode: "Ritiro",
+      deliveryMode: "Consegna",
+      modeLabel: "Tipo di ordine",
+      categoriesTitle: "Scegli le categorie",
+      done: "Fatto",
+      reset: "Reimposta",
+      popular: "Categorie popolari",
+      others: "Tutte le altre categorie (A–Z)",
+      showPartners: (count) => `Mostra ${count} partner`,
+      filters: "Filtri",
+      allCuisines: "Tutti",
     },
     location: {
       near: "Vicino: ",
@@ -408,6 +472,22 @@ export const publicCopy: Record<Lang, PublicCopy> = {
       orderNow: "Order now",
       call: "Call",
       website: "Website",
+      discover: "Discover what you like",
+      showAll: "Show all",
+      partners: (count) => `Order from ${count} partners`,
+      freeDelivery: "Free delivery",
+      noFee: "No delivery fee",
+      pickupMode: "Pickup",
+      deliveryMode: "Delivery",
+      modeLabel: "Order type",
+      categoriesTitle: "Choose categories",
+      done: "Done",
+      reset: "Reset",
+      popular: "Popular categories",
+      others: "All other categories (A–Z)",
+      showPartners: (count) => `Show ${count} partners`,
+      filters: "Filters",
+      allCuisines: "All",
     },
     location: {
       near: "Near: ",
@@ -494,6 +574,22 @@ export const publicCopy: Record<Lang, PublicCopy> = {
       orderNow: "اطلب الآن",
       call: "اتصل",
       website: "الموقع",
+      discover: "اكتشف ما يعجبك",
+      showAll: "عرض الكل",
+      partners: (count) => `اطلب من ${count} شريكًا`,
+      freeDelivery: "توصيل مجاني",
+      noFee: "بدون رسوم توصيل",
+      pickupMode: "استلام",
+      deliveryMode: "توصيل",
+      modeLabel: "نوع الطلب",
+      categoriesTitle: "اختر الفئات",
+      done: "تم",
+      reset: "إعادة ضبط",
+      popular: "الفئات الشائعة",
+      others: "كل الفئات الأخرى (أ–ي)",
+      showPartners: (count) => `عرض ${count} شريكًا`,
+      filters: "تصفية",
+      allCuisines: "الكل",
     },
     location: {
       near: "القرب: ",
@@ -581,6 +677,22 @@ export const publicCopy: Record<Lang, PublicCopy> = {
       orderNow: "Şimdi sipariş ver",
       call: "Ara",
       website: "Web sitesi",
+      discover: "Sevdiğin lezzeti keşfet",
+      showAll: "Tümünü göster",
+      partners: (count) => `${count} partnerden sipariş ver`,
+      freeDelivery: "Ücretsiz teslimat",
+      noFee: "Teslimat ücreti yok",
+      pickupMode: "Gel-al",
+      deliveryMode: "Teslimat",
+      modeLabel: "Sipariş türü",
+      categoriesTitle: "Kategori seç",
+      done: "Tamam",
+      reset: "Sıfırla",
+      popular: "Popüler kategoriler",
+      others: "Diğer tüm kategoriler (A–Z)",
+      showPartners: (count) => `${count} partneri göster`,
+      filters: "Filtreler",
+      allCuisines: "Tümü",
     },
     location: {
       near: "Yakın: ",
