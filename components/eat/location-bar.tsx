@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import useSWR from "swr";
 import type { LatLng } from "@/lib/geo";
 import { usePublicCopy } from "@/components/seo/use-public-copy";
+import { eatCopy } from "@/lib/i18n/eat-copy";
 
 export type UserLocation = LatLng & { label: string };
 
@@ -22,12 +23,17 @@ const chipClass =
 export function LocationBar({
   location,
   onChange,
+  remember,
+  onRememberChange,
 }: {
   location: UserLocation | null;
   onChange: (location: UserLocation | null) => void;
+  remember: boolean;
+  onRememberChange: (remember: boolean) => void;
 }) {
-  const { t } = usePublicCopy();
+  const { t, lang } = usePublicCopy();
   const l = t.location;
+  const eat = eatCopy[lang];
   const [addressOpen, setAddressOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
@@ -82,18 +88,29 @@ export function LocationBar({
 
   if (location) {
     return (
-      <div className="mt-3 flex items-center gap-2">
-        <p className="min-w-0 flex-1 truncate text-sm font-semibold">
-          <span className="text-gray-500">{l.near}</span>
-          {location.label}
-        </p>
-        <button
-          type="button"
-          onClick={() => onChange(null)}
-          className="shrink-0 min-h-11 rounded-full border border-black/15 px-4 text-sm font-semibold"
-        >
-          {l.reset}
-        </button>
+      <div className="mt-3">
+        <div className="flex items-center gap-2">
+          <p className="min-w-0 flex-1 truncate text-sm font-semibold">
+            <span className="text-gray-500">{l.near}</span>
+            {location.label}
+          </p>
+          <button
+            type="button"
+            onClick={() => onChange(null)}
+            className="shrink-0 min-h-11 rounded-full border border-black/15 px-4 text-sm font-semibold"
+          >
+            {l.reset}
+          </button>
+        </div>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-gray-700">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(event) => onRememberChange(event.target.checked)}
+            className="size-5 shrink-0 accent-black"
+          />
+          {eat.remember}
+        </label>
       </div>
     );
   }

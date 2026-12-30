@@ -1,7 +1,7 @@
 import { getSupabaseAdmin } from "./supabase-server";
 import { listDirectoryRestaurants } from "./restaurant-directory";
 import { readCuisine } from "./cuisines";
-import { readLogoUrl } from "./branding";
+import { readBrandColor, readLogoUrl } from "./branding";
 import { readLatLng } from "./geo";
 import { loadRatingSummaries, publicAverage } from "./ratings";
 import {
@@ -26,6 +26,7 @@ export type EatMember = {
   href: string;
   cuisine: string | null;
   logoUrl: string | null;
+  brandColor: string | null;
   openNow: boolean;
   waitMinutes: number | null;
   offersDelivery: boolean;
@@ -79,6 +80,7 @@ async function loadMembers(): Promise<EatMember[]> {
     base,
     cuisineRows,
     logoRows,
+    colorRows,
     waitRows,
     hourRows,
     deliveryRows,
@@ -90,6 +92,7 @@ async function loadMembers(): Promise<EatMember[]> {
       listDirectoryRestaurants(),
       readExtra("cuisine, listed_in_eat"),
       readExtra("logo_url"),
+      readExtra("brand_color"),
       readExtra("wait_minutes"),
       readExtra("opening_hours, accepting_orders"),
       readExtra("delivery_fee_cents, delivery_min_order_cents, delivery_zones"),
@@ -127,6 +130,7 @@ async function loadMembers(): Promise<EatMember[]> {
       href: `/r/${restaurant.slug ?? restaurant.id}`,
       cuisine: readCuisine(cuisineRow?.cuisine),
       logoUrl: readLogoUrl(logoRows.get(restaurant.id)?.logo_url),
+      brandColor: readBrandColor(colorRows.get(restaurant.id)?.brand_color),
       openNow,
       waitMinutes: parseWaitMinutes(waitRows.get(restaurant.id)?.wait_minutes),
       offersDelivery:
