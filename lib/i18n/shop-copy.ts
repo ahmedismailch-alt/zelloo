@@ -1,8 +1,14 @@
-export type ShopLang = "de" | "fr" | "it" | "en";
+export type ShopLang = "de" | "fr" | "it" | "en" | "ar" | "tr";
 
-// The shop is offered in the four Swiss-market languages; other UI languages fall back to English.
+const SHOP_LANGS: readonly string[] = ["de", "fr", "it", "en", "ar", "tr"];
+
+// Any UI language the shop has no copy for falls back to English.
 export function toShopLang(lang: string): ShopLang {
-  return lang === "de" || lang === "fr" || lang === "it" || lang === "en" ? lang : "en";
+  return SHOP_LANGS.includes(lang) ? (lang as ShopLang) : "en";
+}
+
+export function shopDir(lang: string): "rtl" | "ltr" {
+  return lang === "ar" ? "rtl" : "ltr";
 }
 
 type ProductCopy = {
@@ -600,4 +606,270 @@ const en: ShopCopy = {
   },
 };
 
-export const SHOP_COPY: Record<ShopLang, ShopCopy> = { de, fr, it, en };
+const ar: ShopCopy = {
+  title: "متجر Zelloo",
+  subtitle:
+    "ستاندات تقييم وبطاقات NFC لعملك – مطعم، مقهى، فندق، صالون حلاقة، مخبز وغيرها، مع اسمك وشعارك ورابط التقييم على Google.",
+  perks: ["الشحن مشمول", "التوصيل داخل سويسرا فقط", "مدة التوصيل حوالي 7–10 أيام عمل"],
+  priceNote: "الأسعار بالفرنك السويسري (CHF)، بدون ضريبة القيمة المضافة.",
+  googleNote:
+    "يتم تنبيه الزبائن إلى إمكانية التقييم بشكل طوعي. Zelloo غير تابعة لشركة Google.",
+  howTitle: "كيف يعمل",
+  steps: [
+    {
+      title: "اطلب",
+      text: "اختر المنتج وأدخل الاسم والشعار ورابط التقييم على Google.",
+    },
+    {
+      title: "نحن نجهّز كل شيء",
+      text: "نصنع الستاند باسمك وشعارك ونرسله إليك.",
+    },
+    {
+      title: "الزبائن يقيّمون",
+      text: "يقرّب زبائنك هاتفهم من الستاند أو يمسحون رمز QR ويقيّمونك على Google.",
+    },
+  ],
+  cardSteps: [
+    {
+      title: "اطلب",
+      text: "اختر البطاقة وأدخل الاسم والشعار (اختياري) ورابط التقييم على Google.",
+    },
+    {
+      title: "نحن نجهّز كل شيء",
+      text: "نبرمج بطاقة NFC برابط Google الخاص بك ونرسلها إليك.",
+    },
+    {
+      title: "الزبائن يقيّمون",
+      text: "يقرّب زبائنك هاتفهم من البطاقة أو يمسحون رمز QR ويقيّمونك على Google.",
+    },
+  ],
+  specsTitle: "معلومات مهمة",
+  paymentTitle: "طرق الدفع",
+  paymentText: "TWINT وبطاقة مصرفية",
+  vatNote: "بدون ضريبة القيمة المضافة",
+  whatsappCta: "عندك سؤال قبل الشراء؟ راسلنا عبر واتساب",
+  whatsappMessage: "مرحباً Zelloo، عندي سؤال عن متجر Zelloo: ",
+  details: "عرض التفاصيل",
+  back: "العودة إلى المتجر",
+  quantity: "الكمية",
+  total: "المجموع",
+  orderTitle: "الطلب",
+  restaurantName: "اسم المحل",
+  logo: "الشعار",
+  logoRequiredHint: "إلزامي. PNG أو JPEG أو WebP، حتى 5 ميغابايت.",
+  logoOptionalHint: "اختياري. PNG أو JPEG أو WebP، حتى 5 ميغابايت.",
+  logoChoose: "اختيار الشعار",
+  reviewLink: "رابط التقييم على Google",
+  reviewLinkHint: "يُستخدم الرابط كرمز QR وكرابط NFC. روابط https من Google فقط.",
+  shippingTitle: "عنوان التوصيل (سويسرا)",
+  fullName: "الاسم",
+  email: "البريد الإلكتروني",
+  street: "الشارع ورقم المبنى",
+  zip: "الرمز البريدي",
+  city: "المدينة",
+  country: "سويسرا",
+  termsBefore: "قرأت ",
+  termsLink: "الشروط والأحكام",
+  termsAfter:
+    " وأوافق عليها. أدرك أنه لا يمكن استبدال أو إرجاع المنتجات المخصّصة.",
+  pay: "المتابعة إلى الدفع",
+  processing: "جارٍ التحضير...",
+  soon: "قريباً",
+  soldOut: "نفدت الكمية",
+  thanksTitle: "شكراً على طلبك!",
+  thanksText:
+    "أرسلنا لك تأكيداً عبر البريد الإلكتروني. يستغرق التوصيل حوالي 7–10 أيام عمل.",
+  backToShop: "العودة إلى المتجر",
+  errors: {
+    invalid_input: "يرجى التحقق من بياناتك.",
+    logo_required: "الشعار مطلوب لهذا المنتج.",
+    logo_invalid: "يجب أن يكون الشعار صورة بصيغة PNG أو JPEG أو WebP.",
+    logo_too_large: "حجم الشعار كبير جداً (الحد الأقصى 5 ميغابايت).",
+    review_link: "يرجى إدخال رابط تقييم Google صالح (https).",
+    zip: "يرجى إدخال رمز بريدي سويسري صالح.",
+    terms: "يرجى الموافقة على الشروط والأحكام.",
+    closed: "المتجر لم يفتح بعد.",
+    sold_out: "عذراً، هذا المنتج أو هذه الكمية لم تعد متوفرة.",
+    server: "تعذّر بدء الدفع. يرجى المحاولة مرة أخرى.",
+  },
+  products: {
+    aufsteller: {
+      name: "ستاند التقييم",
+      short: "ستاند برمز QR وNFC، باسمك وشعارك.",
+      specs: [
+        "المقاس: A6، الخامة: أكريليك",
+        "NFC يعمل مع آيفون وأندرويد",
+        "يجب أن يكون لمحلك ملف على Google (Google Business Profile)",
+      ],
+      description:
+        "الستاند المناسب للكاونتر أو الاستقبال أو الطاولات. يمسح الزبائن رمز QR أو يقرّبون هاتفهم من شريحة NFC ليصلوا مباشرة إلى صفحة التقييم الخاصة بك على Google.",
+      features: [
+        "مقاس A6، مخصّص بالاسم والشعار",
+        "رمز QR وNFC برابط Google الخاص بك",
+        "الشعار إلزامي",
+      ],
+    },
+    "aufsteller-5er-pack": {
+      name: "باقة 5 ستاندات",
+      short: "5 ستاندات مخصّصة بسعر مخفّض.",
+      specs: [
+        "المقاس: A6، الخامة: أكريليك",
+        "NFC يعمل مع آيفون وأندرويد",
+        "يجب أن يكون لمحلك ملف على Google (Google Business Profile)",
+      ],
+      description:
+        "خمسة ستاندات متطابقة لعدة أماكن في محلك، بسعر مخفّض.",
+      features: [
+        "5 قطع، كلها بنفس الاسم والشعار",
+        "رمز QR وNFC برابط Google الخاص بك",
+        "الشعار إلزامي",
+      ],
+    },
+    "nfc-karte": {
+      name: "بطاقة تقييم NFC",
+      short: "بطاقة صغيرة بشريحة NFC ورمز QR للكاونتر أو الصندوق.",
+      specs: [
+        "NFC يعمل مع آيفون وأندرويد",
+        "يجب أن يكون لمحلك ملف على Google (Google Business Profile)",
+      ],
+      description:
+        "بطاقة عملية بشريحة NFC ورمز QR. مثالية للصندوق أو الكاونتر أو لتقديمها للزبائن.",
+      features: ["شكل بطاقة، NFC ورمز QR", "مبرمجة برابط Google الخاص بك", "الشعار اختياري"],
+    },
+  },
+};
+
+const tr: ShopCopy = {
+  title: "Zelloo Mağaza",
+  subtitle:
+    "İşletmeniz için yorum standları ve NFC kartları – restoran, kafe, otel, kuaför, fırın ve daha fazlası; adınız, logonuz ve Google yorum bağlantınızla.",
+  perks: ["Kargo dahil", "Teslimat yalnızca İsviçre içine", "Teslimat süresi yaklaşık 7–10 iş günü"],
+  priceNote: "Fiyatlar CHF cinsindendir, KDV hariç.",
+  googleNote:
+    "Müşteriler yorum yapma imkânına isteğe bağlı olarak yönlendirilir. Zelloo, Google ile bağlantılı değildir.",
+  howTitle: "Nasıl çalışır",
+  steps: [
+    {
+      title: "Sipariş verin",
+      text: "Ürünü seçin ve adınızı, logonuzu ve Google yorum bağlantınızı girin.",
+    },
+    {
+      title: "Her şeyi biz hazırlarız",
+      text: "Standınızı adınız ve logonuzla hazırlayıp size göndeririz.",
+    },
+    {
+      title: "Müşteriler yorum yapar",
+      text: "Müşterileriniz telefonunu standa yaklaştırır veya QR kodu okutur ve sizi Google'da değerlendirir.",
+    },
+  ],
+  cardSteps: [
+    {
+      title: "Sipariş verin",
+      text: "Kartı seçin ve adınızı, logonuzu (isteğe bağlı) ve Google yorum bağlantınızı girin.",
+    },
+    {
+      title: "Her şeyi biz hazırlarız",
+      text: "NFC kartınızı Google bağlantınızla programlayıp size göndeririz.",
+    },
+    {
+      title: "Müşteriler yorum yapar",
+      text: "Müşterileriniz telefonunu karta yaklaştırır veya QR kodu okutur ve sizi Google'da değerlendirir.",
+    },
+  ],
+  specsTitle: "Önemli bilgiler",
+  paymentTitle: "Ödeme yöntemleri",
+  paymentText: "TWINT ve kart",
+  vatNote: "KDV hariç",
+  whatsappCta: "Satın almadan önce sorunuz mu var? WhatsApp'tan yazın",
+  whatsappMessage: "Merhaba Zelloo, Zelloo mağazası hakkında bir sorum var: ",
+  details: "Detayları gör",
+  back: "Mağazaya dön",
+  quantity: "Adet",
+  total: "Toplam",
+  orderTitle: "Sipariş",
+  restaurantName: "İşletme adı",
+  logo: "Logo",
+  logoRequiredHint: "Zorunlu. PNG, JPEG veya WebP, en fazla 5 MB.",
+  logoOptionalHint: "İsteğe bağlı. PNG, JPEG veya WebP, en fazla 5 MB.",
+  logoChoose: "Logo seç",
+  reviewLink: "Google yorum bağlantısı",
+  reviewLinkHint: "Bağlantı QR kod ve NFC bağlantısı olarak kullanılır. Yalnızca Google'ın https bağlantıları.",
+  shippingTitle: "Teslimat adresi (İsviçre)",
+  fullName: "Ad soyad",
+  email: "E-posta",
+  street: "Sokak ve numara",
+  zip: "Posta kodu",
+  city: "Şehir",
+  country: "İsviçre",
+  termsBefore: "",
+  termsLink: "Genel Şartlar'ı",
+  termsAfter:
+    " okudum ve kabul ediyorum. Kişiselleştirilmiş ürünlerin değiştirilemeyeceğini veya iade edilemeyeceğini biliyorum.",
+  pay: "Ödemeye geç",
+  processing: "Hazırlanıyor...",
+  soon: "Çok yakında",
+  soldOut: "Tükendi",
+  thanksTitle: "Siparişiniz için teşekkürler!",
+  thanksText:
+    "Size e-posta ile bir onay gönderdik. Teslimat yaklaşık 7–10 iş günü sürer.",
+  backToShop: "Mağazaya dön",
+  errors: {
+    invalid_input: "Lütfen bilgilerinizi kontrol edin.",
+    logo_required: "Bu ürün için logo gereklidir.",
+    logo_invalid: "Logo PNG, JPEG veya WebP formatında bir görsel olmalıdır.",
+    logo_too_large: "Logo çok büyük (en fazla 5 MB).",
+    review_link: "Lütfen geçerli bir Google yorum bağlantısı (https) girin.",
+    zip: "Lütfen geçerli bir İsviçre posta kodu girin.",
+    terms: "Lütfen Genel Şartlar'ı kabul edin.",
+    closed: "Mağaza henüz açılmadı.",
+    sold_out: "Maalesef bu ürün veya bu adet artık mevcut değil.",
+    server: "Ödeme başlatılamadı. Lütfen tekrar deneyin.",
+  },
+  products: {
+    aufsteller: {
+      name: "Yorum standı",
+      short: "QR kodlu ve NFC'li stand, adınız ve logonuzla.",
+      specs: [
+        "Boyut: A6, malzeme: akrilik",
+        "NFC, iPhone ve Android ile çalışır",
+        "İşletmenizin bir Google profili olmalıdır (Google Business Profile)",
+      ],
+      description:
+        "Tezgâh, resepsiyon veya masalar için stand. Müşteriler QR kodu okutur veya telefonunu NFC çipine yaklaştırır ve doğrudan Google yorum sayfanıza ulaşır.",
+      features: [
+        "A6 boyut, ad ve logoyla kişiselleştirilmiş",
+        "Google bağlantınızla QR kod ve NFC",
+        "Logo zorunlu",
+      ],
+    },
+    "aufsteller-5er-pack": {
+      name: "5'li stand paketi",
+      short: "Avantajlı fiyatla 5 kişiselleştirilmiş stand.",
+      specs: [
+        "Boyut: A6, malzeme: akrilik",
+        "NFC, iPhone ve Android ile çalışır",
+        "İşletmenizin bir Google profili olmalıdır (Google Business Profile)",
+      ],
+      description:
+        "İşletmenizdeki birden fazla nokta için aynı ada ve logoya sahip beş stand, avantajlı fiyatla.",
+      features: [
+        "5 adet, hepsi aynı ad ve logoyla",
+        "Google bağlantınızla QR kod ve NFC",
+        "Logo zorunlu",
+      ],
+    },
+    "nfc-karte": {
+      name: "NFC yorum kartı",
+      short: "Tezgâh veya kasa için NFC çipli ve QR kodlu küçük kart.",
+      specs: [
+        "NFC, iPhone ve Android ile çalışır",
+        "İşletmenizin bir Google profili olmalıdır (Google Business Profile)",
+      ],
+      description:
+        "NFC çipli ve QR kodlu pratik bir kart. Kasa, tezgâh veya müşteriye vermek için ideal.",
+      features: ["Kart formatı, NFC ve QR kod", "Google bağlantınızla programlı", "Logo isteğe bağlı"],
+    },
+  },
+};
+
+export const SHOP_COPY: Record<ShopLang, ShopCopy> = { de, fr, it, en, ar, tr };
