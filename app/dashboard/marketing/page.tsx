@@ -156,6 +156,20 @@ export default function MarketingPage() {
             restaurantName={restaurant.name}
             googleReviewUrl={restaurant.googleReviewUrl}
           />
+
+          <section className="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-5 print:hidden">
+            <h2 className="text-lg font-black">Gedruckte Aufsteller und NFC-Karten</h2>
+            <p className="mt-1 text-pretty text-sm leading-relaxed text-gray-700">
+              Wir drucken Ihre Bewertungs-Aufsteller mit Logo und liefern sie in die Schweiz.
+              Versand inbegriffen.
+            </p>
+            <Link
+              href="/shop"
+              className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-orange-500 px-4 font-bold text-white hover:bg-orange-600"
+            >
+              Zum Zelloo-Shop
+            </Link>
+          </section>
         </div>
       </main>
     </>

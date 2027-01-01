@@ -108,8 +108,22 @@ export default function TermsPage() {
             </p>
           </section>
 
+          <section id="shop" className="scroll-mt-6">
+            <h2 className="text-lg font-bold mb-2">10. Zelloo-Shop (Aufsteller und NFC-Karten)</h2>
+            <p>
+              Im Zelloo-Shop verkaufen wir personalisierte Bewertungs-Aufsteller und NFC-Karten. Die angezeigten
+              Preise sind Endpreise in CHF inklusive Versand und gelten für Lieferungen in die Schweiz. Die Zahlung
+              erfolgt im Voraus per Karte oder TWINT über Stripe. Die Lieferzeit beträgt ca. 7–10 Werktage ab
+              Bestelleingang. Da die Produkte nach Ihren Angaben (Name, Logo, Google-Link) individuell angefertigt
+              werden, sind Widerruf und Rückgabe ausgeschlossen, ausser die Ware ist mangelhaft oder weicht von
+              der Bestellung ab. Der Kunde ist dafür verantwortlich, dass er zur Verwendung des hochgeladenen Logos
+              berechtigt ist und der Google-Link korrekt ist. Bitte melden Sie Mängel innert 14 Tagen nach Erhalt
+              an info@zelloo.ch.
+            </p>
+          </section>
+
           <section>
-            <h2 className="text-lg font-bold mb-2">10. Anwendbares Recht</h2>
+            <h2 className="text-lg font-bold mb-2">11. Anwendbares Recht</h2>
             <p>
               Diese AGB unterstehen Schweizer Recht. Gerichtsstand ist, soweit gesetzlich zulässig, der Sitz von
               Zelloo.
