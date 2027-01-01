@@ -40,7 +40,7 @@ export async function handleShopOrder(session: Stripe.Checkout.Session) {
   const lines: [string, string][] = [
     ["Produkt", `${escapeHtml(productName)} × ${quantity}`],
     ["Bezahlt", escapeHtml(amountPaid)],
-    ["Restaurant", escapeHtml(meta.restaurantName ?? "")],
+    ["Geschäft", escapeHtml(meta.restaurantName ?? "")],
     ["Google-Link", `<a href="${escapeHtml(meta.reviewLink ?? "")}">${escapeHtml(meta.reviewLink ?? "")}</a>`],
     [
       "Logo",

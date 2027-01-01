@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Shop · Zelloo",
   description:
-    "Bewertungs-Aufsteller und NFC-Karten für Restaurants und Cafés in der Schweiz. Versand inbegriffen.",
+    "Bewertungs-Aufsteller und NFC-Karten für Geschäfte in der Schweiz – Restaurant, Café, Hotel, Coiffeur, Bäckerei und mehr. Versand inbegriffen.",
   alternates: { canonical: "/shop" },
 };
 
