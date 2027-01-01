@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/components/landing/lang-context";
-import { SHOP_COPY, toShopLang } from "@/lib/i18n/shop-copy";
+import { SHOP_COPY, shopDir, toShopLang } from "@/lib/i18n/shop-copy";
 import { SHOP_PRODUCTS, formatChf } from "@/lib/shop-products";
 import type { ShopStatus } from "@/lib/shop-stock";
 import { ShopHeader } from "./shop-header";
@@ -16,7 +16,7 @@ export function ShopHome({ status }: { status: ShopStatus }) {
   const t = SHOP_COPY[toShopLang(lang)];
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-white text-black" dir={shopDir(lang)} lang={lang}>
       <ShopHeader />
       <main className="mx-auto max-w-3xl px-5 pb-10">
         <h1 className="mt-4 text-balance text-3xl font-black sm:text-4xl">{t.title}</h1>
