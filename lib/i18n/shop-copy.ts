@@ -54,17 +54,17 @@ export type ShopCopy = {
 const de: ShopCopy = {
   title: "Zelloo Shop",
   subtitle:
-    "Bewertungs-Aufsteller und NFC-Karten für Ihr Restaurant oder Café, mit Ihrem Namen, Logo und Ihrem Google-Bewertungslink.",
+    "Bewertungs-Aufsteller und NFC-Karten für Ihr Geschäft – Restaurant, Café, Hotel, Coiffeur, Bäckerei und mehr, mit Ihrem Namen, Logo und Google-Bewertungslink.",
   perks: ["Versand inbegriffen", "Lieferung nur in die Schweiz", "Lieferzeit ca. 7–10 Werktage"],
   priceNote: "Preise in CHF, ohne MWST.",
   googleNote:
-    "Gäste werden freiwillig auf die Bewertungsmöglichkeit hingewiesen. Zelloo ist nicht mit Google verbunden.",
+    "Kundinnen und Kunden werden freiwillig auf die Bewertungsmöglichkeit hingewiesen. Zelloo ist nicht mit Google verbunden.",
   details: "Details ansehen",
   back: "Zurück zum Shop",
   quantity: "Anzahl",
   total: "Total",
   orderTitle: "Bestellung",
-  restaurantName: "Name des Restaurants",
+  restaurantName: "Name des Geschäfts",
   logo: "Logo",
   logoRequiredHint: "Pflicht. PNG, JPEG oder WebP, max. 5 MB.",
   logoOptionalHint: "Optional. PNG, JPEG oder WebP, max. 5 MB.",
@@ -105,9 +105,9 @@ const de: ShopCopy = {
   products: {
     aufsteller: {
       name: "Bewertungs-Aufsteller",
-      short: "Tischaufsteller mit QR-Code und NFC, mit Ihrem Namen und Logo.",
+      short: "Aufsteller mit QR-Code und NFC, mit Ihrem Namen und Logo.",
       description:
-        "Der Aufsteller für Ihre Tische oder die Theke. Gäste scannen den QR-Code oder halten das Handy an den NFC-Chip und gelangen direkt zu Ihrer Google-Bewertungsseite.",
+        "Der Aufsteller für Theke, Empfang oder Tische. Kundinnen und Kunden scannen den QR-Code oder halten das Handy an den NFC-Chip und gelangen direkt zu Ihrer Google-Bewertungsseite.",
       features: [
         "Format A6, personalisiert mit Name und Logo",
         "QR-Code und NFC mit Ihrem Google-Link",
@@ -118,7 +118,7 @@ const de: ShopCopy = {
       name: "Aufsteller 5er-Pack",
       short: "5 personalisierte Aufsteller zum Vorteilspreis.",
       description:
-        "Fünf identische Aufsteller für mehrere Tische oder Standorte im Lokal, zum Vorteilspreis.",
+        "Fünf identische Aufsteller für mehrere Plätze oder Standorte in Ihrem Geschäft, zum Vorteilspreis.",
       features: [
         "5 Stück, alle mit gleichem Namen und Logo",
         "QR-Code und NFC mit Ihrem Google-Link",
@@ -127,7 +127,7 @@ const de: ShopCopy = {
     },
     "nfc-karte": {
       name: "NFC-Bewertungskarte",
-      short: "Kleine Karte mit NFC-Chip und QR-Code für die Theke.",
+      short: "Kleine Karte mit NFC-Chip und QR-Code für Theke oder Kasse.",
       description:
         "Eine handliche Karte mit NFC-Chip und QR-Code. Ideal für die Kasse, die Theke oder zum Mitgeben.",
       features: ["Kartenformat, NFC und QR-Code", "Mit Ihrem Google-Link programmiert", "Logo optional"],
@@ -138,7 +138,7 @@ const de: ShopCopy = {
 const fr: ShopCopy = {
   title: "Boutique Zelloo",
   subtitle:
-    "Supports de table et cartes NFC pour votre restaurant ou café, avec votre nom, votre logo et votre lien d'avis Google.",
+    "Supports d'avis et cartes NFC pour votre commerce – restaurant, café, hôtel, coiffeur, boulangerie et plus, avec votre nom, votre logo et votre lien d'avis Google.",
   perks: [
     "Livraison incluse",
     "Livraison en Suisse uniquement",
@@ -152,7 +152,7 @@ const fr: ShopCopy = {
   quantity: "Quantité",
   total: "Total",
   orderTitle: "Commande",
-  restaurantName: "Nom du restaurant",
+  restaurantName: "Nom du commerce",
   logo: "Logo",
   logoRequiredHint: "Obligatoire. PNG, JPEG ou WebP, max. 5 Mo.",
   logoOptionalHint: "Facultatif. PNG, JPEG ou WebP, max. 5 Mo.",
@@ -193,9 +193,9 @@ const fr: ShopCopy = {
   products: {
     aufsteller: {
       name: "Support d'avis",
-      short: "Support de table avec QR code et NFC, à votre nom et logo.",
+      short: "Support avec QR code et NFC, à votre nom et logo.",
       description:
-        "Le support pour vos tables ou le comptoir. Les clients scannent le QR code ou approchent leur téléphone de la puce NFC et arrivent directement sur votre page d'avis Google.",
+        "Le support pour le comptoir, la réception ou les tables. Les clients scannent le QR code ou approchent leur téléphone de la puce NFC et arrivent directement sur votre page d'avis Google.",
       features: [
         "Format A6, personnalisé avec nom et logo",
         "QR code et NFC avec votre lien Google",
@@ -206,7 +206,7 @@ const fr: ShopCopy = {
       name: "Pack de 5 supports",
       short: "5 supports personnalisés à prix avantageux.",
       description:
-        "Cinq supports identiques pour plusieurs tables ou emplacements, à prix avantageux.",
+        "Cinq supports identiques pour plusieurs emplacements de votre commerce, à prix avantageux.",
       features: [
         "5 pièces, toutes avec le même nom et logo",
         "QR code et NFC avec votre lien Google",
@@ -226,7 +226,7 @@ const fr: ShopCopy = {
 const it: ShopCopy = {
   title: "Shop Zelloo",
   subtitle:
-    "Espositori da tavolo e carte NFC per il tuo ristorante o bar, con nome, logo e link alle recensioni Google.",
+    "Espositori per recensioni e carte NFC per la tua attività – ristorante, bar, hotel, parrucchiere, panetteria e altro, con nome, logo e link alle recensioni Google.",
   perks: [
     "Spedizione inclusa",
     "Consegna solo in Svizzera",
@@ -234,13 +234,13 @@ const it: ShopCopy = {
   ],
   priceNote: "Prezzi in CHF, IVA esclusa.",
   googleNote:
-    "Gli ospiti vengono informati volontariamente della possibilità di recensire. Zelloo non è collegata a Google.",
+    "I clienti vengono informati volontariamente della possibilità di recensire. Zelloo non è collegata a Google.",
   details: "Vedi dettagli",
   back: "Torna allo shop",
   quantity: "Quantità",
   total: "Totale",
   orderTitle: "Ordine",
-  restaurantName: "Nome del locale",
+  restaurantName: "Nome dell'attività",
   logo: "Logo",
   logoRequiredHint: "Obbligatorio. PNG, JPEG o WebP, max. 5 MB.",
   logoOptionalHint: "Facoltativo. PNG, JPEG o WebP, max. 5 MB.",
@@ -281,9 +281,9 @@ const it: ShopCopy = {
   products: {
     aufsteller: {
       name: "Espositore recensioni",
-      short: "Espositore da tavolo con codice QR e NFC, con nome e logo.",
+      short: "Espositore con codice QR e NFC, con nome e logo.",
       description:
-        "L'espositore per i tuoi tavoli o il bancone. Gli ospiti scansionano il codice QR o avvicinano il telefono al chip NFC e arrivano direttamente alla tua pagina di recensioni Google.",
+        "L'espositore per il bancone, la reception o i tavoli. I clienti scansionano il codice QR o avvicinano il telefono al chip NFC e arrivano direttamente alla tua pagina di recensioni Google.",
       features: [
         "Formato A6, personalizzato con nome e logo",
         "Codice QR e NFC con il tuo link Google",
@@ -294,7 +294,7 @@ const it: ShopCopy = {
       name: "Pacchetto da 5 espositori",
       short: "5 espositori personalizzati a prezzo vantaggioso.",
       description:
-        "Cinque espositori identici per più tavoli o postazioni, a prezzo vantaggioso.",
+        "Cinque espositori identici per più postazioni della tua attività, a prezzo vantaggioso.",
       features: [
         "5 pezzi, tutti con lo stesso nome e logo",
         "Codice QR e NFC con il tuo link Google",
@@ -305,7 +305,7 @@ const it: ShopCopy = {
       name: "Carta recensioni NFC",
       short: "Piccola carta con chip NFC e codice QR per il bancone.",
       description:
-        "Una carta pratica con chip NFC e codice QR. Ideale per la cassa, il bancone o da consegnare agli ospiti.",
+        "Una carta pratica con chip NFC e codice QR. Ideale per la cassa, il bancone o da consegnare ai clienti.",
       features: ["Formato carta, NFC e codice QR", "Programmata con il tuo link Google", "Logo facoltativo"],
     },
   },
@@ -314,17 +314,17 @@ const it: ShopCopy = {
 const en: ShopCopy = {
   title: "Zelloo Shop",
   subtitle:
-    "Review stands and NFC cards for your restaurant or café, with your name, logo and Google review link.",
+    "Review stands and NFC cards for your business – restaurant, café, hotel, hair salon, bakery and more, with your name, logo and Google review link.",
   perks: ["Shipping included", "Delivery within Switzerland only", "Delivery in approx. 7–10 working days"],
   priceNote: "Prices in CHF, excl. VAT.",
   googleNote:
-    "Guests are pointed to the option to leave a review voluntarily. Zelloo is not affiliated with Google.",
+    "Customers are pointed to the option to leave a review voluntarily. Zelloo is not affiliated with Google.",
   details: "View details",
   back: "Back to shop",
   quantity: "Quantity",
   total: "Total",
   orderTitle: "Order",
-  restaurantName: "Restaurant name",
+  restaurantName: "Business name",
   logo: "Logo",
   logoRequiredHint: "Required. PNG, JPEG or WebP, max. 5 MB.",
   logoOptionalHint: "Optional. PNG, JPEG or WebP, max. 5 MB.",
@@ -365,9 +365,9 @@ const en: ShopCopy = {
   products: {
     aufsteller: {
       name: "Review stand",
-      short: "Tabletop stand with QR code and NFC, with your name and logo.",
+      short: "Stand with QR code and NFC, with your name and logo.",
       description:
-        "The stand for your tables or the counter. Guests scan the QR code or hold their phone to the NFC chip and land directly on your Google review page.",
+        "The stand for your counter, reception or tables. Customers scan the QR code or hold their phone to the NFC chip and land directly on your Google review page.",
       features: [
         "A6 format, personalised with name and logo",
         "QR code and NFC with your Google link",
@@ -377,7 +377,7 @@ const en: ShopCopy = {
     "aufsteller-5er-pack": {
       name: "Stand 5-pack",
       short: "5 personalised stands at a bundle price.",
-      description: "Five identical stands for several tables or spots in your venue, at a bundle price.",
+      description: "Five identical stands for several spots in your business, at a bundle price.",
       features: [
         "5 pieces, all with the same name and logo",
         "QR code and NFC with your Google link",
