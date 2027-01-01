@@ -7,6 +7,8 @@ import { SHOP_COPY, toShopLang } from "@/lib/i18n/shop-copy";
 import { SHOP_PRODUCTS, formatChf } from "@/lib/shop-products";
 import type { ShopStatus } from "@/lib/shop-stock";
 import { ShopHeader } from "./shop-header";
+import { ShopHowItWorks } from "./shop-how-it-works";
+import { ShopWhatsAppButton } from "./shop-whatsapp-button";
 import { LegalFooter } from "@/components/landing/legal-footer";
 
 export function ShopHome({ status }: { status: ShopStatus }) {
@@ -71,6 +73,9 @@ export function ShopHome({ status }: { status: ShopStatus }) {
             );
           })}
         </ul>
+
+        <ShopHowItWorks />
+        <ShopWhatsAppButton />
 
         <p className="mt-6 text-sm text-gray-500">{t.priceNote}</p>
         <p className="mt-2 text-pretty text-sm leading-relaxed text-gray-500">{t.googleNote}</p>

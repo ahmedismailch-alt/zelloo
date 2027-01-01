@@ -19,7 +19,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     maxQuantity: 2,
     stockSlug: "aufsteller",
     stockUnits: 1,
-    image: "/shop/review-stand.png",
+    image: "/shop/review-stand-personalized.png",
   },
   {
     slug: "aufsteller-5er-pack",
