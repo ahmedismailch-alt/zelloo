@@ -113,13 +113,26 @@ export function ProductOrder({ slug, status }: { slug: string; status: ShopStatu
           />
           <div>
             <h1 className="text-balance text-3xl font-black">{copy.name}</h1>
-            <p className="mt-2 text-3xl font-black">{formatChf(product.priceCents)}</p>
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-3xl font-black">
+              {formatChf(product.priceCents)}
+              <span className="text-sm font-semibold text-gray-500">{t.vatNote}</span>
+            </p>
             <p className="mt-3 text-pretty leading-relaxed text-gray-600">{copy.description}</p>
             <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
               {copy.features.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
+            <h2 className="mt-5 text-base font-black">{t.specsTitle}</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              {copy.specs.map((spec) => (
+                <li key={spec}>{spec}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm">
+              <span className="font-black">{`${t.paymentTitle}: `}</span>
+              {t.paymentText}
+            </p>
             <ul className="mt-4 space-y-1 text-sm font-semibold">
               {t.perks.map((perk) => (
                 <li key={perk}>{perk}</li>
@@ -243,7 +256,10 @@ export function ProductOrder({ slug, status }: { slug: string; status: ShopStatu
 
           <div className="flex items-center justify-between border-t border-black/10 pt-4">
             <span className="font-bold">{t.total}</span>
-            <span className="text-2xl font-black">{formatChf(product.priceCents * quantity)}</span>
+            <span className="text-2xl font-black">
+              {formatChf(product.priceCents * quantity)}
+              <span className="ml-2 text-sm font-semibold text-gray-500">{t.vatNote}</span>
+            </span>
           </div>
 
           {error ? (
@@ -263,7 +279,7 @@ export function ProductOrder({ slug, status }: { slug: string; status: ShopStatu
         )}
 
         <ShopWhatsAppButton />
-        <ShopHowItWorks />
+        <ShopHowItWorks variant={product.slug === "nfc-karte" ? "card" : "stand"} />
 
         <p className="mt-6 text-sm text-gray-500">{t.priceNote}</p>
       </main>
