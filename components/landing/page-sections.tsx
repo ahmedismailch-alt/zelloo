@@ -387,6 +387,9 @@ export function PageSections() {
               <a href="/eat" className="hover:text-black">
                 {nav.eat}
               </a>
+              <a href="/shop" className="hover:text-black">
+                {nav.shop}
+              </a>
               <Link href="/restaurants" className="hover:text-black">
                 {p.footerRestaurants}
               </Link>

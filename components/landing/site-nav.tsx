@@ -6,14 +6,14 @@ import { useLang, type Lang } from "./language-switcher"
 
 export const navCopy: Record<
   Lang,
-  { eat: string; pricing: string; faq: string; contact: string; open: string; close: string }
+  { eat: string; shop: string; pricing: string; faq: string; contact: string; open: string; close: string }
 > = {
-  de: { eat: "Zelloo Eat", pricing: "Preise", faq: "FAQ", contact: "Kontakt", open: "Menü öffnen", close: "Menü schliessen" },
-  fr: { eat: "Zelloo Eat", pricing: "Tarifs", faq: "FAQ", contact: "Contact", open: "Ouvrir le menu", close: "Fermer le menu" },
-  it: { eat: "Zelloo Eat", pricing: "Prezzi", faq: "FAQ", contact: "Contatto", open: "Apri il menu", close: "Chiudi il menu" },
-  en: { eat: "Zelloo Eat", pricing: "Pricing", faq: "FAQ", contact: "Contact", open: "Open menu", close: "Close menu" },
-  ar: { eat: "Zelloo Eat", pricing: "الأسعار", faq: "الأسئلة الشائعة", contact: "تواصل معنا", open: "فتح القائمة", close: "إغلاق القائمة" },
-  tr: { eat: "Zelloo Eat", pricing: "Fiyatlar", faq: "SSS", contact: "İletişim", open: "Menüyü aç", close: "Menüyü kapat" },
+  de: { eat: "Zelloo Eat", shop: "Shop", pricing: "Preise", faq: "FAQ", contact: "Kontakt", open: "Menü öffnen", close: "Menü schliessen" },
+  fr: { eat: "Zelloo Eat", shop: "Boutique", pricing: "Tarifs", faq: "FAQ", contact: "Contact", open: "Ouvrir le menu", close: "Fermer le menu" },
+  it: { eat: "Zelloo Eat", shop: "Shop", pricing: "Prezzi", faq: "FAQ", contact: "Contatto", open: "Apri il menu", close: "Chiudi il menu" },
+  en: { eat: "Zelloo Eat", shop: "Shop", pricing: "Pricing", faq: "FAQ", contact: "Contact", open: "Open menu", close: "Close menu" },
+  ar: { eat: "Zelloo Eat", shop: "المتجر", pricing: "الأسعار", faq: "الأسئلة الشائعة", contact: "تواصل معنا", open: "فتح القائمة", close: "إغلاق القائمة" },
+  tr: { eat: "Zelloo Eat", shop: "Mağaza", pricing: "Fiyatlar", faq: "SSS", contact: "İletişim", open: "Menüyü aç", close: "Menüyü kapat" },
 }
 
 export function SiteNav() {
@@ -38,6 +38,9 @@ export function SiteNav() {
       <nav className="hidden md:flex items-center" aria-label="Zelloo">
         <Link href="/eat" className={linkClass}>
           {t.eat}
+        </Link>
+        <Link href="/shop" className={linkClass}>
+          {t.shop}
         </Link>
         <Link href="/pricing" className={linkClass}>
           {t.pricing}
@@ -72,6 +75,9 @@ export function SiteNav() {
         >
           <Link href="/eat" className={mobileLinkClass} onClick={() => setOpen(false)}>
             {t.eat}
+          </Link>
+          <Link href="/shop" className={mobileLinkClass} onClick={() => setOpen(false)}>
+            {t.shop}
           </Link>
           <Link href="/pricing" className={mobileLinkClass} onClick={() => setOpen(false)}>
             {t.pricing}
