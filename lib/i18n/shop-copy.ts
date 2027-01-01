@@ -10,6 +10,7 @@ type ProductCopy = {
   short: string;
   description: string;
   features: string[];
+  specs: string[];
 };
 
 export type ShopCopy = {
@@ -20,6 +21,11 @@ export type ShopCopy = {
   googleNote: string;
   howTitle: string;
   steps: { title: string; text: string }[];
+  cardSteps: { title: string; text: string }[];
+  specsTitle: string;
+  paymentTitle: string;
+  paymentText: string;
+  vatNote: string;
   whatsappCta: string;
   whatsappMessage: string;
   details: string;
@@ -78,6 +84,24 @@ const de: ShopCopy = {
       text: "Ihre Kundinnen und Kunden halten das Handy an den Aufsteller oder scannen den QR-Code und bewerten Sie auf Google.",
     },
   ],
+  cardSteps: [
+    {
+      title: "Bestellen",
+      text: "Karte wählen und Name, Logo (optional) und Google-Bewertungslink angeben.",
+    },
+    {
+      title: "Wir bereiten alles vor",
+      text: "Wir programmieren Ihre NFC-Karte mit Ihrem Google-Link und senden sie Ihnen zu.",
+    },
+    {
+      title: "Kunden bewerten",
+      text: "Ihre Kundinnen und Kunden halten das Handy an die Karte oder scannen den QR-Code und bewerten Sie auf Google.",
+    },
+  ],
+  specsTitle: "Wichtige Angaben",
+  paymentTitle: "Zahlungsarten",
+  paymentText: "TWINT und Karte",
+  vatNote: "ohne MWST",
   whatsappCta: "Frage vor dem Kauf? Per WhatsApp schreiben",
   whatsappMessage: "Hallo Zelloo, ich habe eine Frage zum Zelloo Shop: ",
   details: "Details ansehen",
@@ -127,6 +151,11 @@ const de: ShopCopy = {
     aufsteller: {
       name: "Bewertungs-Aufsteller",
       short: "Aufsteller mit QR-Code und NFC, mit Ihrem Namen und Logo.",
+      specs: [
+        "Grösse: A6, Material: Acryl",
+        "NFC funktioniert mit iPhone und Android",
+        "Ihr Geschäft braucht ein Google-Profil (Google Business Profile)",
+      ],
       description:
         "Der Aufsteller für Theke, Empfang oder Tische. Kundinnen und Kunden scannen den QR-Code oder halten das Handy an den NFC-Chip und gelangen direkt zu Ihrer Google-Bewertungsseite.",
       features: [
@@ -138,6 +167,11 @@ const de: ShopCopy = {
     "aufsteller-5er-pack": {
       name: "Aufsteller 5er-Pack",
       short: "5 personalisierte Aufsteller zum Vorteilspreis.",
+      specs: [
+        "Grösse: A6, Material: Acryl",
+        "NFC funktioniert mit iPhone und Android",
+        "Ihr Geschäft braucht ein Google-Profil (Google Business Profile)",
+      ],
       description:
         "Fünf identische Aufsteller für mehrere Plätze oder Standorte in Ihrem Geschäft, zum Vorteilspreis.",
       features: [
@@ -149,6 +183,10 @@ const de: ShopCopy = {
     "nfc-karte": {
       name: "NFC-Bewertungskarte",
       short: "Kleine Karte mit NFC-Chip und QR-Code für Theke oder Kasse.",
+      specs: [
+        "NFC funktioniert mit iPhone und Android",
+        "Ihr Geschäft braucht ein Google-Profil (Google Business Profile)",
+      ],
       description:
         "Eine handliche Karte mit NFC-Chip und QR-Code. Ideal für die Kasse, die Theke oder zum Mitgeben.",
       features: ["Kartenformat, NFC und QR-Code", "Mit Ihrem Google-Link programmiert", "Logo optional"],
@@ -183,6 +221,24 @@ const fr: ShopCopy = {
       text: "Vos clients approchent leur téléphone du support ou scannent le QR code et vous évaluent sur Google.",
     },
   ],
+  cardSteps: [
+    {
+      title: "Commander",
+      text: "Choisissez la carte et indiquez le nom, le logo (facultatif) et le lien d'avis Google.",
+    },
+    {
+      title: "Nous préparons tout",
+      text: "Nous programmons votre carte NFC avec votre lien Google et vous l'envoyons.",
+    },
+    {
+      title: "Les clients laissent un avis",
+      text: "Vos clients approchent leur téléphone de la carte ou scannent le QR code et vous évaluent sur Google.",
+    },
+  ],
+  specsTitle: "Informations importantes",
+  paymentTitle: "Moyens de paiement",
+  paymentText: "TWINT et carte",
+  vatNote: "hors TVA",
   whatsappCta: "Une question avant l'achat ? Écrivez-nous sur WhatsApp",
   whatsappMessage: "Bonjour Zelloo, j'ai une question sur la boutique Zelloo : ",
   details: "Voir les détails",
@@ -232,6 +288,11 @@ const fr: ShopCopy = {
     aufsteller: {
       name: "Support d'avis",
       short: "Support avec QR code et NFC, à votre nom et logo.",
+      specs: [
+        "Taille : A6, matière : acrylique",
+        "NFC compatible avec iPhone et Android",
+        "Votre commerce doit avoir un profil Google (Google Business Profile)",
+      ],
       description:
         "Le support pour le comptoir, la réception ou les tables. Les clients scannent le QR code ou approchent leur téléphone de la puce NFC et arrivent directement sur votre page d'avis Google.",
       features: [
@@ -243,6 +304,11 @@ const fr: ShopCopy = {
     "aufsteller-5er-pack": {
       name: "Pack de 5 supports",
       short: "5 supports personnalisés à prix avantageux.",
+      specs: [
+        "Taille : A6, matière : acrylique",
+        "NFC compatible avec iPhone et Android",
+        "Votre commerce doit avoir un profil Google (Google Business Profile)",
+      ],
       description:
         "Cinq supports identiques pour plusieurs emplacements de votre commerce, à prix avantageux.",
       features: [
@@ -254,6 +320,10 @@ const fr: ShopCopy = {
     "nfc-karte": {
       name: "Carte d'avis NFC",
       short: "Petite carte avec puce NFC et QR code pour le comptoir.",
+      specs: [
+        "NFC compatible avec iPhone et Android",
+        "Votre commerce doit avoir un profil Google (Google Business Profile)",
+      ],
       description:
         "Une carte pratique avec puce NFC et QR code. Idéale pour la caisse, le comptoir ou à remettre aux clients.",
       features: ["Format carte, NFC et QR code", "Programmée avec votre lien Google", "Logo facultatif"],
@@ -288,6 +358,24 @@ const it: ShopCopy = {
       text: "I tuoi clienti avvicinano il telefono all'espositore o scansionano il codice QR e ti recensiscono su Google.",
     },
   ],
+  cardSteps: [
+    {
+      title: "Ordina",
+      text: "Scegli la carta e indica nome, logo (facoltativo) e link alle recensioni Google.",
+    },
+    {
+      title: "Prepariamo tutto noi",
+      text: "Programmiamo la tua carta NFC con il tuo link Google e te la spediamo.",
+    },
+    {
+      title: "I clienti recensiscono",
+      text: "I tuoi clienti avvicinano il telefono alla carta o scansionano il codice QR e ti recensiscono su Google.",
+    },
+  ],
+  specsTitle: "Informazioni importanti",
+  paymentTitle: "Metodi di pagamento",
+  paymentText: "TWINT e carta",
+  vatNote: "IVA esclusa",
   whatsappCta: "Una domanda prima dell'acquisto? Scrivici su WhatsApp",
   whatsappMessage: "Ciao Zelloo, ho una domanda sullo shop Zelloo: ",
   details: "Vedi dettagli",
@@ -337,6 +425,11 @@ const it: ShopCopy = {
     aufsteller: {
       name: "Espositore recensioni",
       short: "Espositore con codice QR e NFC, con nome e logo.",
+      specs: [
+        "Formato: A6, materiale: acrilico",
+        "NFC compatibile con iPhone e Android",
+        "La tua attività deve avere un profilo Google (Google Business Profile)",
+      ],
       description:
         "L'espositore per il bancone, la reception o i tavoli. I clienti scansionano il codice QR o avvicinano il telefono al chip NFC e arrivano direttamente alla tua pagina di recensioni Google.",
       features: [
@@ -348,6 +441,11 @@ const it: ShopCopy = {
     "aufsteller-5er-pack": {
       name: "Pacchetto da 5 espositori",
       short: "5 espositori personalizzati a prezzo vantaggioso.",
+      specs: [
+        "Formato: A6, materiale: acrilico",
+        "NFC compatibile con iPhone e Android",
+        "La tua attività deve avere un profilo Google (Google Business Profile)",
+      ],
       description:
         "Cinque espositori identici per più postazioni della tua attività, a prezzo vantaggioso.",
       features: [
@@ -359,6 +457,10 @@ const it: ShopCopy = {
     "nfc-karte": {
       name: "Carta recensioni NFC",
       short: "Piccola carta con chip NFC e codice QR per il bancone.",
+      specs: [
+        "NFC compatibile con iPhone e Android",
+        "La tua attività deve avere un profilo Google (Google Business Profile)",
+      ],
       description:
         "Una carta pratica con chip NFC e codice QR. Ideale per la cassa, il bancone o da consegnare ai clienti.",
       features: ["Formato carta, NFC e codice QR", "Programmata con il tuo link Google", "Logo facoltativo"],
@@ -389,6 +491,24 @@ const en: ShopCopy = {
       text: "Your customers hold their phone to the stand or scan the QR code and review you on Google.",
     },
   ],
+  cardSteps: [
+    {
+      title: "Order",
+      text: "Choose the card and enter your name, logo (optional) and Google review link.",
+    },
+    {
+      title: "We prepare everything",
+      text: "We program your NFC card with your Google link and ship it to you.",
+    },
+    {
+      title: "Customers leave a review",
+      text: "Your customers hold their phone to the card or scan the QR code and review you on Google.",
+    },
+  ],
+  specsTitle: "Good to know",
+  paymentTitle: "Payment methods",
+  paymentText: "TWINT and card",
+  vatNote: "excl. VAT",
   whatsappCta: "Question before buying? Message us on WhatsApp",
   whatsappMessage: "Hello Zelloo, I have a question about the Zelloo shop: ",
   details: "View details",
@@ -438,6 +558,11 @@ const en: ShopCopy = {
     aufsteller: {
       name: "Review stand",
       short: "Stand with QR code and NFC, with your name and logo.",
+      specs: [
+        "Size: A6, material: acrylic",
+        "NFC works with iPhone and Android",
+        "Your business needs a Google profile (Google Business Profile)",
+      ],
       description:
         "The stand for your counter, reception or tables. Customers scan the QR code or hold their phone to the NFC chip and land directly on your Google review page.",
       features: [
@@ -449,6 +574,11 @@ const en: ShopCopy = {
     "aufsteller-5er-pack": {
       name: "Stand 5-pack",
       short: "5 personalised stands at a bundle price.",
+      specs: [
+        "Size: A6, material: acrylic",
+        "NFC works with iPhone and Android",
+        "Your business needs a Google profile (Google Business Profile)",
+      ],
       description: "Five identical stands for several spots in your business, at a bundle price.",
       features: [
         "5 pieces, all with the same name and logo",
@@ -459,6 +589,10 @@ const en: ShopCopy = {
     "nfc-karte": {
       name: "NFC review card",
       short: "Small card with NFC chip and QR code for the counter.",
+      specs: [
+        "NFC works with iPhone and Android",
+        "Your business needs a Google profile (Google Business Profile)",
+      ],
       description:
         "A handy card with NFC chip and QR code. Ideal for the till, the counter or to hand out.",
       features: ["Card format, NFC and QR code", "Programmed with your Google link", "Logo optional"],
