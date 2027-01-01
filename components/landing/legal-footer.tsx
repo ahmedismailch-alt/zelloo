@@ -3,13 +3,13 @@
 import { resetConsent } from "@/lib/cookie-consent"
 import { useLang, type Lang } from "./lang-context"
 
-const legalCopy: Record<Lang, { imprint: string; privacy: string; terms: string; cookies: string }> = {
-  de: { imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", cookies: "Cookie-Einstellungen" },
-  fr: { imprint: "Mentions légales", privacy: "Confidentialité", terms: "CGV", cookies: "Paramètres des cookies" },
-  it: { imprint: "Impressum", privacy: "Privacy", terms: "CGC", cookies: "Impostazioni cookie" },
-  en: { imprint: "Imprint", privacy: "Privacy", terms: "Terms", cookies: "Cookie settings" },
-  ar: { imprint: "بيانات الشركة", privacy: "الخصوصية", terms: "الشروط", cookies: "إعدادات الكوكيز" },
-  tr: { imprint: "Künye", privacy: "Gizlilik", terms: "Şartlar", cookies: "Çerez ayarları" },
+const legalCopy: Record<Lang, { imprint: string; privacy: string; terms: string; cookies: string; shop: string }> = {
+  de: { imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", cookies: "Cookie-Einstellungen", shop: "Shop" },
+  fr: { imprint: "Mentions légales", privacy: "Confidentialité", terms: "CGV", cookies: "Paramètres des cookies", shop: "Boutique" },
+  it: { imprint: "Impressum", privacy: "Privacy", terms: "CGC", cookies: "Impostazioni cookie", shop: "Shop" },
+  en: { imprint: "Imprint", privacy: "Privacy", terms: "Terms", cookies: "Cookie settings", shop: "Shop" },
+  ar: { imprint: "بيانات الشركة", privacy: "الخصوصية", terms: "الشروط", cookies: "إعدادات الكوكيز", shop: "المتجر" },
+  tr: { imprint: "Künye", privacy: "Gizlilik", terms: "Şartlar", cookies: "Çerez ayarları", shop: "Mağaza" },
 }
 
 const linkClass = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
@@ -38,6 +38,9 @@ export function LegalFooter() {
       className="mx-auto max-w-2xl border-t border-black/5 px-5 py-6 text-sm text-gray-500"
     >
       <nav aria-label="Zelloo" className="flex flex-wrap items-center justify-center gap-x-5">
+        <a href="/shop" className={linkClass}>
+          {t.shop}
+        </a>
         <a href="/impressum" className={linkClass}>
           {t.imprint}
         </a>
