@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { ShopHome } from "@/components/shop/shop-home";
+import { getShopStatus } from "@/lib/shop-stock";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Shop · Zelloo",
@@ -8,6 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/shop" },
 };
 
-export default function ShopPage() {
-  return <ShopHome />;
+export default async function ShopPage() {
+  const status = await getShopStatus();
+  return <ShopHome status={status} />;
 }

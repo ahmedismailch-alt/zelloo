@@ -42,6 +42,8 @@ export type ShopCopy = {
   termsAfter: string;
   pay: string;
   processing: string;
+  soon: string;
+  soldOut: string;
   thanksTitle: string;
   thanksText: string;
   backToShop: string;
@@ -82,6 +84,8 @@ const de: ShopCopy = {
     " gelesen und akzeptiere sie. Mir ist bewusst, dass personalisierte Produkte vom Umtausch ausgeschlossen sind.",
   pay: "Weiter zur Zahlung",
   processing: "Wird vorbereitet...",
+  soon: "Bald verfügbar",
+  soldOut: "Ausverkauft",
   thanksTitle: "Vielen Dank für Ihre Bestellung!",
   thanksText:
     "Wir haben Ihnen eine Bestätigung per E-Mail gesendet. Die Lieferung dauert ca. 7–10 Werktage.",
@@ -94,6 +98,8 @@ const de: ShopCopy = {
     review_link: "Bitte geben Sie einen gültigen Google-Bewertungslink (https) an.",
     zip: "Bitte geben Sie eine gültige Schweizer PLZ an.",
     terms: "Bitte akzeptieren Sie die AGB.",
+    closed: "Der Shop ist noch nicht geöffnet.",
+    sold_out: "Leider ist dieses Produkt oder diese Menge nicht mehr verfügbar.",
     server: "Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
   },
   products: {
@@ -166,6 +172,8 @@ const fr: ShopCopy = {
     " et je les accepte. Je sais que les produits personnalisés ne sont ni repris ni échangés.",
   pay: "Continuer vers le paiement",
   processing: "Préparation...",
+  soon: "Bientôt disponible",
+  soldOut: "Épuisé",
   thanksTitle: "Merci pour votre commande !",
   thanksText:
     "Nous vous avons envoyé une confirmation par e-mail. La livraison prend env. 7–10 jours ouvrables.",
@@ -178,6 +186,8 @@ const fr: ShopCopy = {
     review_link: "Veuillez indiquer un lien d'avis Google valide (https).",
     zip: "Veuillez indiquer un NPA suisse valide.",
     terms: "Veuillez accepter les CGV.",
+    closed: "La boutique n'est pas encore ouverte.",
+    sold_out: "Ce produit ou cette quantité n'est malheureusement plus disponible.",
     server: "Le paiement n'a pas pu être démarré. Veuillez réessayer.",
   },
   products: {
@@ -250,6 +260,8 @@ const it: ShopCopy = {
     " e le accetto. So che i prodotti personalizzati non possono essere resi o cambiati.",
   pay: "Procedi al pagamento",
   processing: "Preparazione...",
+  soon: "Presto disponibile",
+  soldOut: "Esaurito",
   thanksTitle: "Grazie per il tuo ordine!",
   thanksText:
     "Ti abbiamo inviato una conferma via e-mail. La consegna richiede ca. 7–10 giorni lavorativi.",
@@ -262,6 +274,8 @@ const it: ShopCopy = {
     review_link: "Inserisci un link di recensione Google valido (https).",
     zip: "Inserisci un NPA svizzero valido.",
     terms: "Accetta le CGC.",
+    closed: "Il negozio non è ancora aperto.",
+    sold_out: "Purtroppo questo prodotto o questa quantità non è più disponibile.",
     server: "Impossibile avviare il pagamento. Riprova.",
   },
   products: {
@@ -330,6 +344,8 @@ const en: ShopCopy = {
     " and accept them. I understand that personalised products cannot be exchanged or returned.",
   pay: "Continue to payment",
   processing: "Preparing...",
+  soon: "Coming soon",
+  soldOut: "Sold out",
   thanksTitle: "Thank you for your order!",
   thanksText:
     "We have sent you a confirmation by email. Delivery takes approx. 7–10 working days.",
@@ -342,6 +358,8 @@ const en: ShopCopy = {
     review_link: "Please enter a valid Google review link (https).",
     zip: "Please enter a valid Swiss postcode.",
     terms: "Please accept the terms.",
+    closed: "The shop is not open yet.",
+    sold_out: "Sorry, this product or quantity is no longer available.",
     server: "Payment could not be started. Please try again.",
   },
   products: {
