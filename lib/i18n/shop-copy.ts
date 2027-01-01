@@ -18,6 +18,10 @@ export type ShopCopy = {
   perks: string[];
   priceNote: string;
   googleNote: string;
+  howTitle: string;
+  steps: { title: string; text: string }[];
+  whatsappCta: string;
+  whatsappMessage: string;
   details: string;
   back: string;
   quantity: string;
@@ -59,6 +63,23 @@ const de: ShopCopy = {
   priceNote: "Preise in CHF, ohne MWST.",
   googleNote:
     "Kundinnen und Kunden werden freiwillig auf die Bewertungsmöglichkeit hingewiesen. Zelloo ist nicht mit Google verbunden.",
+  howTitle: "So funktioniert's",
+  steps: [
+    {
+      title: "Bestellen",
+      text: "Produkt wählen und Name, Logo und Google-Bewertungslink angeben.",
+    },
+    {
+      title: "Wir bereiten alles vor",
+      text: "Wir fertigen Ihren Aufsteller mit Ihrem Namen und Logo und senden ihn Ihnen zu.",
+    },
+    {
+      title: "Kunden bewerten",
+      text: "Ihre Kundinnen und Kunden halten das Handy an den Aufsteller oder scannen den QR-Code und bewerten Sie auf Google.",
+    },
+  ],
+  whatsappCta: "Frage vor dem Kauf? Per WhatsApp schreiben",
+  whatsappMessage: "Hallo Zelloo, ich habe eine Frage zum Zelloo Shop: ",
   details: "Details ansehen",
   back: "Zurück zum Shop",
   quantity: "Anzahl",
@@ -147,6 +168,23 @@ const fr: ShopCopy = {
   priceNote: "Prix en CHF, hors TVA.",
   googleNote:
     "Les clients sont informés librement de la possibilité de laisser un avis. Zelloo n'est pas affilié à Google.",
+  howTitle: "Comment ça marche",
+  steps: [
+    {
+      title: "Commander",
+      text: "Choisissez le produit et indiquez le nom, le logo et le lien d'avis Google.",
+    },
+    {
+      title: "Nous préparons tout",
+      text: "Nous réalisons votre support avec votre nom et votre logo et vous l'envoyons.",
+    },
+    {
+      title: "Les clients laissent un avis",
+      text: "Vos clients approchent leur téléphone du support ou scannent le QR code et vous évaluent sur Google.",
+    },
+  ],
+  whatsappCta: "Une question avant l'achat ? Écrivez-nous sur WhatsApp",
+  whatsappMessage: "Bonjour Zelloo, j'ai une question sur la boutique Zelloo : ",
   details: "Voir les détails",
   back: "Retour à la boutique",
   quantity: "Quantité",
@@ -235,6 +273,23 @@ const it: ShopCopy = {
   priceNote: "Prezzi in CHF, IVA esclusa.",
   googleNote:
     "I clienti vengono informati volontariamente della possibilità di recensire. Zelloo non è collegata a Google.",
+  howTitle: "Come funziona",
+  steps: [
+    {
+      title: "Ordina",
+      text: "Scegli il prodotto e indica nome, logo e link alle recensioni Google.",
+    },
+    {
+      title: "Prepariamo tutto noi",
+      text: "Realizziamo il tuo espositore con nome e logo e te lo spediamo.",
+    },
+    {
+      title: "I clienti recensiscono",
+      text: "I tuoi clienti avvicinano il telefono all'espositore o scansionano il codice QR e ti recensiscono su Google.",
+    },
+  ],
+  whatsappCta: "Una domanda prima dell'acquisto? Scrivici su WhatsApp",
+  whatsappMessage: "Ciao Zelloo, ho una domanda sullo shop Zelloo: ",
   details: "Vedi dettagli",
   back: "Torna allo shop",
   quantity: "Quantità",
@@ -319,6 +374,23 @@ const en: ShopCopy = {
   priceNote: "Prices in CHF, excl. VAT.",
   googleNote:
     "Customers are pointed to the option to leave a review voluntarily. Zelloo is not affiliated with Google.",
+  howTitle: "How it works",
+  steps: [
+    {
+      title: "Order",
+      text: "Choose your product and enter your name, logo and Google review link.",
+    },
+    {
+      title: "We prepare everything",
+      text: "We make your stand with your name and logo and ship it to you.",
+    },
+    {
+      title: "Customers leave a review",
+      text: "Your customers hold their phone to the stand or scan the QR code and review you on Google.",
+    },
+  ],
+  whatsappCta: "Question before buying? Message us on WhatsApp",
+  whatsappMessage: "Hello Zelloo, I have a question about the Zelloo shop: ",
   details: "View details",
   back: "Back to shop",
   quantity: "Quantity",

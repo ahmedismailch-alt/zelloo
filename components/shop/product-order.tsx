@@ -10,6 +10,8 @@ import { formatChf, getShopProduct } from "@/lib/shop-products";
 import type { ShopStatus } from "@/lib/shop-stock";
 import { MAX_LOGO_BYTES } from "@/lib/shop-validation";
 import { ShopHeader } from "./shop-header";
+import { ShopHowItWorks } from "./shop-how-it-works";
+import { ShopWhatsAppButton } from "./shop-whatsapp-button";
 
 const inputClass =
   "mt-1 block min-h-11 w-full rounded-xl border border-black/15 bg-white px-3 text-base text-black focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200";
@@ -260,7 +262,10 @@ export function ProductOrder({ slug, status }: { slug: string; status: ShopStatu
         </form>
         )}
 
-        <p className="mt-4 text-sm text-gray-500">{t.priceNote}</p>
+        <ShopWhatsAppButton />
+        <ShopHowItWorks />
+
+        <p className="mt-6 text-sm text-gray-500">{t.priceNote}</p>
       </main>
       <LegalFooter />
     </div>
