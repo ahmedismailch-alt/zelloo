@@ -7,6 +7,7 @@ import { useLang } from "@/components/landing/lang-context";
 import { LegalFooter } from "@/components/landing/legal-footer";
 import { SHOP_COPY, toShopLang } from "@/lib/i18n/shop-copy";
 import { formatChf, getShopProduct } from "@/lib/shop-products";
+import type { ShopStatus } from "@/lib/shop-stock";
 import { MAX_LOGO_BYTES } from "@/lib/shop-validation";
 import { ShopHeader } from "./shop-header";
 
@@ -31,7 +32,7 @@ function Field({
   );
 }
 
-export function ProductOrder({ slug }: { slug: string }) {
+export function ProductOrder({ slug, status }: { slug: string; status: ShopStatus }) {
   const { lang } = useLang();
   const t = SHOP_COPY[toShopLang(lang)];
   const product = getShopProduct(slug);
@@ -45,6 +46,8 @@ export function ProductOrder({ slug }: { slug: string }) {
   if (!product) return null;
   const copy = t.products[product.slug];
   const logoRequired = product.logo === "required";
+  const maxOrderable = status.available[product.slug] ?? 0;
+  const closedLabel = !status.open ? t.soon : maxOrderable < 1 ? t.soldOut : null;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,6 +126,17 @@ export function ProductOrder({ slug }: { slug: string }) {
           </div>
         </div>
 
+        {closedLabel ? (
+          <div className="mt-8 rounded-2xl border border-black/10 p-5">
+            <button
+              type="button"
+              disabled
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gray-200 px-4 text-base font-bold text-gray-600"
+            >
+              {closedLabel}
+            </button>
+          </div>
+        ) : (
         <form onSubmit={submit} className="mt-8 space-y-4 rounded-2xl border border-black/10 p-5">
           <h2 className="text-xl font-black">{t.orderTitle}</h2>
 
@@ -132,7 +146,7 @@ export function ProductOrder({ slug }: { slug: string }) {
               onChange={(event) => setQuantity(Number(event.target.value))}
               className={inputClass}
             >
-              {Array.from({ length: product.maxQuantity }, (_, index) => index + 1).map((n) => (
+              {Array.from({ length: maxOrderable }, (_, index) => index + 1).map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
@@ -244,6 +258,7 @@ export function ProductOrder({ slug }: { slug: string }) {
             {busy ? t.processing : t.pay}
           </button>
         </form>
+        )}
 
         <p className="mt-4 text-sm text-gray-500">{t.priceNote}</p>
       </main>

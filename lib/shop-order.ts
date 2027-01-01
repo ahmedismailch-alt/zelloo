@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { escapeHtml, sendEmail } from "./email";
 import { formatChf, getShopProduct } from "./shop-products";
 import { SHOP_COPY } from "./i18n/shop-copy";
+import { takeShopStock } from "./shop-stock";
 
 const OWNER_ADDRESS = "info@zelloo.ch";
 
@@ -28,6 +29,8 @@ export async function handleShopOrder(session: Stripe.Checkout.Session) {
     console.error("Zelloo shop order: invalid metadata", session.id);
     return;
   }
+
+  await takeShopStock(session.id, product, quantity);
 
   const productName = SHOP_COPY.de.products[product.slug].name;
   const total = formatChf(product.priceCents * quantity);

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { stripe } from "../../../../lib/stripe";
 import { getSupabaseAdmin } from "../../../../lib/supabase-server";
 import { getShopProduct } from "../../../../lib/shop-products";
+import { getShopStatus, isShopOpen } from "../../../../lib/shop-stock";
 import { SHOP_COPY } from "../../../../lib/i18n/shop-copy";
 import {
   MAX_LOGO_BYTES,
@@ -34,6 +35,8 @@ async function ensureBucket() {
 
 export async function POST(request: Request) {
   try {
+    if (!isShopOpen()) return fail("closed", 403);
+
     const form = await request.formData().catch(() => null);
     if (!form) return fail("invalid_input");
 
@@ -44,6 +47,9 @@ export async function POST(request: Request) {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > product.maxQuantity) {
       return fail("invalid_input");
     }
+
+    const status = await getShopStatus();
+    if (quantity > (status.available[product.slug] ?? 0)) return fail("sold_out", 409);
 
     if (form.get("terms") !== "true") return fail("terms");
 

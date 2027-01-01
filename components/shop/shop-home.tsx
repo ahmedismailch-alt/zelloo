@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useLang } from "@/components/landing/lang-context";
 import { SHOP_COPY, toShopLang } from "@/lib/i18n/shop-copy";
 import { SHOP_PRODUCTS, formatChf } from "@/lib/shop-products";
+import type { ShopStatus } from "@/lib/shop-stock";
 import { ShopHeader } from "./shop-header";
 import { LegalFooter } from "@/components/landing/legal-footer";
 
-export function ShopHome() {
+export function ShopHome({ status }: { status: ShopStatus }) {
   const { lang } = useLang();
   const t = SHOP_COPY[toShopLang(lang)];
 
@@ -33,6 +34,11 @@ export function ShopHome() {
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {SHOP_PRODUCTS.map((product) => {
             const copy = t.products[product.slug];
+            const statusLabel = !status.open
+              ? t.soon
+              : (status.available[product.slug] ?? 0) < 1
+                ? t.soldOut
+                : null;
             return (
               <li key={product.slug} className="overflow-hidden rounded-2xl border border-black/10 bg-white">
                 <Image
@@ -46,7 +52,14 @@ export function ShopHome() {
                 <div className="p-5">
                   <h2 className="text-xl font-black">{copy.name}</h2>
                   <p className="mt-2 text-pretty text-sm leading-relaxed text-gray-600">{copy.short}</p>
-                  <p className="mt-3 text-2xl font-black">{formatChf(product.priceCents)}</p>
+                  <p className="mt-3 flex flex-wrap items-center gap-2 text-2xl font-black">
+                    {formatChf(product.priceCents)}
+                    {statusLabel ? (
+                      <span className="rounded-full bg-black px-3 py-1 text-sm font-bold text-white">
+                        {statusLabel}
+                      </span>
+                    ) : null}
+                  </p>
                   <Link
                     href={`/shop/${product.slug}`}
                     className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-orange-500 px-4 font-bold text-white hover:bg-orange-600"

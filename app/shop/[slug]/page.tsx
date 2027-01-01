@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductOrder } from "@/components/shop/product-order";
 import { SHOP_COPY } from "@/lib/i18n/shop-copy";
-import { SHOP_PRODUCTS, getShopProduct } from "@/lib/shop-products";
+import { getShopProduct } from "@/lib/shop-products";
+import { getShopStatus } from "@/lib/shop-stock";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return SHOP_PRODUCTS.map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -29,5 +26,6 @@ export async function generateMetadata({
 export default async function ShopProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!getShopProduct(slug)) notFound();
-  return <ProductOrder slug={slug} />;
+  const status = await getShopStatus();
+  return <ProductOrder slug={slug} status={status} />;
 }
